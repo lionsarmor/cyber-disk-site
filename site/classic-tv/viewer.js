@@ -1,0 +1,172 @@
+'use strict';
+const byId=id=>document.getElementById(id);
+const outputNames={hdmi:'HDMI',vga:'VGA',composite:'Composite',svideo:'S-Video',component:'Component',audio:'Stereo RCA'};
+const presets={
+ Assembled:[[182,211,294],[99,2,78]],Top:[[98,316,72.05],[98,0,72]],
+ Underside:[[172,-214,180],[91,-7,77]],Front:[[144,83,247],[95,5,124]],
+ Rear:[[130,75,-128],[99,7,15]],'Tang socket':[[202,100,168],[147,7,77]]
+};
+async function start(){
+ const response=await fetch('assets/layout.json');if(!response.ok)throw Error('Layout unavailable');
+ const pcb=await response.json(), scene=new THREE.Scene(), canvas=byId('view');
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
+ const camera=new THREE.PerspectiveCamera(38,1,.5,1600),orbit=new THREE.OrbitControls(camera,canvas);
+ orbit.minDistance=42;orbit.maxDistance=550;orbit.enableDamping=false;orbit.addEventListener('change',render);
+ scene.add(new THREE.HemisphereLight(0xfff8e6,0xa7c4cc,.83));
+ for(const [x,y,z,power] of [[30,230,120,1.05],[200,60,-130,.62],[85,-150,80,.85]]){
+  const l=new THREE.DirectionalLight(0xfff5e3,power);l.position.set(x,y,z);l.target.position.set(98,0,72);scene.add(l.target,l);
+  if(y===230){l.castShadow=true;l.shadow.mapSize.set(1024,1024);Object.assign(l.shadow.camera,{left:-135,right:135,top:120,bottom:-120,near:1,far:465});l.shadow.bias=-.0005;l.shadow.normalBias=.20;}
+ }
+ const colors={mask:'#21573e',gold:'#c49b50',tin:'#bbc1bb',metal:'#9da8a7',black:'#242a29',chip:'#303634',cream:'#dddac1',white:'#ede7d6',ruby:'#b52d22',blue:'#335a97',green:'#51935d',yellow:'#e4ac37'};
+ const materials=new Map(),geometries=new Map(),groups=[],portGroups={},pickables=[];
+ let current,depth=0,showCopper=false;
+ function mat(name){if(!materials.has(name)){const color=colors[name]||name;
+  materials.set(name,new THREE.MeshStandardMaterial({color:new THREE.Color(color).convertSRGBToLinear(),metalness:['tin','metal','gold'].includes(name)?.48:.08,roughness:['tin','metal','gold'].includes(name)?.31:.68}));}return materials.get(name);}
+ function geometry(id,make){if(!geometries.has(id))geometries.set(id,make());return geometries.get(id);}
+ function component(label,explode=0,port=''){current=new THREE.Group();current.userData={label,explode};scene.add(current);groups.push(current);if(port)(portGroups[port]??=[]).push(current);return current;}
+ function mesh(g,m,x,h,z){const obj=new THREE.Mesh(g,typeof m==='string'?mat(m):m);obj.position.set(x,h,z);obj.castShadow=true;obj.receiveShadow=true;current.add(obj);pickables.push(obj);return obj;}
+ function box(x,h,z,w,t,d,c){return mesh(geometry('box',()=>new THREE.BoxGeometry(1,1,1)),c,x,h,z).scale.set(w,t,d);}
+ function cyl(x,h,z,r,len,c,axis='y',sides=24){const o=mesh(geometry('c'+sides,()=>new THREE.CylinderGeometry(1,1,1,sides)),c,x,h,z);o.scale.set(r,len,r);if(axis==='z')o.rotation.x=Math.PI/2;if(axis==='x')o.rotation.z=Math.PI/2;return o;}
+ function ring(x,h,z,r,t,c,axis='y'){const o=mesh(geometry('r'+r+','+t,()=>new THREE.TorusGeometry(r,t,9,36)),c,x,h,z);if(axis==='y')o.rotation.x=-Math.PI/2;if(axis==='x')o.rotation.y=Math.PI/2;}
+ function print(s,x,h,z,w,c='#dedec8',face=false){const a=document.createElement('canvas');a.width=512;a.height=72;const ctx=a.getContext('2d');ctx.fillStyle=c;ctx.font='600 52px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,256,36,500);const tex=new THREE.CanvasTexture(a);tex.encoding=THREE.sRGBEncoding;
+  const m=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide});const p=mesh(new THREE.PlaneGeometry(w,w*72/512),m,x,h,z);if(!face)p.rotation.x=-Math.PI/2;}
+ function cable(points,r,c){const curve=new THREE.CatmullRomCurve3(points.map(a=>new THREE.Vector3(...a)));mesh(new THREE.TubeGeometry(curve,52,r,9,false),c,0,0,0);}
+ const normalTexture=[],brightTexture=[],surfaces=[];
+ function boardTexture(side,bright){
+  const a=document.createElement('canvas');const scale=10;a.width=196*scale;a.height=144*scale;const ctx=a.getContext('2d');ctx.scale(scale,scale);
+  ctx.fillStyle=side==='front'?'#23583e':'#265840';ctx.fillRect(0,0,196,144);
+  ctx.lineCap='round';ctx.strokeStyle=bright?'#e7ad5b':'#387655';
+  for(const [from,to,width] of pcb.copper[side]){ctx.lineWidth=bright?Math.max(.39,width):width+.14;ctx.beginPath();ctx.moveTo(...from);ctx.lineTo(...to);ctx.stroke();}
+  function dot(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();}
+  for(const [x,y] of pcb.vias){dot(x,y,.36,bright?'#ddaa69':'#7d8c63');dot(x,y,.14,'#24372b');}
+  for(const [x,y,drill,pad] of pcb.drills){if(pad>drill)dot(x,y,pad/2,'#c5a263');dot(x,y,drill/2,'#172b22');}
+  if(side==='front'){ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle='#ebe9cc';for(const [x,y,s,h] of pcb.silk){ctx.font='bold '+(h*1.25)+'px monospace';ctx.fillText(s,x,y);}
+   for(const p of pcb.parts.filter(p=>!p.ref.startsWith('H'))){ctx.textAlign='left';ctx.font='0.95px monospace';ctx.fillText(p.ref,p.x+1,p.y-2);}}
+  const tex=new THREE.CanvasTexture(a);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return tex;
+ }
+ component('Four-layer carrier · 196 × 144 mm');
+ const shape=new THREE.Shape();pcb.outline.forEach(([x,z],n)=>n?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();
+ const opening=new THREE.Path();pcb.cut.forEach(([x,z],n)=>n?opening.lineTo(x,-z):opening.moveTo(x,-z));opening.closePath();shape.holes.push(opening);
+ for(const [x,y,drill] of pcb.drills.filter(d=>d[2]>=2.7)){const h=new THREE.Path();h.absarc(x,-y,drill/2,0,2*Math.PI,true);shape.holes.push(h);}
+ const body=mesh(new THREE.ExtrudeGeometry(shape,{depth:1.6,bevelEnabled:false,curveSegments:10}), 'mask',0,-1.6,0);body.rotation.x=-Math.PI/2;
+ for(const [i,side] of ['front','back'].entries()){
+  normalTexture[i]=boardTexture(side,false);brightTexture[i]=boardTexture(side,true);const geom=new THREE.ShapeGeometry(shape,12),pos=geom.attributes.position,uv=geom.attributes.uv;
+  for(let j=0;j<pos.count;j++)uv.setXY(j,pos.getX(j)/196,1+pos.getY(j)/144);
+  const material=new THREE.MeshStandardMaterial({map:normalTexture[i],side:THREE.DoubleSide,roughness:.6,metalness:.12});
+  const face=mesh(geom,material,0,i?-1.63:.03,0);face.rotation.x=-Math.PI/2;surfaces.push(material);
+ }
+ const parts=Object.fromEntries(pcb.parts.map(p=>[p.ref,p]));
+ function hardware(ref){return parts[ref];}
+ function female(x,z,count,back=false){
+  const h=back?-6:3.9,sign=back?-1:1;box(x,h,z,2.55,8,count*2.54,'black');
+  for(let i=0;i<count;i++){const y=z+(i-(count-1)/2)*2.54;box(x,h+sign*4.02,y,1.25,.12,1.25,'gold');box(x,h+sign*4.1,y,.8,.12,.8,'black');}
+ }
+ component('Tang removable sockets · J2 / J3');female(137,74.87,20);female(157.32,74.87,20);
+ component('Pi underside stacking socket · J1');box(74.5,-7.7,53.5,51,12,5,'black');
+ for(let i=0;i<20;i++)for(const z of [52.23,54.77]){box(50.37+i*2.54,1,z,.64,2,.64,'tin');box(50.37+i*2.54,-15,z,.65,6,.65,'gold');}
+ for(const p of pcb.parts){
+  const {ref,x,y:z,pads,group}=p;
+  if(ref.startsWith('H')){component(p.name);if(Number(ref.slice(1))>4 && Number(ref.slice(1))<9){cyl(x,-11,z,2.45,19,'gold','y',6);cyl(x,.62,z,2.4,1.1,'metal');box(x,1.21,z,2,.15,.38,'black');}continue;}
+  if(p.fp.startsWith('Connector_JST:')){
+   component(p.name+' · '+ref,3,outputNames[group]?group:'');const count=Object.keys(pads).length;
+   const w=2.5*(count-1)+4.8,cx=x+(count-1)*1.25;
+   box(cx,1,z,w,2,5.7,'cream');box(cx,3.9,z-2.5,w,6,.8,'cream');box(cx,2.7,z+2.5,w,4,.75,'cream');
+   for(const d of [-1,1])box(cx+d*(w/2-.4),3.7,z,.8,6,5.6,'cream');
+   for(const [px,pz] of Object.values(pads))box(px,3.5,pz,.61,4.3,.61,'tin');
+  }else if(ref[0]==='R'){
+   component(p.name+' resistor · '+ref);const cx=x+3.81;cyl(cx,1.25,z,.36,7.62,'tin','x');cyl(cx,1.25,z,1.12,5.3,'#bfa47b','x');
+   for(const [i,c] of (ref==='R4'?['blue','#84725c','#543726','gold']:['#956634','#222727','#a84131','gold']).entries())cyl(cx-1.75+i*1.06,1.25,z,1.14,.36,c,'x');
+  }}
+ component('MCP23017 · front-panel GPIO expander',4);box(110.81,2.2,123.51,6.65,3.6,34,'chip');print('MCP23017',110.81,4.06,124,6);
+ for(const [px,pz] of Object.values(hardware('U1').pads)){box(px,1.2,pz,.55,2.4,.76,'tin');box((px+110.81)/2,2.5,pz,3.82,.45,.65,'tin');}
+ component('3.3 V bypass · C1');cyl(101.25,2.8,132,2.4,1.4,'#b57943','z');
+ // Plug-in FPGA and underside computer are dimensioned component envelopes.
+ component('Sipeed Tang Nano 20K · FPGA',24);box(147.16,9,74.87,23,1.4,55,'#32343d');
+ for(const x of [137,157.32])for(let i=0;i<20;i++){cyl(x,9.78,50.74+i*2.54,.92,.2,'gold');box(x,8.4,50.74+i*2.54,.58,4.7,.58,'tin');}
+ box(147,10.4,77,10.6,1.5,10.6,'chip');print('GOWIN',147,11.18,77,8);
+ for(let i=0;i<15;i++)for(const s of [-1,1]){box(147+s*5.55,10.15,72.15+i*.68,1,.4,.28,'tin');box(142.2+i*.68,10.15,77+s*5.55,.28,.4,1,'tin');}
+ box(147,10.5,63,7,1.3,8,'chip');box(145,10.55,90,5.6,1.35,5,'chip');print('TANG 20K',147,9.77,57.6,14);
+ for(let i=0;i<20;i++){const x=140+(i%3)*4.1,z=66+(i%10)*2.8;if(x>141&&x<153&&z>70&&z<84)continue;box(x,10,z,1.8,.75,1,'tin');box(x,10.44,z,.9,.2,1,'#a39772');}
+ function socket(x,h,z,w,d,t){box(x,h,z,w,t,d,'metal');box(x,h,z-d/2-.08,w*.83,t*.61,.35,'black');}
+ socket(147,12,49,15,8,5);box(147,11.7,99,9,3.6,7,'metal');box(147,11.6,102.6,7,2.2,.4,'black');
+ for(const x of [141.8,152]){box(x,10.3,94,3.2,1.2,3.5,'tin');cyl(x,11.1,94,1.05,1,'black');}
+ component('Raspberry Pi 5 · below carrier',-25);box(84.5,-23,78,85,1.6,56,'#386648');
+ for(const [x,z] of [[45.5,53.5],[103.5,53.5],[45.5,102.5],[103.5,102.5]]){ring(x,-22.1,z,1.8,.4,'gold');}
+ box(74.5,-18.3,53.5,50.8,8.2,5.1,'black');for(let i=0;i<20;i++)for(const z of [52.23,54.77])box(50.37+i*2.54,-12,z,.62,7,.62,'gold');
+ for(const z of [68,86]){box(120,-15.3,z,17,13,14.3,'metal');for(let i=0;i<2;i++){box(128.65,-18.6+i*6.1,z,.35,4.65,12,'black');box(128.9,-19+i*6.1,z,.42,.95,11.1,z===68?'blue':'black');}}
+ box(119.5,-15.3,100,18,13.7,14,'metal');box(128.6,-15.2,100,.4,10,11.2,'black');
+ for(const x of [53,68,81]){box(x,-20.5,104,9,3.4,6,'metal');box(x,-20.5,107.2,7.4,1.9,.3,'black');}
+ box(57,-21.1,65,9.4,2,10,'chip');print('Raspberry Pi 5',84,-22,99,21);
+ component('Active Cooler · vent and fins',-14);box(80,-19,80,38,2.4,26,'metal');for(let i=0;i<14;i++)box(63+i*1.32,-15.9,80,.72,4.6,24,'metal');
+ cyl(88,-15.6,80,10.5,4.6,'black');ring(88,-12.7,80,9.4,.7,'metal');cyl(88,-12.5,80,3.2,1,'metal');
+ for(let i=0;i<11;i++){const a=i*2*Math.PI/11;const leaf=mesh(new THREE.BoxGeometry(6,.6,2),'#626d68',88+Math.cos(a)*6,-12.6,80+Math.sin(a)*6);leaf.rotation.y=-a+.4;}
+ component('Pi USB-A → Tang USB-C · power and serial',8);cable([[147,11.7,103],[148,12,112],[177,12,109],[198,8,99],[202,-4,85],[184,-15,75],[151,-18.5,68],[132,-18.5,68]],1.6,'black');
+ box(147,11.8,105.7,7,4,8,'black');box(132,-18.5,68,9,5.3,13,'black');
+ component('Optional Tang HDMI panel extension',10,'hdmi');cable([[147,12,45],[147,12.7,37],[144,16,30],[148,24,18],[148,24,2]],2.1,'black');box(147,12,42,15,6,10,'black');socket(148,24,1,20,10,8);for(const x of [135.5,160.5]){box(x,24,-2,5,8,2,'black');cyl(x,24,-3.4,1.5,1,'tin','z');}
+ for(const [ref,c] of [['J9','yellow'],['J11','green'],['J12','blue'],['J13','ruby'],['J19','white'],['J20','ruby']]){
+  const p=hardware(ref);component(p.name+' RCA · '+ref,8,p.group);box(p.x,5,5.9,10,10,9.9,'black');cyl(p.x,5,-2.8,4.15,9.3,'metal','z');ring(p.x,5,-7.5,3.66,.55,'tin','z');cyl(p.x,5,-7.54,3.3,.35,c,'z');cyl(p.x,5,-7.77,1.65,.23,'black','z');
+ }
+ component('S-Video · MD-40S',8,'svideo');box(84,6.4,7.2,14,12.8,12.4,'black');cyl(84,6.4,.8,4.8,1,'metal','z');cyl(84,6.4,.18,4.15,.48,'black','z');for(const [dx,dy] of [[-2,-1],[2,-1],[-1.3,1.25],[1.3,1.25]])cyl(84+dx,6.4+dy,-.08,.5,.24,'tin','z');
+ component('VGA · DE-15 socket',8,'vga');box(32.3,6.2,4,30.8,11.5,14,'metal');box(32.3,6.2,-3.4,19.5,8.5,2.3,'blue');for(let row=0;row<3;row++)for(let i=0;i<5;i++)cyl(27.3+i*2.3+(row%2)*1,4.15+row*2,-4.7,.58,.42,'black','z');for(const x of [19.8,44.8])cyl(x,6,-3.5,2.5,5,'tin','z',6);
+ component('Tuning knob and push switch · SW1',7);box(172.5,6,131.3,12,12,13,'metal');cyl(172.5,6,143,3.4,10,'gold','z');cyl(172.5,6,149,9.1,8,'black','z');for(let i=0;i<32;i++){const a=i*Math.PI/16;box(172.5+8.9*Math.cos(a),6+8.9*Math.sin(a),149,.6,.6,7,'#495049');}ring(172.5,6,153.2,7.8,.41,'gold','z');box(172.5,11.2,153.35,.85,3.7,.4,'cream');
+ for(const p of [hardware('SW2'),hardware('SW3')]){component(p.name+' · '+p.ref,4);box(p.x+3,2,p.y+2.25,6.2,3.4,6.2,'metal');cyl(p.x+3,4.2,p.y+2.25,1.8,2,'black');}
+ component('Status LED · D1',4);cyl(70,2.6,137,1.5,4,'ruby');cyl(70,.8,137,1.85,.65,'ruby');
+ component('Front display · panel-mounted TM1637 module',14);box(30,11,139,41,16,1.7,'mask');box(30,12,141.2,33,12.2,3.5,'black');
+ const seven=['1111110','0110000','1101101','1111001','0110011'];const segs=[[0,4,4.2,.8],[2.4,2.1,.8,3.5],[2.4,-2.1,.8,3.5],[0,-4,4.2,.8],[-2.4,-2.1,.8,3.5],[-2.4,2.1,.8,3.5],[0,0,4.2,.8]];
+ [0,0,4,2].forEach((d,i)=>segs.forEach(([dx,dy,w,h],s)=>box(19.7+i*7+dx,12+dy,143.03,w,h,.28,seven[d][s]==='1'?'#ff5336':'#401d18')));
+ component('IR receiver · wired to J5',10);box(52,6.2,140,6.4,7.2,3.7,'black');cyl(52,6.4,142,2.15,1.5,'#352429','z');for(let i=0;i<3;i++)box(49.6+i*2.4,2,140,.45,4,.4,'tin');
+ component('Optional SSD adapter and bracket · fit envelope',15,'ssd');
+ for(const [x,z] of [[10,39],[37,39],[10,113],[37,113]])cyl(x,3.7,z,2.2,7.2,'metal','y',6);
+ box(23.5,8,76,31,1.4,78,'#414b46');box(23.5,10,76,22,1.2,80,'#263b3d');box(23.5,11.8,42,22.5,3,4,'black');
+ for(const z of [54,66,81,95])box(23.5,11.55,z,15,1.9,9,'chip');print('M.2  2280',23.5,12.6,80,12);
+ portGroups.ssd[0].visible=false;
+ component('Display and IR harnesses',7);
+ for(let i=0;i<4;i++)cable([[25+2.5*i,6,135],[24+i,10,132],[19+i,12,132],[16+i,11,138]],.38,['ruby','black','yellow','cream'][i]);
+ for(let i=0;i<3;i++)cable([[48+2.5*i,6,135],[48+i,8,137],[50+i,4,140]],.35,['ruby','black','cream'][i]);
+ function render(){renderer.render(scene,camera);}
+ function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();render();}
+ function view(name){const [eye,target]=presets[name];camera.position.fromArray(eye);orbit.target.fromArray(target);
+  if(canvas.clientWidth/canvas.clientHeight<1.22)camera.position.sub(orbit.target).multiplyScalar(1.35).add(orbit.target);
+  camera.lookAt(orbit.target);orbit.update();byId('angle').textContent=name;document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===name));render();}
+ for(const name of Object.keys(presets)){const b=document.createElement('button');b.textContent=name;b.onclick=()=>view(name);byId('views').append(b);}
+ for(const [key,title] of Object.entries(outputNames)){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=true;c.dataset.port=key;c.oninput=visibility;l.append(c,document.createTextNode(title));byId('ports').append(l);}
+ let cadModel,loadingCAD;
+ const assemblyInputs=()=>[byId('bare'),byId('ssd'),byId('trace'),byId('explode'),...byId('ports').querySelectorAll('input')];
+ byId('model').onchange=async()=>{
+  const cad=byId('model').value==='cad';
+  if(cad&&!cadModel){
+   byId('status').hidden=false;byId('status').textContent='Loading KiCad geometry…';
+   try{
+    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb',resolve,undefined,reject));
+    const gltf=await loadingCAD;
+    if(!cadModel){cadModel=gltf.scene;cadModel.scale.setScalar(1000);scene.add(cadModel);}
+   }catch(error){loadingCAD=null;byId('model').value='assembly';visibility();byId('status').hidden=false;byId('status').textContent='Could not load CAD. Select KiCad again to retry.';return;}
+  }
+  visibility();
+ };
+ function visibility(){
+  const cad=byId('model').value==='cad'&&Boolean(cadModel);
+  if(cadModel)cadModel.visible=cad;
+  assemblyInputs().forEach(el=>el.disabled=cad);
+  const bare=byId('bare').checked;
+  for(const g of groups)g.visible=!bare || g===groups[0];
+  for(const c of byId('ports').querySelectorAll('input'))for(const g of portGroups[c.dataset.port])g.visible=c.checked&&!bare;
+  portGroups.ssd[0].visible=byId('ssd').checked&&!bare;if(cad)groups.forEach(g=>g.visible=false);byId('status').hidden=true;render();
+ }
+ byId('ssd').oninput=visibility;byId('bare').oninput=visibility;
+ byId('trace').oninput=e=>{showCopper=e.target.checked;surfaces.forEach((m,i)=>{m.map=showCopper?brightTexture[i]:normalTexture[i];m.needsUpdate=true;});render();};
+ byId('explode').oninput=e=>{depth=Number(e.target.value)/100;byId('amount').textContent=e.target.value+'%';groups.forEach(g=>g.position.y=depth*g.userData.explode);render();};
+ byId('reset').onclick=()=>{byId('explode').value=0;byId('explode').dispatchEvent(new Event('input'));byId('status').hidden=true;view('Assembled');};
+ byId('full').onclick=async()=>{const el=canvas.parentElement;if(document.fullscreenElement)await document.exitFullscreen();else if(el.requestFullscreen){try{await el.requestFullscreen();}catch{el.classList.toggle('expanded');}}else el.classList.toggle('expanded');resize();};
+ const ray=new THREE.Raycaster();let start;
+ canvas.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY];});
+ canvas.addEventListener('pointerup',e=>{if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)return;const r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);const hit=ray.intersectObjects(pickables.filter(o=>o.parent.visible),false)[0];byId('status').hidden=!hit;if(hit)byId('status').textContent=hit.object.parent.userData.label;});
+ for(const button of document.querySelectorAll('[data-detail]'))button.onclick=()=>{
+  byId('model').value='assembly';byId('bare').checked=false;visibility();
+  byId('explode').value=button.dataset.lift||0;byId('explode').dispatchEvent(new Event('input'));
+  view(button.dataset.detail);canvas.parentElement.scrollIntoView({block:'center'});
+ };
+ new ResizeObserver(resize).observe(canvas.parentElement);resize();view('Assembled');byId('status').hidden=true;canvas.dataset.ready='true';
+}
+start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});

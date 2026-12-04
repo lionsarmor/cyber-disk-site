@@ -1,0 +1,59 @@
+# RODDY Classic TV carrier A1
+
+[Open the interactive assembly](https://disk.roddy.world/classic-tv/)
+
+A **196 × 144 × 1.6 mm** four-layer prototype for the Pi 5 and socketed Tang Nano 20K. Open `Classic-TV-A1.kicad_pro` with KiCad 10. Both custom libraries and three local STEP envelopes travel with the project. The public assembly inspector includes the Pi, cooler, Tang, cables, front-panel modules and independently selectable outputs. The downloadable STEP describes the carrier and its board-mounted parts.
+
+## Assembly
+
+| Section | Population and connections |
+| --- | --- |
+| Front | SW1 is a right-angle Bourns PEC12R push encoder. SW2 and SW3 give separate channel buttons. D1 is a 3 mm status LED with 680 Ω series resistance. Select a 3.3 V-compatible TM1637 module and IR receiver. Mount them to the fascia and wire them to keyed headers J4 and J5. |
+| Center | Fit a **female socket on the underside** at J1 to mate with the Pi underneath. Choose stacking height with the actual Pi, cooler, USB jacks, and standoffs. J2/J3 are top-mounted 1×20 female strips on 20.32 mm centers. Tang HDMI faces the rear. Internal Pi USB-A to Tang USB-C supplies Tang power, programming and control. The Tang supply pads are isolated. |
+| Cooling and storage | The carrier has a 30 × 29 mm cooler opening. The Pi mounting pattern is 58 × 49 mm. H9–H12 accept an optional insulated SSD adapter bracket on a 27 × 74 mm pattern. A separate, independently supported Pi-compatible PCIe-to-M.2 adapter provides the FFC connector, M-key socket and regulator. Use the adapter's specified power connection. The bracket pattern belongs to this carrier. Design the bracket around the actual adapter. |
+| Rear | Populate any desired set of through-hole jacks and the corresponding converter-input headers below. HDMI uses the Tang factory socket and an optional case-mounted extension. Choose a panel opening for each fitted jack. |
+
+The design uses the project’s 20-signal Pi DPI mapping and a common ground. Pi GPIO 0–19 belong to the video bus. The inner layers provide ground planes. The 74.25 MHz target needs an oscilloscope check and a populated-board test. The current board has no series damping footprints. Verify source drive and edge quality before a production run.
+
+## Front-panel wiring
+
+Pin order follows the square pad. Use the schematic for all connections. Recheck the pin order at each module when crimping harnesses.
+
+| Header | Signals from pin 1 | Operation |
+| --- | --- | --- |
+| J4 display | 3V3, GND, DISP_CLK, DISP_DIO | BCM20 and BCM21. Use pull-ups to 3.3 V where required by the selected module. |
+| J5 IR | 3V3, GND, IR | BCM23. Verify the selected receiver's supply and output. |
+| J6 top keypad | R1, R2, R3, R4, C1, C2, C3 | 3×4 passive matrix on MCP23017 GPB0–6. |
+| J7 expansion | 3V3, GND, AUX0, AUX1 | MCP23017 GPA6/7. Check pin direction support for the actual silicon revision. |
+
+U1 is a 3.3 V MCP23017 in a 28-pin DIP at address 0x20. Its software I²C bus uses **BCM24 SDA and BCM25 SCL**, with 4.7 kΩ pull-ups. The reset input has a 10 kΩ pull-up. GPA0–2 read encoder A, B and push. GPA3–4 read the two channel switches. Enable input pull-ups in the panel driver. GPA5 drives D1 through R4. Use the Pi software to scan controls and forward commands through the existing Tang serial path. The recovered direct-GPIO knob driver needs this new mapping.
+
+## Output population
+
+The rear headers accept **already conditioned analog signals** from the selected external converter or USB audio DAC. Provide the required source conversion, drive impedance, filtering and supported timing on that module. The carrier routes its outputs to the jacks. Use short ground-referenced interconnects. A base HDMI build can run from the Tang factory socket with the analog section empty.
+
+| Option | Fit | Connector input order | Additional hardware |
+| --- | --- | --- | --- |
+| HDMI | Panel extension to Tang HDMI | Digital cable | Optional panel extension and strain relief |
+| VGA | J8 + J15 | R, GND, G, GND, B, H, V | Analog RGBHV driver at the chosen monitor timing |
+| Composite | J9 + J16 | CVBS, GND | SD encoder with composite output |
+| S-Video | J10 + J17 | Y, GND, C, GND | SD encoder with luma and chroma outputs |
+| Component | J11–13 + J18 | Y, Pb, Pr, GND | YPbPr driver at a supported CRT timing |
+| Stereo | J19–20 + J21 | L, GND, R | Line-level stereo DAC |
+
+Composite and S-Video may share an encoder with separately driven outputs. Qualify combined loads before promising simultaneous playback. A converter using the Tang's HDMI output also needs an active distributor to drive a second independent HDMI sink. The enclosure's existing generic rear panel needs matching openings. No RF stage or coax footprint is included.
+
+## Fit and bench checks
+
+1. Print the PCB plot at actual size and dry-fit Pi alignment, the cooler intake, Tang orientation, standoffs, all jack bodies, knob reach, cable bends and case clearance. Use a positive locating bracket for the display, IR receiver, SSD adapter and any converter.
+2. With power off, confirm Pi physical pins 1, 2 and 39 at J1; trace J2/J3 orientation against the Tang header drawing. Check common ground and isolation of the Pi 5 V rail from the Tang supply pins. Power down both modules together before unplugging either while DPI is connected.
+3. Start with USB control, microSD and Tang HDMI. Confirm control input, display current, IR polarity and keypad scan. Enable native video only with the correct overlay and bitstream. Verify image stability, clock-to-data margin and behavior during power transitions.
+4. Test each chosen analog output into its specified load using bars and real video. Check level, sync, color, audio hum and temperature. Verify SSD power and cooling under load using the actual adapter, drive and case.
+
+The reports in `checks/` cover the saved board and schematic. Their scope is connectivity, geometry and symbol/footprint parity. The assembled PCB, selected converters and enclosure fit still require physical validation.
+
+## Geometry references
+
+The Pi mount follows the published Pi 5 reference drawing. Confirm the socket and stack height against the unit in hand. [Pi 5 mechanical drawing](https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf) · [Tang Nano 20K and header orientation](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
+
+J10 uses the MD-40S post-March-2022 PCB layout. The RCA footprints use the standard SparkFun RCA-Jack hole pattern. The three custom STEP files are fit envelopes. Inspect manufacturer dimensions against the exact parts before ordering boards. [Same Sky MD-S drawing](https://www.sameskydevices.com/product/resource/md-s.pdf) · [SparkFun RCA jack drawing](https://www.sparkfun.com/datasheets/Prototyping/Connectors/RCA-Jack.pdf) · [Bourns PEC12R drawing](https://www.bourns.com/docs/product-datasheets/pec12r.pdf)
