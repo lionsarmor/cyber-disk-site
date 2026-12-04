@@ -3,8 +3,8 @@ const byId=id=>document.getElementById(id);
 const outputNames={hdmi:'HDMI',vga:'VGA',composite:'Composite',svideo:'S-Video',component:'Component',audio:'Stereo RCA'};
 const presets={
  Assembled:[[182,211,294],[99,2,78]],Top:[[98,316,72.05],[98,0,72]],
- Underside:[[172,-214,180],[91,-7,77]],Front:[[144,83,247],[95,5,124]],
- Rear:[[130,75,-128],[99,7,15]],'Tang socket':[[202,100,168],[147,7,77]]
+ Underside:[[185,-249,203],[98,-8,72]],Front:[[144,83,247],[95,5,124]],
+ Rear:[[130,75,-128],[99,7,15]],'Tang socket':[[202,100,168],[147,7,77]],Stack:[[162,77,324],[99,-1,77]],'Pi close-up':[[102,-130,143],[83,-22,78]]
 };
 async function start(){
  const response=await fetch('assets/layout.json');if(!response.ok)throw Error('Layout unavailable');
@@ -30,7 +30,7 @@ async function start(){
  function cyl(x,h,z,r,len,c,axis='y',sides=24){const o=mesh(geometry('c'+sides,()=>new THREE.CylinderGeometry(1,1,1,sides)),c,x,h,z);o.scale.set(r,len,r);if(axis==='z')o.rotation.x=Math.PI/2;if(axis==='x')o.rotation.z=Math.PI/2;return o;}
  function ring(x,h,z,r,t,c,axis='y'){const o=mesh(geometry('r'+r+','+t,()=>new THREE.TorusGeometry(r,t,9,36)),c,x,h,z);if(axis==='y')o.rotation.x=-Math.PI/2;if(axis==='x')o.rotation.y=Math.PI/2;}
  function print(s,x,h,z,w,c='#dedec8',face=false){const a=document.createElement('canvas');a.width=512;a.height=72;const ctx=a.getContext('2d');ctx.fillStyle=c;ctx.font='600 52px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,256,36,500);const tex=new THREE.CanvasTexture(a);tex.encoding=THREE.sRGBEncoding;
-  const m=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide});const p=mesh(new THREE.PlaneGeometry(w,w*72/512),m,x,h,z);if(!face)p.rotation.x=-Math.PI/2;}
+  const m=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide});const p=mesh(new THREE.PlaneGeometry(w,w*72/512),m,x,h,z);if(face==='bottom'){p.rotation.x=Math.PI/2;}else if(!face)p.rotation.x=-Math.PI/2;}
  function cable(points,r,c){const curve=new THREE.CatmullRomCurve3(points.map(a=>new THREE.Vector3(...a)));mesh(new THREE.TubeGeometry(curve,52,r,9,false),c,0,0,0);}
  const normalTexture=[],brightTexture=[],surfaces=[];
  function boardTexture(side,bright){
@@ -98,6 +98,12 @@ async function start(){
  box(119.5,-15.3,100,18,13.7,14,'metal');box(128.6,-15.2,100,.4,10,11.2,'black');
  for(const x of [53,68,81]){box(x,-20.5,104,9,3.4,6,'metal');box(x,-20.5,107.2,7.4,1.9,.3,'black');}
  box(57,-21.1,65,9.4,2,10,'chip');print('Raspberry Pi 5',84,-22,99,21);
+ // Underside service features on the Pi, visible through the bottom inspection view.
+ box(48.3,-24.3,78,12.4,1.3,12.1,'metal');box(45,-25.05,78,12.5,.4,9.6,'black');
+ print('microSD',50,-25.32,78,8.9,'#eee9d7','bottom');
+ print('RASPBERRY PI  5',83,-23.87,82,25,'#dfdfc6','bottom');
+ for(let i=0;i<20;i++)for(const z of [52.23,54.77])cyl(50.37+i*2.54,-23.94,z,.75,.42,'tin');
+ for(const z of [65.7,70.3,83.7,88.3,96.6,103.4])for(const x of [112.3,122.4])cyl(x,-23.96,z,.84,.42,'tin');
  component('Active Cooler · vent and fins',-14);box(80,-19,80,38,2.4,26,'metal');for(let i=0;i<14;i++)box(63+i*1.32,-15.9,80,.72,4.6,24,'metal');
  cyl(88,-15.6,80,10.5,4.6,'black');ring(88,-12.7,80,9.4,.7,'metal');cyl(88,-12.5,80,3.2,1,'metal');
  for(let i=0;i<11;i++){const a=i*2*Math.PI/11;const leaf=mesh(new THREE.BoxGeometry(6,.6,2),'#626d68',88+Math.cos(a)*6,-12.6,80+Math.sin(a)*6);leaf.rotation.y=-a+.4;}
