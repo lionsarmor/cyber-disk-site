@@ -15,7 +15,7 @@ async function start(){
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
  const camera=new THREE.PerspectiveCamera(38,1,.5,1600),orbit=new THREE.OrbitControls(camera,canvas);
- orbit.minDistance=42;orbit.maxDistance=550;orbit.enableDamping=false;orbit.addEventListener('change',render);
+ orbit.minDistance=42;orbit.maxDistance=1350;orbit.enableDamping=false;orbit.addEventListener('change',render);
  // Broad reflections give metal shields, screws and plated contacts readable edges.
  const studio=new THREE.Scene();studio.background=new THREE.Color(0x606963);
  for(const [sx,sy,sz,w,h,tone] of [[-30,45,10,58,24,0xfff2dd],[40,22,-18,20,47,0xd4e4ed],[12,-22,35,38,12,0x9d9b83]]){
