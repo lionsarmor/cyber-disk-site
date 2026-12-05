@@ -2,17 +2,28 @@
 const byId=id=>document.getElementById(id);
 const outputNames={game:'Game inputs',vcr:'VCR inputs',vga:'VGA out',composite:'Video out',svideo:'S-Video out',audio:'Stereo out'};
 const presets={
- Assembled:[[192,201,-162],[99,4,64]],Top:[[98,316,72.05],[98,0,72]],
+ Assembled:[[175,237,262],[98,7,63]],'Input wiring':[[75,265,192],[97,12,56]],'Output paths':[[60,145,80],[60,3,15]],'Storage wiring':[[105,191,241],[98,9,75]],Top:[[98,316,72.05],[98,0,72]],
  Underside:[[185,-249,203],[98,-8,72]],Front:[[144,83,247],[95,5,124]],
  'Storage tray':[[100,298,119],[98,5,75]],'Channel buttons':[[126,43,244],[116,2,132]],'Volume keys':[[91,35,198],[91,2,134]],Rear:[[99,29,-212],[99,18,0]],'Input banks':[[65,40,-110],[63,29,-2]],'Pi side':[[290,28,58],[194,16,59]],'TV OUT':[[120,30,-78],[116,9,5]],'Pi ports':[[262,85,-92],[165,11,23]],'Tang socket':[[165,96,105],[116,8,30]],Stack:[[162,77,324],[99,-1,77]],'GPIO ribbon':[[68,124,142],[145,13,52]]
 };
 async function start(){
- const response=await fetch('assets/layout.json?rev=a3-channel-bay');if(!response.ok)throw Error('Layout unavailable');
- const pcb=await response.json(), scene=new THREE.Scene(), canvas=byId('view');
+ const response=await fetch('assets/layout.json?rev=a3-inspection');if(!response.ok)throw Error('Layout unavailable');
+ const pcb=await response.json();
+ const pathsResponse=await fetch('assets/output-paths.json?rev=a3-inspection');if(!pathsResponse.ok)throw Error('Output routes unavailable');
+ const outputPaths=await pathsResponse.json();
+ const scene=new THREE.Scene(), canvas=byId('view');
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
  const camera=new THREE.PerspectiveCamera(38,1,.5,1600),orbit=new THREE.OrbitControls(camera,canvas);
  orbit.minDistance=42;orbit.maxDistance=550;orbit.enableDamping=false;orbit.addEventListener('change',render);
+ // Broad reflections give metal shields, screws and plated contacts readable edges.
+ const studio=new THREE.Scene();studio.background=new THREE.Color(0x606963);
+ for(const [sx,sy,sz,w,h,tone] of [[-30,45,10,58,24,0xfff2dd],[40,22,-18,20,47,0xd4e4ed],[12,-22,35,38,12,0x9d9b83]]){
+  const panel=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:tone,side:THREE.DoubleSide}));
+  panel.position.set(sx,sy,sz);panel.lookAt(0,0,0);studio.add(panel);
+ }
+ const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(studio,.02).texture;pmrem.dispose();
+ studio.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
  scene.add(new THREE.HemisphereLight(0xfff8e6,0xa7c4cc,.83));
  for(const [x,y,z,power] of [[30,230,120,1.05],[200,60,-130,.62],[85,-150,80,.85]]){
   const l=new THREE.DirectionalLight(0xfff5e3,power);l.position.set(x,y,z);l.target.position.set(98,0,72);scene.add(l.target,l);
@@ -20,9 +31,9 @@ async function start(){
  }
  const colors={mask:'#21573e',gold:'#c49b50',tin:'#bbc1bb',metal:'#9da8a7',black:'#242a29',chip:'#303634',cream:'#dddac1',white:'#ede7d6',ruby:'#b52d22',blue:'#335a97',green:'#51935d',yellow:'#e4ac37'};
  const materials=new Map(),geometries=new Map(),groups=[],portGroups={},pickables=[];
- let current,depth=0,showCopper=false;
+ let current,depth=0,showCopper=false,activeView='Assembled',drawLabels;
  function mat(name){if(!materials.has(name)){const color=colors[name]||name;
-  materials.set(name,new THREE.MeshStandardMaterial({color:new THREE.Color(color).convertSRGBToLinear(),metalness:['tin','metal','gold'].includes(name)?.48:.08,roughness:['tin','metal','gold'].includes(name)?.31:.68}));}return materials.get(name);}
+  materials.set(name,new THREE.MeshStandardMaterial({color:new THREE.Color(color).convertSRGBToLinear(),envMapIntensity:.55,metalness:['tin','metal','gold'].includes(name)?.72:.06,roughness:['tin','metal','gold'].includes(name)?.31:.68}));}return materials.get(name);}
  function geometry(id,make){if(!geometries.has(id))geometries.set(id,make());return geometries.get(id);}
  function component(label,explode=0,port=''){current=new THREE.Group();current.userData={label,explode};scene.add(current);groups.push(current);if(port)(portGroups[port]??=[]).push(current);return current;}
  function mesh(g,m,x,h,z){const obj=new THREE.Mesh(g,typeof m==='string'?mat(m):m);obj.position.set(x,h,z);obj.castShadow=true;obj.receiveShadow=true;current.add(obj);pickables.push(obj);return obj;}
@@ -97,8 +108,21 @@ async function start(){
  function orientPi(g){g.rotation.y=Math.PI/2;g.position.set(89,33.8,127);g.userData.seatedY=33.8;}
  orientPi(component('Raspberry Pi 5 · top-mounted on M2.5 standoffs',25));box(84.5,-23,78,85,1.6,56,'#386648');
  for(const [x,z] of [[45.5,53.5],[103.5,53.5],[45.5,102.5],[103.5,102.5]]){ring(x,-22.1,z,1.8,.4,'gold');}
+ for(const [locX,locZ] of [[45.5,53.5],[103.5,53.5],[45.5,102.5],[103.5,102.5]]){
+  cyl(locX,-21.76,locZ,1.85,.68,'metal');box(locX,-21.39,locZ,2.1,.08,.45,'#4d514c');
+ }
  box(74.5,-18.3,53.5,50.8,8.2,5.1,'black');for(let i=0;i<20;i++)for(const z of [52.23,54.77])box(50.37+i*2.54,-12,z,.62,7,.62,'gold');
  box(57,-21.1,65,9.4,2,10,'chip');print('Raspberry Pi 5',84,-22,99,21);
+ for(const px of [87,100]){box(px,-21.2,96,10,2.3,3.5,'cream');box(px,-20.2,96.8,9,1,1.3,'black');}
+ for(const [px,pz] of [[54,79],[61,81],[67,63],[104,65],[104,72],[106,92]]){
+  box(px,-21.7,pz,4.4,.8,3.4,'chip');
+  for(let i=0;i<5;i++){box(px-2+i,-21.77,pz+2.05,.38,.32,.9,'tin');box(px-2+i,-21.77,pz-2.05,.38,.32,.9,'tin');}
+ }
+ for(let i=0;i<28;i++){
+  const px=50+(i%7)*2.1,pz=89+Math.floor(i/7)*1.65;
+  box(px,-21.95,pz,1.3,.42,.72,'tin');box(px,-21.68,pz,.73,.23,.71,'#9b795c');
+ }
+ print('Raspberry Pi 5',82,-22.08,100,18,'#e2e8cf');
  // Underside service features on the Pi, visible through the bottom inspection view.
  box(48.3,-24.3,78,12.4,1.3,12.1,'metal');box(45,-25.05,78,12.5,.4,9.6,'black');
  print('microSD',50,-25.32,78,8.9,'#eee9d7','bottom');
@@ -108,6 +132,9 @@ async function start(){
  orientPi(component('Pi 5 Active Cooler',29));box(80,-19,80,38,2.4,26,'metal');for(let i=0;i<14;i++)box(63+i*1.32,-15.9,80,.72,4.6,24,'metal');
  cyl(88,-15.6,80,10.5,4.6,'black');ring(88,-12.7,80,9.4,.7,'metal');cyl(88,-12.5,80,3.2,1,'metal');
  for(let i=0;i<11;i++){const a=i*2*Math.PI/11;const leaf=mesh(new THREE.BoxGeometry(6,.6,2),'#626d68',88+Math.cos(a)*6,-12.6,80+Math.sin(a)*6);leaf.rotation.y=-a+.4;}
+ component('Pi active cooler to fan header',28);
+ for(let i=0;i<4;i++)cable([[169+i*.6,22,42],[174+i*.6,22,44],[179+i*.5,15,48],[182+i*.5,14,50]],.22,['#303638','#b34133','#e0c575','#4874a1'][i]);
+ box(183,13,50,4.5,2.8,3.2,'cream');
  component('40-way straight-through ribbon · RGB565 and sync',30);
  box(142.5,20.6,idcZ,7.6,5.8,51.3,'black');box(idcX,9.4,idcZ,6.9,5.8,51.3,'black');
  for(let i=0;i<40;i++){
@@ -152,37 +179,20 @@ async function start(){
  }));
  byId('digits').onchange=e=>{litDigits.forEach(m=>m.material=mat(e.target.value==='red'?'#ff4935':'#49ef57'));render();};
  component('IR receiver · wired to J5',10);box(52,6.2,140,6.4,7.2,3.7,'black');cyl(52,6.4,142,2.15,1.5,'#352429','z');for(let i=0;i<3;i++)box(49.6+i*2.4,2,140,.45,4,.4,'tin');
- // Socket face up. The measured 108.8 x 88 mm board is rotated across the left bay.
- // The four corner anchors use Waveshare's 101.8 x 80 mm pattern.
- component('Top-access NVMe module · three installed, fourth socket open',18,'ssd');
- const [bayX,bayZ]=pcb.storageCenter, storageHeight=17;
- box(bayX,storageHeight,bayZ,88,1.6,108.8,'#242829');
- for(const x of [bayX-40,bayX+40])for(const z of [bayZ-50.9,bayZ+50.9]){
-  cyl(x,storageHeight/2,z,2.3,storageHeight-1,'gold','y',6);
-  ring(x,storageHeight+.83,z,2.1,.4,'gold');
-  cyl(x,storageHeight+1.1,z,1.65,.5,'metal');
+ const outputColors={VGA_R:'#f17b72',VGA_G:'#89cb8b',VGA_B:'#6baef1',VGA_H:'#eceabb',VGA_V:'#c5aaed',CVBS:'#f7bf4c',SV_Y:'#ebde86',SV_C:'#b796e2',LINE_L:'#eeeece',LINE_R:'#ef5955'};
+ for(const [net,segments] of Object.entries(outputPaths)){
+  const key=net.startsWith('VGA')?'vga':net==='CVBS'?'composite':net.startsWith('SV_')?'svideo':'audio';
+  const g=component('PCB trace · '+net,0,'outputTraces');g.userData.population=key;
+  const positions=[];for(const [ax,az,bx,bz,layer] of segments){const y=layer==='F.Cu'?.4:.22;positions.push(ax,y,az,bx,y,bz);}
+  const geom=new THREE.BufferGeometry();geom.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  g.add(new THREE.LineSegments(geom,new THREE.LineBasicMaterial({color:outputColors[net]})));
  }
- for(let slot=0;slot<4;slot++){
-  const z=bayZ+(slot-1.5)*24;
-  box(bayX-40,storageHeight+2.15,z,4.2,2.7,22.8,'black');
-  for(const offset of [-13,0,20,40])ring(bayX+offset,storageHeight+.85,z,1.6,.32,'gold');
-  if(slot===3)continue;
-  box(bayX,storageHeight+2.85,z,80,1.1,22,'#21483e');
-  for(const x of [bayX-24,bayX-6,bayX+12,bayX+29])box(x,storageHeight+4.15,z,11,1.5,14,'chip');
-  print('NVMe '+(slot+1),bayX,storageHeight+4.94,z,17);
-  cyl(bayX+39,storageHeight+3.65,z,1.8,.8,'metal');
- }
- print('M.2   4',bayX,storageHeight+.85,bayZ+36,12,'#d1bb89');
- // Barrel jack and both cable sockets sit below the storage module.
- box(bayX-40,storageHeight-4.7,bayZ-26,10,7.5,8.5,'black');
- box(bayX+34,storageHeight-2,bayZ+24,4.5,2.3,10,'cream');
- box(bayX+29,storageHeight-3.1,bayZ-7,6,4,8,'cream');
- portGroups.ssd[0].visible=false;
+ const updateWires=buildBoxAssembly({pcb,component,box,cyl,ring,mesh,mat,print});
  component('Three-wire IR lead',7);
- for(let i=0;i<3;i++)cable([[52+2.5*i,6,134],[48+i,8,137],[50+i,4,140]],.35,['ruby','black','cream'][i]);
+ for(let i=0;i<3;i++)cable([[52+2.5*i,6,134],[49+i,8,137],[49.6+2.4*i,4,140]],.35,['ruby','black','cream'][i]);
  // Millimetre-scale meshes share the STEP fit-model geometry and print-brace generator.
  const loadGLB=url=>new Promise((resolve,reject)=>new THREE.GLTFLoader().load(url,resolve,undefined,reject));
- const [sockets,braceFile]=await Promise.all(['port-models','bezel-ports'].map(file=>loadGLB('assets/'+file+'.glb?rev=a3-channel-bay')));
+ const [sockets,braceFile]=await Promise.all(['port-models','bezel-ports'].map(file=>loadGLB('assets/'+file+'.glb?rev=a3-inspection')));
  function jack(model,label,x,h,z,rotation,lift,group='',accent=''){
   const holder=component(label,lift,group);holder.position.set(x,h,z);holder.userData.seatedY=h;holder.rotation.y=rotation;
   const prefix=model+'_';
@@ -208,9 +218,23 @@ async function start(){
   if((kind==='Blank'||kind==='Legend')&&group!=='base')populations.push({o,group,blank:kind==='Blank'});
  });
  byId('bezel').oninput=visibility;
- function render(){renderer.render(scene,camera);}
+ drawLabels=createInspectionLabels(canvas,camera);
+ function render(){
+  renderer.render(scene,camera);
+  if(drawLabels)drawLabels(activeView,depth,key=>portGroups[key]?.some(g=>g.visible),byId('labels').checked&&!byId('bare').checked&&byId('model').value==='assembly');
+ }
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();render();}
- function view(name){if(name==='Channel buttons'){byId('front').value='buttons';byId('bare').checked=false;visibility();}if(name==='Storage tray'){byId('ssd').checked=true;visibility();}const [eye,target]=presets[name];camera.position.fromArray(eye);orbit.target.fromArray(target);
+ function view(name){
+  activeView=name;
+  if(['Input wiring','Storage wiring','Output paths','Storage tray','Channel buttons'].includes(name)){
+   byId('model').value='assembly';byId('bare').checked=false;
+  }
+  if(name==='Storage tray'||name==='Storage wiring')byId('ssd').checked=true;
+  if(name==='Channel buttons')byId('front').value='buttons';
+  if(name==='Input wiring'||name==='Storage wiring')byId('wiring').checked=true;
+  if(name==='Input wiring')for(const group of ['game','vcr'])byId('ports').querySelector('[data-port="'+group+'"]').checked=true;
+  visibility();
+  const [eye,target]=presets[name];camera.position.fromArray(eye);orbit.target.fromArray(target);
   const aspect=canvas.clientWidth/canvas.clientHeight, span={Rear:207,'Input banks':123,'Pi side':55}[name];
   if(span){const offset=camera.position.clone().sub(orbit.target);const distance=span/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*aspect)+14;camera.position.copy(orbit.target).add(offset.setLength(Math.max(offset.length(),distance)));}
   else if(aspect<1.22)camera.position.sub(orbit.target).multiplyScalar(1.35).add(orbit.target);
@@ -218,13 +242,13 @@ async function start(){
  for(const name of Object.keys(presets)){const b=document.createElement('button');b.textContent=name;b.onclick=()=>view(name);byId('views').append(b);}
  for(const [key,title] of Object.entries(outputNames)){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=true;c.dataset.port=key;c.oninput=visibility;l.append(c,document.createTextNode(title));byId('ports').append(l);}
  let cadModel,loadingCAD;
- const assemblyInputs=()=>[byId('front'),byId('digits'),byId('bezel'),byId('bare'),byId('ssd'),byId('trace'),byId('explode'),...byId('ports').querySelectorAll('input')];
+ const assemblyInputs=()=>[byId('front'),byId('digits'),byId('bezel'),byId('bare'),byId('ssd'),byId('wiring'),byId('trace'),byId('explode'),...byId('ports').querySelectorAll('input')];
  byId('model').onchange=async()=>{
   const cad=byId('model').value==='cad';
   if(cad&&!cadModel){
    byId('status').hidden=false;byId('status').textContent='Loading KiCad geometry…';
    try{
-    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb?rev=a3-channel-bay',resolve,undefined,reject));
+    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb?rev=a3-inspection',resolve,undefined,reject));
     const gltf=await loadingCAD;
     if(!cadModel){cadModel=gltf.scene;cadModel.scale.setScalar(1000);scene.add(cadModel);}
    }catch(error){loadingCAD=null;byId('model').value='assembly';visibility();byId('status').hidden=false;byId('status').textContent='Could not load CAD. Select KiCad again to retry.';return;}
@@ -239,12 +263,23 @@ async function start(){
   for(const g of groups)g.visible=!bare || g===groups[0];
   for(const c of byId('ports').querySelectorAll('input'))for(const g of portGroups[c.dataset.port])g.visible=c.checked&&!bare;
   for(const key of ['knob','buttons'])for(const g of portGroups[key])g.visible=!bare&&byId('front').value===key;
-  bezel.visible=byId('bezel').checked&&!bare;for(const {o,group,blank} of populations){const fitted=byId('ports').querySelector('[data-port="'+group+'"]').checked;o.visible=blank?!fitted:fitted;}portGroups.ssd[0].visible=byId('ssd').checked&&!bare;if(cad)groups.forEach(g=>g.visible=false);byId('status').hidden=true;render();
+  bezel.visible=byId('bezel').checked&&!bare;for(const {o,group,blank} of populations){const fitted=byId('ports').querySelector('[data-port="'+group+'"]').checked;o.visible=blank?!fitted:fitted;}for(const g of portGroups.ssd)g.visible=byId('ssd').checked&&!bare;
+  const inputsFitted=['game','vcr'].some(k=>byId('ports').querySelector('[data-port="'+k+'"]').checked);
+  for(const g of portGroups.capture)g.visible=inputsFitted&&byId('wiring').checked&&!bare;
+  for(const g of groups)if(g.userData.harness&&!byId('wiring').checked)g.visible=false;
+  for(const g of groups)if(g.userData.trim&&!byId('bezel').checked)g.visible=false;
+  for(const g of portGroups.outputTraces)g.visible=activeView==='Output paths'&&byId('ports').querySelector('[data-port="'+g.userData.population+'"]').checked;
+  for(const g of portGroups.chassis)g.visible=byId('bezel').checked&&!bare;
+  if(cad)groups.forEach(g=>g.visible=false);byId('status').hidden=true;render();
  }
- byId('front').onchange=visibility;byId('ssd').oninput=()=>{if(byId('ssd').checked)view('Storage tray');else visibility();};byId('bare').oninput=visibility;
+ byId('wiring').oninput=visibility;byId('labels').oninput=render;byId('front').onchange=visibility;byId('ssd').oninput=visibility;byId('bare').oninput=visibility;
  byId('trace').oninput=e=>{showCopper=e.target.checked;surfaces.forEach((m,i)=>{m.map=showCopper?brightTexture[i]:normalTexture[i];m.needsUpdate=true;});render();};
- byId('explode').oninput=e=>{depth=Number(e.target.value)/100;byId('amount').textContent=e.target.value+'%';groups.forEach(g=>g.position.y=(g.userData.seatedY||0)+depth*g.userData.explode);render();};
- byId('reset').onclick=()=>{byId('explode').value=0;byId('explode').dispatchEvent(new Event('input'));byId('status').hidden=true;view('Assembled');};
+ byId('explode').oninput=e=>{depth=Number(e.target.value)/100;byId('amount').textContent=e.target.value+'%';groups.forEach(g=>g.position.y=(g.userData.seatedY||0)+depth*g.userData.explode);updateWires(depth);render();};
+ byId('reset').onclick=()=>{
+  byId('model').value='assembly';for(const id of ['ssd','bezel','labels','wiring'])byId(id).checked=true;
+  for(const c of byId('ports').querySelectorAll('input'))c.checked=true;
+  byId('bare').checked=false;byId('front').value='knob';byId('digits').value='green';byId('digits').dispatchEvent(new Event('change'));
+  byId('trace').checked=false;byId('trace').dispatchEvent(new Event('input'));byId('explode').value=0;byId('explode').dispatchEvent(new Event('input'));byId('status').hidden=true;view('Assembled');};
  byId('full').onclick=async()=>{const el=canvas.parentElement;if(document.fullscreenElement)await document.exitFullscreen();else if(el.requestFullscreen){try{await el.requestFullscreen();}catch{el.classList.toggle('expanded');}}else el.classList.toggle('expanded');resize();};
  const ray=new THREE.Raycaster();let start;
  canvas.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY];});
@@ -256,4 +291,4 @@ async function start(){
  };
  new ResizeObserver(resize).observe(canvas.parentElement);resize();visibility();const requested=new URLSearchParams(location.search).get('view');view(Object.hasOwn(presets,requested)?requested:'Assembled');byId('status').hidden=true;canvas.dataset.ready='true';
 }
-start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp?rev=a3-channel-bay), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});
+start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp?rev=a3-inspection), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});

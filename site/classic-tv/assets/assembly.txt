@@ -89,6 +89,12 @@ The upper rear row accepts the two external sources listed below. Viewed from be
 
 The six input jacks mount in the plastic brace and have solder lugs. Their symbols MP8–MP13 in the PCB editor are mechanical placements with no carrier pads. Wire the two triples to a selector and capture module when implementing external playback. The selector must switch video and both audio channels together. Test VCR sync, console 240p handling and input latency with that hardware. J15/J16/J17/J21 supply the separate output jacks from internal analog drivers. [REAN panel socket drawing](https://www.rean-connectors.com/media/15027/download/NYS367-4.pdf?v=1)
 
+### Inspect the harness
+
+Open **Input wiring** in the assembly viewer to trace each rear RCA center lug and shield return. GAME IN feeds selector input A and VCR IN feeds input B. The modeled selector and USB capture share a proposed module. Its removable USB lead loops back into the Pi's rear USB 2 port. This shows the occupied port and cable clearance. The capture hardware, mount and case pass-through still require selection and testing. [Input wiring view](https://disk.roddy.world/classic-tv/?view=Input%20wiring)
+
+**Storage wiring** shows the underside PCIe socket, proposed DC inlet extension and proposed 5 V pass-through at the Pi header. The front dress panel and open chassis are enclosure studies. **Output paths** projects the saved board's front and back signal traces onto its upper surface for inspection. J15, J16, J17 and J21 are the input headers for the optional analog output drivers. [Storage wiring](https://disk.roddy.world/classic-tv/?view=Storage%20wiring) · [Output paths](https://disk.roddy.world/classic-tv/?view=Output%20paths)
+
 ## Rear and right panel fit
 
 The rear and right fit gauge bolts under H1 and H2. Both STL files include raised lettering on the outside of the plastic, 0.63 mm proud of the wall. The carrier has matching top silkscreen. Paint the tops of the letters or use a filament change where appropriate for contrast.
