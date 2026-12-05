@@ -22,8 +22,12 @@ function createInspectionLabels(canvas,camera) {
   hdmi:['Tang HDMI out',[116,12,-2],24],
   analog:['Analog outputs',[63,6,-4],8,'composite'],
   display:['4-digit display',[30,19,139],13],
-  controls:['Channel controls',[160,6,138],4],
-  vol:['Volume − / +',[93,5,140],4],
+  controls:['CH − / +',[90.75,4,140],4,'buttons'],
+  knob:['Tuning knob',[172.5,6,150],7,'knob'],
+  latch:['POWER · push to latch',[-32,4.7,145],4],
+  lamp:['Red status LED',[-11.73,2,143],4],
+  tape:['Five VCR keys',[229,4,141],4],
+  vol:['VOL − / +',[124.75,5,140],4],
   ir:['IR receiver',[52,7,141],10],
   spare:['Slot 4 · available',[51,18,116.6],18,'ssd'],
   gVideo:['Video',[110,29.5,0],0,'game'],gLeft:['L / mono',[92,29.5,0],0,'game'],gRight:['R audio',[74,29.5,0],0,'game'],
@@ -39,7 +43,7 @@ function createInspectionLabels(canvas,camera) {
  ];
  for(const [id,title,position,group] of destinations)labels[id]=[title,position,0,group];
  const over=['storage','game','vcr','tang','pi','gpio'];
- const views={Assembled:over,Top:over,'Onboard selector':['selector','stereo','driver','fly','out'],'Input wiring':['game','vcr','gLoom','vLoom','selector'],'Capture USB':['out','usb'],'Power inlet':['dc','plug'],'Input banks':['gVideo','gLeft','gRight','vVideo','vLeft','vRight'],'Output paths':['vga','composite','svideo','audio'],Rear:['dc','game','vcr','hdmi','analog'],'Storage tray':['storage','spare','data','five','dc','pi'],'Storage wiring':['dc','storage','five','data','pi'],'GPIO ribbon':['gpio','pi','tang'],Front:['display','ir','vol','controls'],'Channel buttons':['controls','vol'],'Volume keys':['vol'],Stack:['storage','selector','gpio','pi','tang'],'TV OUT':['hdmi'],'Pi ports':['usb2','usb3','ether'],'Pi side':['pwr','h0','h1'],'Tang socket':['tang']};
+ const views={Assembled:over,Top:over,'Front controls':['latch','lamp','display','controls','vol','knob','tape'],'Onboard selector':['selector','stereo','driver','fly','out'],'Input wiring':['game','vcr','gLoom','vLoom','selector'],'Capture USB':['out','usb'],'Power inlet':['dc','plug'],'Input banks':['gVideo','gLeft','gRight','vVideo','vLeft','vRight'],'Output paths':['vga','composite','svideo','audio'],Rear:['dc','game','vcr','hdmi','analog'],'Storage tray':['storage','spare','data','five','dc','pi'],'Storage wiring':['dc','storage','five','data','pi'],'GPIO ribbon':['gpio','pi','tang'],Front:['display','ir','vol','controls'],'Channel buttons':['controls','vol'],'Volume keys':['vol'],Stack:['storage','selector','gpio','pi','tang'],'TV OUT':['hdmi'],'Pi ports':['usb2','usb3','ether'],'Pi side':['pwr','h0','h1'],'Tang socket':['tang']};
  const svg=document.querySelector('#leaders'),layer=document.querySelector('#partLabels');
  const entries={};
  for(const [id,[name,pos,lift,group]] of Object.entries(labels)){

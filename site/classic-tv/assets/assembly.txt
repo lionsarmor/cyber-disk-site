@@ -2,7 +2,7 @@
 
 [Open the interactive assembly](https://disk.roddy.world/classic-tv/)
 
-A **196 × 144 × 1.6 mm** four-layer prototype with a 3 mm radius on all four PCB corners for the Pi 5 and socketed Tang Nano 20K. Open `Classic-TV-A3.kicad_pro` with KiCad 10. The project includes the custom libraries and local connector fit models. The assembly inspector opens with every rear jack fitted. Select **Rear**, **Input banks** or **Pi side** to read the molded legends. Select **Bare PCB** to see the matching silkscreen. The STEP includes the carrier, rear input sockets and exposed ports on both compute boards.
+A **318 mm wide front rail on a 196 mm wide main board**, 144 mm deep and 1.6 mm thick, with four copper layers and 3 mm corner radii for the Pi 5 and socketed Tang Nano 20K. Open `Classic-TV-A3.kicad_pro` with KiCad 10. The project includes the custom libraries and local connector fit models. The assembly inspector opens with every rear jack fitted. Select **Rear**, **Input banks** or **Pi side** to read the molded legends. Select **Bare PCB** to see the matching silkscreen. The STEP includes the carrier, rear input sockets and exposed ports on both compute boards.
 
 ## Build the simple HDMI version
 
@@ -37,9 +37,22 @@ The assignments below use the original project's `display-knob.py`, `hardware-te
 
 **IR:** J5 is 3V3, GND, OUT in order. Wire the existing 3.3 V-compatible receiver to this header using its own pin labels.
 
-**Tuning:** fit SW1 **or** the SW2/SW3 button pair. CH− and CH+ use the same front-facing through-hole PTS645Vx39 switches and PCB orientation as VOL− and VOL+. SW2 and SW3 ground the A and B lines. Use input pull-ups and select encoder decoding or active-low button handling in the Pi software according to the fitted controls. The recovered code already uses pull-ups. Its original A/B pins (BCM5/6) and LED pin (BCM18) now carry pixels. Update those constants before using the recovered scripts on A3.
+**Tuning:** fit the knob, the channel buttons, or both for the front-panel fit study. The existing input modes share two GPIOs. CH− and CH+ use the same front-facing through-hole PTS645Vx39 switches and PCB orientation as VOL− and VOL+. SW2 and SW3 ground the A and B lines. Use input pull-ups and select encoder decoding or active-low button handling in the Pi software according to the fitted controls. The recovered code already uses pull-ups. Its original A/B pins (BCM5/6) and LED pin (BCM18) now carry pixels. Update those constants before using the recovered scripts on A3.
 
 **Optional number pad:** a USB keypad can connect to a spare Pi USB port. A bare seven-wire matrix needs a separate scanner. Its former expander and matrix header belong to A1. J7 supplies 3V3, GND and one spare GPIO.
+
+### Front controls and case preparation
+
+With the front toward you, the row runs **POWER · red indicator · display/IR · CH− · CH+ · VOL− · VOL+ · tuning knob · rewind · stop · play · pause · fast-forward**. The drawing origin is the original rear-left corner. The front rail spans X = −48 to 270 mm, and the rear remains X = 0 to 196 mm. H13 and H14 support the wings alongside the original mounting holes. Switch key centers for CH and VOL are X = 82.25, 99.25, 116.25 and 133.25 mm. The five tape keys are at X = 201, 215, 229, 243 and 257 mm. Their actuators face the front. The drawing includes the actual PTS645 right-angle switch geometry. D1 is the original GPIO26 status LED with its leads formed toward the front beside POWER.
+
+| Control | Carrier connection | Behavior and integration |
+|---|---|---|
+| SW6–SW10 | J22 pins 1–6 are GND, REW, STOP, PLAY, PAUSE, FF | Each momentary switch closes its own line to GND. Use pull-ups and debounce at the future input reader. |
+| SW11 | J23 pins 1–3 are switch terminal 2 (common), 1 and 3 | The E-Switch LC1258EENP mechanically latches with one press and releases with the next. Route its isolated contacts to a maintained-input power controller. Verify both switch positions with a meter. |
+| Front indicator | D1 and R4 | The Pi drives the red pilot. A power controller should request an orderly shutdown and wait for the Pi before disconnecting supply. |
+| Channel buttons and knob | Existing SW1 / SW2 / SW3 nets | The board can carry all three. The buttons share the encoder A and B nets. Independently decoding simultaneous knob and key actions needs a separate electrical or firmware design. |
+
+J23 has no supply connection. Software transport mapping, power sequencing, cap attachment, switch travel and physical case fit await bench work. The rendering is a case concept. [Inspect the PCB controls](https://disk.roddy.world/classic-tv/?view=Front%20controls) · [Mouser latching switch](https://www.mouser.com/en/ProductDetail/E-Switch/LC1258EENP) · [Revised front concept](../../docs/images/classic-tv-front-controls-concept.png)
 
 **Optional storage:** H9–H12 directly mount the optional four-slot Waveshare module on four insulating M2.5 standoffs. MP14 is its board-only fit model. Start with the Pi's microSD.
 

@@ -23,7 +23,7 @@ SW1,Tuning knob,Rotary_Encoder:RotaryEncoder_Bourns_Horizontal_PEC12R-2x17F-Sxxx
 SW2,Channel down,Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS,base
 SW3,Channel up,Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS,base
 R4,680,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,base
-D1,Status,LED_THT:LED_D3.0mm,base
+D1,Status,LED_THT:LED_D3.0mm_Horizontal_O6.35mm_Z2.0mm,base
 J8,VGA,Connector_Dsub:DSUB-15-HD_Socket_Horizontal_P2.29x1.90mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm,vga
 J15,RGBHV driver,Connector_JST:JST_XH_B7B-XH-A_1x07_P2.50mm_Vertical,vga
 J9,CVBS,ClassicTV:RCA_SparkFun_RA,composite
@@ -44,3 +44,13 @@ R5,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,volume
 SW5,Volume up,Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS,volume
 R6,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,volume
 MP14,Waveshare PCIE TO 4-CH NVME Board (B),ClassicTV:Fit_Waveshare_4CH_NVMe_B,optional storage
+SW6,VCR REW,Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS,front transport
+SW7,VCR STOP,Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS,front transport
+SW8,VCR PLAY,Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS,front transport
+SW9,VCR PAUSE,Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS,front transport
+SW10,VCR FF,Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS,front transport
+SW11,POWER latch,ClassicTV:LC1258EENP,front power
+J22,VCR control,Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,front transport
+J23,Power control,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,front power
+H13,Front rail mount,MountingHole:MountingHole_3.2mm_M3,base
+H14,Front rail mount,MountingHole:MountingHole_3.2mm_M3,base

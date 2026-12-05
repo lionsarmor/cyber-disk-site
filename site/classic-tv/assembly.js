@@ -21,31 +21,11 @@ function buildBoxAssembly({pcb,component,box,cyl,ring,mesh,mat,print}) {
  }
  part('Open chassis · cutaway fit concept',-14,'chassis');
  box(84.5,-10,71,235,2.4,157,'#3b4242');
+ // Temporary flat supports under the two front mounting holes.
+ for(const [x,width] of [[-40,18],[235.5,72]])box(x,-10,130,width,2.4,35,'#3b4242');
  for(const xx of [-31,200])box(xx,-7.8,71,2,4,157,'#515955');
- for(const p of pcb.parts.filter(p=>['H1','H2','H3','H4'].includes(p.ref)))cyl(p.x,-5.3,p.y,2.8,7.1,'gold','y',6);
+ for(const p of pcb.parts.filter(p=>['H1','H2','H3','H4','H13','H14'].includes(p.ref)))cyl(p.x,-5.3,p.y,2.8,7.1,'gold','y',6);
  for(const xx of [-24,191])for(const zz of [4,140])cyl(xx,-12,zz,4.2,2.8,'black');
- // Removable front dress panel. The cutaway is a case fit study, independent of the PCB export.
- part('Front faceplate · cutaway enclosure study',-14,'chassis');
- const front=new THREE.Shape();front.moveTo(-31,-9);front.lineTo(200,-9);front.lineTo(200,23);
- front.quadraticCurveTo(200,25,198,25);front.lineTo(-29,25);front.quadraticCurveTo(-31,25,-31,23);front.closePath();
- function aperture(cx,cy,w,h){
-  const path=new THREE.Path();path.moveTo(cx-w/2,cy-h/2);path.lineTo(cx-w/2,cy+h/2);
-  path.lineTo(cx+w/2,cy+h/2);path.lineTo(cx+w/2,cy-h/2);path.closePath();front.holes.push(path);
- }
- function roundOpening(cx,cy,r){const path=new THREE.Path();path.absarc(cx,cy,r,0,Math.PI*2,true);front.holes.push(path);}
- aperture(30,17,36,14);aperture(52,6.5,6,6);roundOpening(69,2.7,2.1);
- for(const xx of [84.25,101.25,133.75,149.75])roundOpening(xx,3.6,2.65);
- roundOpening(172.5,6.0,9.65);
- mesh(new THREE.ExtrudeGeometry(front,{depth:1.5,bevelEnabled:false}),'#424444',0,0,145.2);
- for(const [name,xx] of [['VOL −',84.25],['VOL +',101.25],['CH −',133.75],['CH +',149.75]]){
-  print(name,xx,10.1,146.78,12,'#e6ddc7',true);
- }
- print('RODDY  CLASSIC TV',63,20,146.78,26,'#e0d9bf',true);
- for(const yy of [-5.8,-4.3])box(98,yy,146.86,198,.3,.3,'#535959');
- for(const [xx,group] of [[84.25,'chassis'],[101.25,'chassis'],[133.75,'buttons'],[149.75,'buttons']]){
-  const cap=part('Front button extension · case fit study',4,group);cap.userData.trim=true;
-  cyl(xx,3.6,144,1.5,5.2,'black','z');cyl(xx,3.6,146.8,2.25,1.8,'#575f5d','z');
- }
  part('MP14 · Waveshare PCIe to 4-CH NVMe Board (B) · optional',18,'ssd');
  const corners=[[-40,-50.9],[40,-50.9],[-40,50.9],[40,50.9]];
  const shape=new THREE.Shape();

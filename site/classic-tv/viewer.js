@@ -2,14 +2,14 @@
 const byId=id=>document.getElementById(id);
 const outputNames={game:'Game inputs',vcr:'VCR inputs',vga:'VGA out',composite:'Video out',svideo:'S-Video out',audio:'Stereo out'};
 const presets={
- Assembled:[[164,237,262],[87,7,63]],'Onboard selector':[[150,78,156],[145,3,110]],'Input wiring':[[75,265,192],[97,12,56]],'Output paths':[[60,145,80],[60,3,15]],'Storage wiring':[[105,191,241],[98,9,75]],Top:[[98,316,72.05],[98,0,72]],
- Underside:[[185,-249,203],[98,-8,72]],Front:[[144,83,247],[95,5,124]],
- 'Storage tray':[[100,298,119],[98,5,75]],'Channel buttons':[[126,43,244],[116,2,132]],'Volume keys':[[91,35,198],[91,2,134]],Rear:[[84,29,-240],[84,18,0]],'Power inlet':[[-70,52,-80],[-8,12,12]],'Capture USB':[[248,188,124],[163,12,48]],'Input banks':[[65,40,-110],[63,29,-2]],'Pi side':[[290,28,58],[194,16,59]],'TV OUT':[[120,30,-78],[116,9,5]],'Pi ports':[[262,85,-92],[165,11,23]],'Tang socket':[[165,96,105],[116,8,30]],Stack:[[162,77,324],[99,-1,77]],'GPIO ribbon':[[68,124,142],[145,13,52]]
+ Assembled:[[183,290,330],[103,7,70]],'Front controls':[[110,91,282],[110,4,129]],'Onboard selector':[[150,78,156],[145,3,110]],'Input wiring':[[75,265,192],[97,12,56]],'Output paths':[[60,145,80],[60,3,15]],'Storage wiring':[[105,191,241],[98,9,75]],Top:[[98,316,72.05],[98,0,72]],
+ Underside:[[185,-249,203],[98,-8,72]],Front:[[111,44,310],[111,4,134]],
+ 'Storage tray':[[100,298,119],[98,5,75]],'Channel buttons':[[110,71,217],[108,3,136]],'Volume keys':[[91,35,198],[91,2,134]],Rear:[[84,29,-240],[84,18,0]],'Power inlet':[[-70,52,-80],[-8,12,12]],'Capture USB':[[248,188,124],[163,12,48]],'Input banks':[[65,40,-110],[63,29,-2]],'Pi side':[[290,28,58],[194,16,59]],'TV OUT':[[120,30,-78],[116,9,5]],'Pi ports':[[262,85,-92],[165,11,23]],'Tang socket':[[165,96,105],[116,8,30]],Stack:[[162,77,324],[99,-1,77]],'GPIO ribbon':[[68,124,142],[145,13,52]]
 };
 async function start(){
- const response=await fetch('assets/layout.json?rev=a3-rear-dc');if(!response.ok)throw Error('Layout unavailable');
+ const response=await fetch('assets/layout.json?rev=front-controls-1');if(!response.ok)throw Error('Layout unavailable');
  const pcb=await response.json();
- const pathsResponse=await fetch('assets/output-paths.json?rev=a3-rear-dc');if(!pathsResponse.ok)throw Error('Output routes unavailable');
+ const pathsResponse=await fetch('assets/output-paths.json?rev=front-controls-1');if(!pathsResponse.ok)throw Error('Output routes unavailable');
  const outputPaths=await pathsResponse.json();
  const scene=new THREE.Scene(), canvas=byId('view');
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
@@ -45,8 +45,8 @@ async function start(){
  function cable(points,r,c){const curve=new THREE.CatmullRomCurve3(points.map(a=>new THREE.Vector3(...a)));mesh(new THREE.TubeGeometry(curve,52,r,9,false),c,0,0,0);}
  const normalTexture=[],brightTexture=[],surfaces=[];
  function boardTexture(side,bright){
-  const a=document.createElement('canvas');const scale=10;a.width=196*scale;a.height=144*scale;const ctx=a.getContext('2d');ctx.scale(scale,scale);
-  ctx.fillStyle=side==='front'?'#23583e':'#265840';ctx.fillRect(0,0,196,144);
+  const a=document.createElement('canvas');const scale=10;a.width=318*scale;a.height=144*scale;const ctx=a.getContext('2d');ctx.scale(scale,scale);ctx.translate(48,0);
+  ctx.fillStyle=side==='front'?'#23583e':'#265840';ctx.fillRect(-48,0,318,144);
   ctx.lineCap='round';ctx.strokeStyle=bright?'#e7ad5b':'#387655';
   for(const [from,to,width] of pcb.copper[side]){ctx.lineWidth=bright?Math.max(.39,width):width+.14;ctx.beginPath();ctx.moveTo(...from);ctx.lineTo(...to);ctx.stroke();}
   function dot(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();}
@@ -56,14 +56,14 @@ async function start(){
    for(const p of pcb.parts.filter(p=>!p.ref.startsWith('H'))){ctx.textAlign='left';ctx.font='0.95px monospace';ctx.fillText(p.ref,p.x+1,p.y-2);}}
   const tex=new THREE.CanvasTexture(a);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return tex;
  }
- component('Four-layer carrier · 196 × 144 mm');
+ component('Four-layer carrier · 318 mm front · 196 mm rear · 144 mm deep');
  const shape=new THREE.Shape();pcb.outline.forEach(([x,z],n)=>n?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();
 
  for(const [x,y,drill] of pcb.drills.filter(d=>d[2]>=2.7)){const h=new THREE.Path();h.absarc(x,-y,drill/2,0,2*Math.PI,true);shape.holes.push(h);}
  const body=mesh(new THREE.ExtrudeGeometry(shape,{depth:1.6,bevelEnabled:false,curveSegments:10}), 'mask',0,-1.6,0);body.rotation.x=-Math.PI/2;
  for(const [i,side] of ['front','back'].entries()){
   normalTexture[i]=boardTexture(side,false);brightTexture[i]=boardTexture(side,true);const geom=new THREE.ShapeGeometry(shape,12),pos=geom.attributes.position,uv=geom.attributes.uv;
-  for(let j=0;j<pos.count;j++)uv.setXY(j,pos.getX(j)/196,1+pos.getY(j)/144);
+  for(let j=0;j<pos.count;j++)uv.setXY(j,(pos.getX(j)+48)/318,1+pos.getY(j)/144);
   const material=new THREE.MeshStandardMaterial({map:normalTexture[i],side:THREE.DoubleSide,roughness:.6,metalness:.12});
   const face=mesh(geom,material,0,i?-1.63:.03,0);face.rotation.x=-Math.PI/2;surfaces.push(material);
  }
@@ -155,13 +155,6 @@ async function start(){
  component('S-Video · MD-40S',8,'svideo').position.x=hardware('J10').x-84;box(84,6.4,7.2,14,12.8,12.4,'black');cyl(84,6.4,.8,4.8,1,'metal','z');cyl(84,6.4,.18,4.15,.48,'black','z');for(const [dx,dy] of [[-2,-1],[2,-1],[-1.3,1.25],[1.3,1.25]])cyl(84+dx,6.4+dy,-.08,.5,.24,'tin','z');
  component('VGA · DE-15 socket',8,'vga').position.x=-13;box(32.3,6.2,4,30.8,11.5,14,'metal');box(32.3,6.2,-3.4,19.5,8.5,2.3,'blue');for(let row=0;row<3;row++)for(let i=0;i<5;i++)cyl(27.3+i*2.3+(row%2)*1,4.15+row*2,-4.7,.58,.42,'black','z');for(const x of [19.8,44.8])cyl(x,6,-3.5,2.5,5,'tin','z',6);
  component('Tuning knob and push switch · SW1',7,'knob');box(172.5,6,131.3,12,12,13,'metal');cyl(172.5,6,143,3.4,10,'gold','z');cyl(172.5,6,149,9.1,8,'black','z');for(let i=0;i<32;i++){const a=i*Math.PI/16;box(172.5+8.9*Math.cos(a),6+8.9*Math.sin(a),149,.6,.6,7,'#495049');}ring(172.5,6,153.2,7.8,.41,'gold','z');box(172.5,11.2,153.35,.85,3.7,.4,'cream');
- for(const ref of ['SW2','SW3','SW4','SW5']){
-  const p=hardware(ref),x=p.x+2.25;
-  component(p.name+' · '+ref,4,ref==='SW2'||ref==='SW3'?'buttons':'');
-  box(x,3.5,p.y+1,7.1,6.8,5.3,'metal');cyl(x,3.6,p.y+5.2,1.75,3.9,'black','z');
-  for(const [px,pz] of Object.values(p.pads))box(px,1,pz,.55,2,.55,'tin');
- }
- component('Status LED · D1',4);cyl(70,2.6,137,1.5,4,'ruby');cyl(70,.8,137,1.85,.65,'ruby');
  component('J4 · four-pin display socket',0);
  box(29.81,3.8,135,10.16,7.6,2.54,'black');
  for(const [x,z] of Object.values(parts.J4.pads))box(x,7.64,z,1.12,.12,1.12,'gold');
@@ -192,7 +185,31 @@ async function start(){
  for(let i=0;i<3;i++)cable([[52+2.5*i,6,134],[49+i,8,137],[49.6+2.4*i,4,140]],.35,['ruby','black','cream'][i]);
  // Millimetre-scale meshes share the STEP fit-model geometry and print-brace generator.
  const loadGLB=url=>new Promise((resolve,reject)=>new THREE.GLTFLoader().load(url,resolve,undefined,reject));
- const [sockets,braceFile]=await Promise.all(['port-models','bezel-ports'].map(file=>loadGLB('assets/'+file+'.glb?rev=a3-rear-dc')));
+ const [sockets,braceFile,keyModel,ledModel,powerModel]=await Promise.all(['port-models','bezel-ports','tact-switch','status-led','power-latch'].map(file=>loadGLB('assets/'+file+'.glb?rev=front-controls-1')));
+ // Single-part STEP exports use the footprint origin and KiCad's board-bottom datum.
+ function fittedModel(ref,source,tag,group=''){
+  const p=hardware(ref),g=component(tag+' · '+ref,4,group);
+  source.scene.updateMatrixWorld(true);
+  source.scene.traverse(m=>{
+   if(!m.isMesh)return;
+   const copy=new THREE.Mesh(m.geometry,m.material);
+   copy.applyMatrix4(m.matrixWorld);copy.position.multiplyScalar(1000);copy.scale.multiplyScalar(1000);
+   copy.position.add(new THREE.Vector3(p.x,-1.6,p.y));
+   if(ref==='D1'&&m.material.color.g>2*m.material.color.r)copy.material=mat('ruby');
+   copy.castShadow=copy.receiveShadow=true;g.add(copy);pickables.push(copy);
+  });
+ }
+ const keyNames=['CH −','CH +','VOL −','VOL +','◀◀','■','▶','Ⅱ','▶▶'];
+ for(const [i,name] of keyNames.entries()){
+  const ref='SW'+(i+2),p=hardware(ref),cx=(p.pads['1'][0]+p.pads['2'][0])/2;
+  fittedModel(ref,keyModel,p.name+' · PTS645',i<2?'buttons':'');
+  const g=component(p.name+' · cap preview',4,i<2?'buttons':'');g.userData.keycap=true;
+  box(cx,3.55,p.y+5, i<4?13.8:12.9,6.4,2.8,'#dfcba6');
+  print(name,cx,3.55,p.y+6.44,i<4?11:8,'#322a21',true);
+ }
+ fittedModel('D1',ledModel,'Red power / status LED');fittedModel('SW11',powerModel,'Maintained POWER pushbutton');
+ const powerCap=component('POWER · latching key cap preview',4);powerCap.userData.keycap=true;
+ box(-32,4.7,146.2,14,7,3.8,'#cc8f36');print('POWER',-32,4.7,148.14,11,'#352b22',true);
  function jack(model,label,x,h,z,rotation,lift,group='',accent=''){
   const holder=component(label,lift,group);holder.position.set(x,h,z);holder.userData.seatedY=h;holder.rotation.y=rotation;
   const prefix=model+'_';
@@ -226,30 +243,30 @@ async function start(){
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();render();}
  function view(name){
   activeView=name;
-  if(['Onboard selector','Input wiring','Capture USB','Power inlet','Storage wiring','Output paths','Storage tray','Channel buttons'].includes(name)){
+  if(['Front controls','Channel buttons','Onboard selector','Input wiring','Capture USB','Power inlet','Storage wiring','Output paths','Storage tray','Channel buttons'].includes(name)){
    byId('model').value='assembly';byId('bare').checked=false;
   }
   if(name==='Power inlet')byId('bezel').checked=true;
   if(['Storage tray','Storage wiring','Power inlet'].includes(name))byId('ssd').checked=true;
-  if(name==='Channel buttons')byId('front').value='buttons';
+  if(name==='Channel buttons'||name==='Front controls')byId('front').value='both';
   if(['Capture USB','Power inlet','Input wiring','Storage wiring'].includes(name))byId('wiring').checked=true;
   if(['Onboard selector','Capture USB','Input wiring'].includes(name))for(const group of ['game','vcr'])byId('ports').querySelector('[data-port="'+group+'"]').checked=true;
   visibility();
   const [eye,target]=presets[name];camera.position.fromArray(eye);orbit.target.fromArray(target);
-  const aspect=canvas.clientWidth/canvas.clientHeight, span={'Onboard selector':86,Assembled:237,'Input wiring':211,'Storage wiring':210,'Storage tray':205,'Output paths':135,Rear:242,'Input banks':123,'Pi side':55}[name];
+  const aspect=canvas.clientWidth/canvas.clientHeight, span={Front:355,Stack:360,Top:340,'Front controls':350,'Channel buttons':100,'Onboard selector':86,Assembled:345,'Input wiring':211,'Storage wiring':210,'Storage tray':205,'Output paths':135,Rear:242,'Input banks':123,'Pi side':55}[name];
   if(span){const offset=camera.position.clone().sub(orbit.target);const distance=span/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*aspect)+14;camera.position.copy(orbit.target).add(offset.setLength(Math.max(offset.length(),distance)));}
   else if(aspect<1.22)camera.position.sub(orbit.target).multiplyScalar(1.35).add(orbit.target);
   camera.lookAt(orbit.target);orbit.update();byId('angle').textContent=name;document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===name));render();}
  for(const name of Object.keys(presets)){const b=document.createElement('button');b.textContent=name;b.onclick=()=>view(name);byId('views').append(b);}
  for(const [key,title] of Object.entries(outputNames)){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=true;c.dataset.port=key;c.oninput=visibility;l.append(c,document.createTextNode(title));byId('ports').append(l);}
  let cadModel,loadingCAD;
- const assemblyInputs=()=>[byId('front'),byId('digits'),byId('bezel'),byId('bare'),byId('ssd'),byId('wiring'),byId('trace'),byId('explode'),...byId('ports').querySelectorAll('input')];
+ const assemblyInputs=()=>[byId('front'),byId('digits'),byId('bezel'),byId('bare'),byId('ssd'),byId('wiring'),byId('trace'),byId('caps'),byId('explode'),...byId('ports').querySelectorAll('input')];
  byId('model').onchange=async()=>{
   const cad=byId('model').value==='cad';
   if(cad&&!cadModel){
    byId('status').hidden=false;byId('status').textContent='Loading KiCad geometry…';
    try{
-    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb?rev=a3-rear-dc',resolve,undefined,reject));
+    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb?rev=front-controls-1',resolve,undefined,reject));
     const gltf=await loadingCAD;
     if(!cadModel){cadModel=gltf.scene;cadModel.scale.setScalar(1000);scene.add(cadModel);}
    }catch(error){loadingCAD=null;byId('model').value='assembly';visibility();byId('status').hidden=false;byId('status').textContent='Could not load CAD. Select KiCad again to retry.';return;}
@@ -263,7 +280,7 @@ async function start(){
   const bare=byId('bare').checked;
   for(const g of groups)g.visible=!bare || g===groups[0];
   for(const c of byId('ports').querySelectorAll('input'))for(const g of portGroups[c.dataset.port])g.visible=c.checked&&!bare;
-  for(const key of ['knob','buttons'])for(const g of portGroups[key])g.visible=!bare&&byId('front').value===key;
+  for(const key of ['knob','buttons'])for(const g of portGroups[key])g.visible=!bare&&(byId('front').value===key||byId('front').value==='both');
   bezel.visible=byId('bezel').checked&&!bare;for(const {o,group,blank} of populations){const fitted=group==='storage'?byId('ssd').checked:byId('ports').querySelector('[data-port="'+group+'"]').checked;o.visible=blank?!fitted:fitted;}for(const g of portGroups.ssd)g.visible=byId('ssd').checked&&!bare;
   const inputsFitted=['game','vcr'].some(k=>byId('ports').querySelector('[data-port="'+k+'"]').checked);
   for(const g of portGroups.captureUSB)g.visible=activeView==='Capture USB'&&inputsFitted&&byId('wiring').checked&&!bare;
@@ -272,15 +289,16 @@ async function start(){
   for(const g of groups)if(g.userData.trim&&!byId('bezel').checked)g.visible=false;
   for(const g of portGroups.outputTraces)g.visible=activeView==='Output paths'&&byId('ports').querySelector('[data-port="'+g.userData.population+'"]').checked;
   for(const g of portGroups.chassis)g.visible=byId('bezel').checked&&!bare;
+  for(const g of groups)if(g.userData.keycap&&!byId('caps').checked)g.visible=false;
   if(cad)groups.forEach(g=>g.visible=false);byId('status').hidden=true;render();
  }
- byId('wiring').oninput=visibility;byId('labels').oninput=render;byId('front').onchange=visibility;byId('ssd').oninput=visibility;byId('bare').oninput=visibility;
+ byId('caps').oninput=visibility;byId('wiring').oninput=visibility;byId('labels').oninput=render;byId('front').onchange=visibility;byId('ssd').oninput=visibility;byId('bare').oninput=visibility;
  byId('trace').oninput=e=>{showCopper=e.target.checked;surfaces.forEach((m,i)=>{m.map=showCopper?brightTexture[i]:normalTexture[i];m.needsUpdate=true;});render();};
  byId('explode').oninput=e=>{depth=Number(e.target.value)/100;byId('amount').textContent=e.target.value+'%';groups.forEach(g=>g.position.y=(g.userData.seatedY||0)+depth*g.userData.explode);updateWires(depth);render();};
  byId('reset').onclick=()=>{
-  byId('model').value='assembly';for(const id of ['ssd','bezel','labels','wiring'])byId(id).checked=true;
+  byId('model').value='assembly';for(const id of ['ssd','bezel','labels','wiring','caps'])byId(id).checked=true;
   for(const c of byId('ports').querySelectorAll('input'))c.checked=true;
-  byId('bare').checked=false;byId('front').value='knob';byId('digits').value='green';byId('digits').dispatchEvent(new Event('change'));
+  byId('bare').checked=false;byId('front').value='both';byId('digits').value='green';byId('digits').dispatchEvent(new Event('change'));
   byId('trace').checked=false;byId('trace').dispatchEvent(new Event('input'));byId('explode').value=0;byId('explode').dispatchEvent(new Event('input'));byId('status').hidden=true;view('Assembled');};
  byId('full').onclick=async()=>{const el=canvas.parentElement;if(document.fullscreenElement)await document.exitFullscreen();else if(el.requestFullscreen){try{await el.requestFullscreen();}catch{el.classList.toggle('expanded');}}else el.classList.toggle('expanded');resize();};
  const ray=new THREE.Raycaster();let start;
@@ -293,4 +311,4 @@ async function start(){
  };
  new ResizeObserver(resize).observe(canvas.parentElement);resize();visibility();const requested=new URLSearchParams(location.search).get('view');view(Object.hasOwn(presets,requested)?requested:'Assembled');byId('status').hidden=true;canvas.dataset.ready='true';
 }
-start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp?rev=a3-rear-dc), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});
+start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp?rev=front-controls-1), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});
