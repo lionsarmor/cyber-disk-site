@@ -2,25 +2,31 @@
 const stage=document.querySelector('.case-stage'), canvas=stage.querySelector('canvas');
 const poster=stage.querySelector('.poster'),statusLine=stage.querySelector('[role=status]');
 const query=new URLSearchParams(location.search);
-let edition='compact-a4',angle=['front','rear','inside','exploded','underside','fascia','frontparts'].includes(query.get('angle'))?query.get('angle'):'front';
+let edition='compact-a4',angle=['front','rear','inside','exploded','underside','fascia','frontparts','piside','coveroff'].includes(query.get('angle'))?query.get('angle'):'front';
 let renderer,scene,camera,orbit,model,lid,request=0;
-const posterURL=(tag,view)=>'assets/compact-a4-'+view+'.webp?v=split-front';
+const posterURL=(tag,view)=>'assets/compact-a4-'+view+'.webp?v=service-cover';
 function links(){
  for(const a of document.querySelectorAll('[data-image]')){a.href=posterURL(edition,a.dataset.image);a.querySelector('img').src=a.href;}
 }
 function frame(next){
- angle=next;poster.src=posterURL(edition,angle);poster.alt='RODDY Classic TV + VCR'+', '+{front:'front panel',rear:'rear ports',inside:'installed electronics',exploded:'raised lid',underside:'feet and underside',fascia:'rear face of the button panel',frontparts:'separate cream bezel and walnut faceplate'}[angle];
+ angle=next;poster.src=posterURL(edition,angle);poster.alt='RODDY Classic TV + VCR'+', '+{front:'front panel',rear:'rear ports',inside:'installed electronics',exploded:'raised lid',underside:'feet and underside',fascia:'rear face of the button panel',frontparts:'separate cream bezel and walnut faceplate',piside:'Pi side with HDMI cover fitted',coveroff:'Pi micro-HDMI cover removed'}[angle];
  document.querySelectorAll('[data-camera]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.camera===angle));
  if(!model)return;
  model.traverse(m=>{
   if(!m.isMesh)return;
+  if(m.name.startsWith('Pi_HDMI_cover')){
+   const removed=angle==='coveroff',center=new THREE.Vector3(.2054,.0328,.0511);
+   m.rotation.y=removed?2.27:0;
+   m.position.copy(center).sub(center.clone().applyQuaternion(m.quaternion));
+   if(removed){m.position.x+=.036;m.position.y+=.076;}
+  }
   const bezel=m.name.startsWith('Sculpted_bezel');
   if(bezel)m.position.y=angle==='frontparts'?.080:0;
   if(angle==='frontparts'){m.visible=bezel||m.name.startsWith('Fascia');return;}
   m.visible=angle!=='fascia'||/^(Fascia|Dial|CH[+−]|VOL[+−]|POWER[_ ]?[23]$|REW|STOP|PLAY|PAUSE|FF[_ ]|Smoked[_ ]lens|Power[_ ]pilot)/.test(m.name);
  });
  lid.visible=angle!=='inside';lid.position.set(0,angle==='exploded'?.09:0,angle==='exploded'?-.043:0);
- const views={front:[-.26,.113,1],rear:[.31,.34,-1],inside:[.13,1.8,.85],exploded:[-.65,.6,1],underside:[-.25,-1.3,.67],fascia:[.38,.43,-1],frontparts:[-.20,.22,1]};
+ const views={front:[-.26,.113,1],rear:[.31,.34,-1],inside:[.13,1.8,.85],exploded:[-.65,.6,1],underside:[-.25,-1.3,.67],fascia:[.38,.43,-1],frontparts:[-.20,.22,1],piside:[1,.32,.80],coveroff:[1,.26,-.38]};
  const target=new THREE.Vector3(.085,angle==='exploded'?.072:angle==='inside'?.018:.030,.072);
  const rays=new THREE.Vector3(...views[angle]).normalize();
  const vertical=angle==='exploded'?.245:angle==='inside'?.225:.161;
@@ -36,6 +42,11 @@ function frame(next){
   for(const x of [min.x,max.x])for(const y of [min.y,max.y])for(const z of [min.z,max.z])
    corners.push(new THREE.Vector3(x,y,z).applyMatrix4(mesh.matrixWorld));
  });
+ if(angle==='coveroff'){
+  corners.length=0;
+  for(const x of [.19,.23])for(const y of [.016,.116])for(const z of [.014,.10])
+   corners.push(new THREE.Vector3(x,y,z));
+ }
  for(let pass=0;pass<4;pass++){
   camera.updateMatrixWorld();const bounds=new THREE.Box2();
   for(const corner of corners){const p=corner.clone().project(camera);bounds.expandByPoint(p);}
@@ -83,7 +94,7 @@ async function choose(tag){
  if(!renderer){statusLine.hidden=true;return;}
  statusLine.textContent='Loading interactive model…';statusLine.hidden=false;
  try{
-  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb?v=split-front',ok,undefined,fail));
+  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb?v=service-cover',ok,undefined,fail));
   if(id!==request){free(gltf.scene);return;}
   model=gltf.scene;lid=model.getObjectByName('Removable_lid');
   model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;if(m.material.isMeshStandardMaterial)m.material.envMapIntensity=.48;}});
