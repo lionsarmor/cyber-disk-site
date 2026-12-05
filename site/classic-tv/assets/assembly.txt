@@ -49,11 +49,13 @@ The rear headers accept **already conditioned analog signals** from the selected
 | --- | --- | --- | --- |
 | TV OUT | The Tang’s own rear-facing HDMI socket | Full-size HDMI cable | Direct through the bezel |
 | VGA | J8 + J15 | R, GND, G, GND, B, H, V | Analog RGBHV driver at the chosen monitor timing |
-| Composite | J9 + J16 | CVBS, GND | SD encoder with composite output |
+| Composite video OUT (yellow RCA) | J9 + J16 | CVBS, GND | SD encoder with composite output |
 | S-Video | J10 + J17 | Y, GND, C, GND | SD encoder with luma and chroma outputs |
 | Stereo | J19–20 + J21 | L, GND, R | Line-level stereo DAC |
 
 Composite and S-Video may share an encoder with separately driven outputs. Qualify combined loads before promising simultaneous playback. A converter using the Tang's HDMI output also needs an active distributor to drive a second independent HDMI sink. The A3 rear/right fit bezel locates the direct ports. No RF stage or coax footprint is included.
+
+CVBS means composite video. The yellow RCA jack carries picture brightness, color and synchronization together. The white and red RCA jacks carry audio separately.
 
 ## External inputs
 
@@ -61,7 +63,7 @@ All A3 external A/V jacks are outputs. Tang HDMI drives the TV. The two Pi micro
 
 For a future input panel, the first choice is a dedicated **AV IN** bank with yellow composite video, white L/mono and red R line audio. Use a decoder/capture module for video and an audio input stage for sound. A Pi-compatible USB capture device can prototype this path before a PCB change. Check VCR field handling, real 240p console compatibility and button-to-picture delay with the chosen device. [Composite, S-Video and stereo wiring reference](https://www.elgato.com/us/en/explorer/products/capture/video-capture-quick-start-guide/)
 
-One bank can be assigned to channel 3 or 4. To keep both devices plugged in, the proposed build adds **GAME IN** on the front and **VCR IN** at the rear, with a selector for video and both audio channels feeding one capture module. Both sources can keep playing, with one captured at a time. S-Video IN can be added later and share the audio jacks of its bank. These jacks and the capture module are proposals for the next revision.
+Place both proposed input banks on the rear panel. Label one **GAME IN** (default channel 3) and the other **VCR IN** (default channel 4). Each gets its own yellow video and white/red audio jacks. A selector feeds one bank’s video and both audio channels to the capture module. Both sources can keep playing, with one captured at a time. S-Video IN can be added later and share the audio jacks of its bank. These jacks and the capture module are proposals for the next revision.
 
 ## Rear and right panel fit
 
