@@ -1,0 +1,55 @@
+Reference,Keyboard first,Add mouse,Full total,Value,Manufacturer,MPN,Home-build note
+J1,1,0,1,USB-C 5V POWER,Same Sky,UJ20-C-R-G-TH-1-P14-TR,Carrier USB-C socket is NOT breadboard-grid compatible. For home bring-up omit J1/R27/R28 and feed current-limited 5V at F1 input plus GND.
+F1,1,0,1,1.5A fast 5x20,Eaton,BK1/GMA-1.5-R,Use inline holder Littelfuse 01500274Z; carrier fuse clips not needed.
+JP1,1,0,1,REMOVE FOR PC USB,Samtec,TSW-102-07-T-S,Clearly labeled removable jumper wire may replace header/shunt.
+M1,1,0,1,RP2040-Zero SOCKETS,hiBCTR,ASIN B0DXL12W59,Use perimeter header leads; end contacts do not share the breadboard grid. No carrier female sockets needed.
+C1,1,0,1,4.7uF,Rubycon,50YXJ4.7M5X11,
+C2,1,0,1,10uF 10V,Panasonic,EEU-FR1H100,
+C3,1,0,1,100nF,Vishay,K104K15X7RF5TH5,
+J2,1,0,1,USB 1,Molex,67643-3910,Use passive USB-A breakout or solder short leads to the specified socket; it does not plug directly into breadboard.
+U1,1,0,1,TPS2042P,Texas Instruments,TPS2042P,
+R1,1,0,1,22R,Yageo,MFR-25FRF52-22R,
+R2,1,0,1,22R,Yageo,MFR-25FRF52-22R,
+R3,1,0,1,15k,Yageo,MFR-25FBF52-15K,
+R4,1,0,1,15k,Yageo,MFR-25FBF52-15K,
+R5,1,0,1,2.2k,Yageo,MFR-25FBF52-2K2,
+C4,1,0,1,100nF,Vishay,K104K15X7RF5TH5,
+C5,1,0,1,220uF 10V,Panasonic,EEU-FR1C221,
+C6,1,0,1,100nF,Vishay,K104K15X7RF5TH5,
+D1,1,0,1,RED FAULT,Kingbright,WP710A10ID,
+J3,0,1,1,USB 2,Molex,67643-3910,Use passive USB-A breakout or solder short leads to the specified socket; it does not plug directly into breadboard.
+R6,0,1,1,22R,Yageo,MFR-25FRF52-22R,
+R7,0,1,1,22R,Yageo,MFR-25FRF52-22R,
+R8,0,1,1,15k,Yageo,MFR-25FBF52-15K,
+R9,0,1,1,15k,Yageo,MFR-25FBF52-15K,
+R10,0,1,1,2.2k,Yageo,MFR-25FBF52-2K2,
+C7,0,1,1,220uF 10V,Panasonic,EEU-FR1C221,
+C8,0,1,1,100nF,Vishay,K104K15X7RF5TH5,
+D2,0,1,1,RED FAULT,Kingbright,WP710A10ID,
+J4,1,0,1,KBD PS/2 MD-60S,Same Sky,MD-60S,"Mount MD-60S on the included breakout PCB, then use straight-through male/male PS2 cable."
+J5,0,1,1,MOUSE PS/2 MD-60S,Same Sky,MD-60S,"Mount MD-60S on the included breakout PCB, then use straight-through male/male PS2 cable."
+Q1,1,0,1,2N3904,onsemi,2N3904BU,
+R11,1,0,1,2.2k,Yageo,MFR-25FBF52-2K2,
+R12,1,0,1,47k,Yageo,MFR-25FBF52-47K,
+R13,1,0,1,4.7k,Yageo,MFR-25FBF52-4K7,
+R14,1,0,1,100k,Yageo,MFR-25FBF52-100K,
+Q2,1,0,1,2N3904,onsemi,2N3904BU,
+R15,1,0,1,2.2k,Yageo,MFR-25FBF52-2K2,
+R16,1,0,1,47k,Yageo,MFR-25FBF52-47K,
+R17,1,0,1,4.7k,Yageo,MFR-25FBF52-4K7,
+R18,1,0,1,100k,Yageo,MFR-25FBF52-100K,
+Q3,0,1,1,2N3904,onsemi,2N3904BU,
+R19,0,1,1,2.2k,Yageo,MFR-25FBF52-2K2,
+R20,0,1,1,47k,Yageo,MFR-25FBF52-47K,
+R21,0,1,1,4.7k,Yageo,MFR-25FBF52-4K7,
+R22,0,1,1,100k,Yageo,MFR-25FBF52-100K,
+Q4,0,1,1,2N3904,onsemi,2N3904BU,
+R23,0,1,1,2.2k,Yageo,MFR-25FBF52-2K2,
+R24,0,1,1,47k,Yageo,MFR-25FBF52-47K,
+R25,0,1,1,4.7k,Yageo,MFR-25FBF52-4K7,
+R26,0,1,1,100k,Yageo,MFR-25FBF52-100K,
+U2,1,0,1,CD4050BE,Texas Instruments,CD4050BE,
+R27,1,0,1,5.1k,Yageo,MFR-25FBF52-5K1,Carrier USB-C Rd only; omit when powering breadboard directly from current-limited 5V supply.
+R28,1,0,1,5.1k,Yageo,MFR-25FBF52-5K1,Carrier USB-C Rd only; omit when powering breadboard directly from current-limited 5V supply.
+D3,1,0,1,GREEN POWER,Kingbright,WP934CB/GD,Green right-angle power LED: pin1 cathode toGND; pin2 anode viaR29 to5V_BOARD. Put leads in separate strips.
+R29,1,0,1,680R,Yageo,MFR-25FBF52-680R,680ohm series resistor for D3; never connect LED directly to5V.

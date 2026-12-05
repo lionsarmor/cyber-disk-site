@@ -1,0 +1,43 @@
+{
+  "status": "Engineering enclosure prototype; unprinted and unmeasured",
+  "board_width": 100.0,
+  "board_depth": 75.0,
+  "board_thickness": 1.6,
+  "pcb_bottom_z": 7.4,
+  "wall": 2.4,
+  "floor": 2.4,
+  "roof": 2.4,
+  "height": 30.0,
+  "side_margin": 4.4,
+  "outer_corner_radius": 5.2,
+  "seam_z": 16.0,
+  "lid_fit_clearance": 0.4,
+  "beam_thickness": 1.2,
+  "beam_width": 6.0,
+  "hook_projection": 1.0,
+  "hook_top_z": 13.3,
+  "hook_bottom_z": 11.0,
+  "board_capture_gap": 0.3,
+  "locator_diameter": 2.6,
+  "printer": "Bambu Lab X1 Carbon",
+  "nozzle_mm": 0.4,
+  "layer_height_mm": 0.16,
+  "material": "Unfilled ABS; use a calibrated matching filament profile",
+  "rear_snap_centers": [
+    10,
+    99
+  ],
+  "front_snap_centers": [
+    10,
+    90
+  ],
+  "power_edge": "rear USB edge",
+  "revision": "A.1 - internal service-port guard and rear power legend",
+  "service_usb_guard": {
+    "x0": 12.5,
+    "x1": 24.5,
+    "y0": 0.3,
+    "y1": 2.7,
+    "z0": 19.2
+  }
+}

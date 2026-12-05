@@ -1,0 +1,135 @@
+LINK COMMANDER — Rev E THT / Rev F SMT — 2026-10-15
+
+DECISION
+Ready for manufacturer DFM review and quoting of HARDWARE PROTOTYPES.
+Both boards are routed and manufacturing exports are supplied. Release to
+fabrication/assembly only after the connector/module fit gates below are
+accepted. No physical unit was built or tested in this release. Not a
+verified finished product, and not approved for direct customer fulfillment.
+
+RELEASES
+v0.4.0-baseline: unchanged Rev D at commit 2416d2e. Two seven-pin DIN sockets,
+THT carrier. Historical reference; its old purchasing/cable files do NOT
+apply to Rev E.
+Rev E THT: standard six-pin PS/2 sockets, socketed DIP chips, leaded
+passives and TO-92 transistors. RP2040 module remains removable.
+Rev F SMT: same functional circuit; 45 top-side SMT components,
+SOIC chips, SOT-23 transistors and 0805/1206 passives. USB, PS/2, fuse clips,
+USB-C power socket and module sockets remain THT for strength/serviceability.
+PCBWay should quote mixed assembly, not an SMT-only job.
+
+WHAT CHANGED
+J4/J5: Same Sky MD-60S, post-2022 footprint, replacing SDS-70J.
+PS/2 pinout now follows the X16 hardware reference: 1 DATA, 2 NC, 3 GND,
+4 target +5V, 5 CLOCK, 6 NC; metal mounting contact is board pad 7/GND.
+Use two straight-through mini-DIN-6 MALE-to-MALE PS/2 cables. The old
+seven-pin custom cable is incompatible. No USB-to-PS/2 passive adapters.
+SMT Q1-Q4 use MMBT3904LT1G: pin 1 BASE, 2 EMITTER, 3 COLLECTOR.
+THT 2N3904BU is pin 1 EMITTER, 2 BASE, 3 COLLECTOR. This is explicitly
+remapped, not a package-name swap. U1 uses TPS2042DR, U2 CD4050BDR.
+
+CAD CHECKS COMPLETED
+Both: 84 canonical positions, 40 named nets; exact schematic/PCB/canonical
+net agreement. PCB DRC: 0 violations, 0 unconnected pads, 0 footprint errors.
+Schematic ERC: 0 errors, 0 warnings. Generated symbols use passive pin types;
+ERC is a topology check, NOT a model of power-drive conflicts or behavior.
+Separate assertions check GPIO assignments, transistor pin order, CD4050
+supply/sense pins, TPS2042 enable/output/fault pins, USB resistors, and target
+5V isolation from the external board/module power rails.
+Footprint overlap and plated/nonplated hole-in-courtyard checks enabled.
+Missing-courtyard check remains ignored for graphics/test/fiducial features;
+this is not a complete 3D interference or enclosure analysis.
+
+PHYSICAL FIT GATES BEFORE FABRICATION / ASSEMBLY
+1. J4/J5 MUST be MD-60S date code AFTER 2022-03-03, matching md-s.pdf rev1.09
+   p3. Older MD-60S uses a different hole pattern. Six finished 1.00mm PTH
+   holes and one 2.2 x 0.7mm plated routed slot per socket. Obtain one sample
+   or a supplier dimensional confirmation; check it against FIT_CHECK PDF.
+2. M1 clone is user-supplied hiBCTR RP2040-Zero, ASIN B0DXL12W59. Nominal
+   Waveshare geometry is not evidence that every clone matches. Measure
+   the actual module: 18 x 23.5mm outline, side rows 15.24mm apart, 2.54mm
+   pitch; bottom row is offset 0.21mm from last side contacts. See fit sheet.
+   Use TWO 9-way sockets and FIVE rotated individual sockets. Only 0.13mm
+   nominal lateral clearance exists at corner housings; tolerance stack-up
+   is unverified. Fit actual sockets/module together without force before
+   soldering. If they collide, stop and revise socket choice/footprint.
+3. USB and PS/2 connector mating faces remain exposed at opposite board
+   edges. Plug overmolds/cable strain relief need free space outside PCB.
+   USB-A bodies project beyond the edge. Do not design an enclosure from
+   board outline alone. No enclosure or plug-body fit has been validated.
+4. Four 3.2mm mounting holes accept M3 hardware. Use insulated standoffs;
+   verify screw-head, underside lead and fuse clearances. Keep conductive
+   surfaces away from exposed solder joints. PCBWay must verify sourcing,
+   solderability and placement rotations against the actual supplied parts.
+
+ELECTRICAL / FIRMWARE LIMITS
+There is NO working USB-host-to-PS/2 bridge firmware in this repository.
+The firmware contract is a requirement, not a flashable image. Pico PIO USB
+is a possible basis; two independent host ports and target protocol support
+still require implementation. This task did not implement that firmware.
+The two-layer USB routes are not impedance controlled or length matched;
+review/usb-route-metrics.json is trace inventory, not USB compliance proof.
+Check low/full-speed USB waveforms, attach/inrush behavior and enumeration
+on prototypes. Receiver compatibility is device/firmware dependent.
+CD4050 operation at 3.3V, PS/2 edges/cable capacitance, transistor timing,
+supply sequencing and power-off behavior need bench measurement. Earlier
+Rev D nominal simulation is not validation of the new board.
+No added connector ESD suppressors or reverse-polarity protection. USB port
+power switches/fuse do not replace those protections. Current version is
+for controlled bench prototypes. Product qualification remains outstanding.
+JP1 must be removed before connecting module USB-C to a powered computer.
+Use a dedicated USB-C charger advertising5V/3A, not a computer port; never apply9V/12V. Target PS/2 +5V only
+feeds signal pull-ups. Connect/disconnect PS/2 cables with all power off.
+
+RECOMMENDED FIRST BUILD
+Quote 5 bare THT boards / assemble 1 by hand for bring-up; separately quote
+5 SMT boards / assemble 1-2 with mixed assembly. These are proposed quote
+quantities, not a purchase authorization or confirmed supplier minimum.
+Resolve fit gates first. Ship every initial prototype to Roddy. Approve a
+known-good firmware + physical test procedure + sample before any batch
+or customer-direct assembly/dispatch arrangement.
+
+2026-10-15 GROUPED PS/2 PLACEMENT AND 3D VIEWER UPDATE
+E/F now place J4/J5 at X50/X70mm on the same Y85mm edge,20mm centre spacing.
+This leaves a nominal6mm gap between14mm socket housings. Verify actual cable
+boot clearance. The common board is100x75x1.6mm; all four mounting holes and external connectors match E/F. Flat THT resistors set the package spacing.
+Both boards were rerouted; the old SMT supply-route patch is superseded.
+G's carrier reference follows E; its separate single-socket breakout is unchanged
+electrically. D remains the byte-preserved historical DIN baseline.
+
+3D parts are bundled beside the active projects. Read kicad/models/READ_ME.txt:
+the manufacturer MD-60S model depicts older +/-3.25mm outer pins; specified
+post-2022 holes remain +/-3.40mm. The Waveshare module model aligns eighteen
+side pads but its end-row holes differ0.21mm from the nominal clone footprint.
+These discrepancies reinforce the existing mandatory actual-part sample-fit gate.
+Do not order production carriers from the 3D appearance alone.
+
+COMPACT USB-C POWER REVISION
+J1: Same Sky UJ20-C-R-G-TH-1-P14-TR, specified for1.6mm PCB.
+ALL14 electrical contacts and four shell anchors are plated through-hole.
+The upright mouth accepts the cable from the REAR beside both USB-A ports.
+J1 PCB origin is X97.5/Y10mm, board-datum X87.5/Y0, rotation0.
+The two PS/2 sockets face the opposite FRONT. E/F share this arrangement.
+The library is based on the datasheet TOP VIEW rotated180 degrees;
+that library footprint is placed at rotation0 on the rear board edge:
+A pins are in the +X footprint row; B pins are in the -X row. Signal holes
+are0.4mm, pads0.7mm; shell slots0.6x1.6mm. Inspect small contacts carefully.
+Do not substitute the16pin UJ20-C-H-G-TH-P16-TR: it specifies0.8mm PCB.
+
+R27/R28 are independent5.1k1% Rd resistors. They announce a sink; they do
+NOT request3A or detect available current. No PD/high-voltage negotiation.
+Require a qualified dedicated charger advertising5V/3A. General computer
+ports and lower-current chargers are outside this prototype power scope.
+C1 changed470uF ->4.7uF to reduce direct input capacitance. Port220uF caps
+remain behind TPS2042 controlled-rise switches. Total input capacitance,
+clone behavior, cold-start/inrush and source foldback need measurement.
+Test both cable orientations. Add source-current detection/gating before
+claiming broad USB-C source compatibility. Keep JP1 internal and accessible only after removing the lid; factory-fit the RUN shunt before dispatch.
+
+Manufacturing: confirm this exact MPN,1.6mm thickness, plated slots,
+0.4mm finished contact holes and0.15mm annular ring with PCBWay. Listed
+supplier stock is not a PCBWay sourcing commitment; request confirmation.
+
+ASSEMBLED PRODUCT DELIVERY CONTRACT — 2026-10-15
+The RP2040 module is installed, programmed and functionally tested by RODDY before delivery. JP1 shunt is fitted for RUN before closing the case. Customers use rear J1 USB-C 5V POWER only; module USB is internal service-only. Enclosure A.1 adds an integral insertion guard and rear power marking. No customer flashing, module removal or jumper changes are part of ordinary use.
+This is a release requirement, NOT completed firmware or a passed production test. Do not ship assembled functional products until bridge firmware, compatibility and electrical/thermal qualification pass. See ASSEMBLED_DELIVERY_CHECKLIST.txt.

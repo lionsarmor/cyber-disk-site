@@ -9,6 +9,11 @@ function assembly(){
 const carrier=assembly(), reader=assembly(), rig=new THREE.Group();
 const adapter=assembly(),hub=assembly(),nano=assembly();
 let parts;
+const companionViews = {
+ 'reader-pcb': {assembly: reader, dir: [.28,-.42,1], location: 'Plugs into J14 at the edge of the carrier.'},
+ 'hub-pcb': {assembly: hub, dir: [.28,-.42,-1], location: 'Plugs into J18/J19 beside the USB-A sockets in the rear service bay.'},
+ 'mars-adapter-pcb': {assembly: adapter, dir: [-.28,-.42,1], location: 'Sits directly below the Milk-V Mars compute module in the left bay.'}
+};
 const addedViews = {
  both:{dir:[-.38,-.72,1.30]},mars:{dir:[-.42,-.68,1.38]},tang:{dir:[.42,-.54,1.3]},
  controls:{dir:[.22,-.34,1.35]},bumpers:{dir:[-.32,-.37,-1.28]},
@@ -16,7 +21,7 @@ const addedViews = {
 };
 const point=(x,y,z)=>new THREE.Vector3(x,y,z);
 const state={view:'front',frame:0};
-const poses={...addedViews,
+const poses={...addedViews,...companionViews,
  front:{dir:[-.30,-.72,1]}, rear:{dir:[.28,-.66,-1]},
  pico:{dir:[-.34,-.68,-1],ref:'A1'},
  ports:{dir:[-1.05,-.41,-.66],refs:['J3','J4']},
@@ -127,6 +132,25 @@ function positionMarkers(){
  }
 }
 function showAssembly(view){
+ const companion=companionViews[view];
+ const locationNote=$('board-location');
+ locationNote.textContent=companion?.location || '';
+ locationNote.hidden=!companion;
+ if(companion){
+   for(const layer of Object.values(parts.layers))layer.visible=false;
+   for(const board of [carrier,reader,adapter,hub,nano]){
+     board.root.visible=board===companion.assembly;
+     board.root.position.set(0,0,0);
+   }
+   $('reader-module').checked=reader.root.visible;
+   $('reader-module').disabled=true;
+   $('components').disabled=true;
+   companion.assembly.hardware.visible=true;
+   return;
+ }
+ $('reader-module').disabled=false;
+ $('components').disabled=false;
+ for(const board of [carrier,reader])board.hardware.visible=$('components').checked;
  const fitted=Object.hasOwn(addedViews,view), stack=view==='stack',closed=view==='controls'||view==='bumpers';
  const l=parts.layers;
  const show=(g,visible,offset=0)=>{g.visible=visible;g.position.z=offset;};
@@ -170,7 +194,7 @@ function select(view,record){
  const rot=rig.quaternion,aim=point(...pose.dir).applyQuaternion(rot).normalize();
  const vertical=point(0,1,0),right=vertical.clone().cross(aim).normalize(), up=aim.clone().cross(right);
  let pts;
- if(fitted){pts=fittedPoints;} else if(pose.ref||pose.refs){
+ if(pose.assembly){pts=pose.assembly.outline;} else if(fitted){pts=fittedPoints;} else if(pose.ref||pose.refs){
    pts=(pose.refs||[pose.ref]).flatMap(ref=>{const [lo,hi]=carrier.bounds[ref];return corners(lo.map(n=>n-2),hi.map(n=>n+2));});
  } else if(pose.reader && reader.root.visible){
    pts=reader.outline;

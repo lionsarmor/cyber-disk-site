@@ -1,0 +1,14 @@
+{
+  "slide-snap-lid-PRINT.stl": {
+    "triangles": 124,
+    "non_two_manifold_edges": 0
+  },
+  "dongle-height-gauge-PRINT.stl": {
+    "triangles": 520,
+    "non_two_manifold_edges": 0
+  },
+  "slide-snap-base-PRINT.stl": {
+    "triangles": 540,
+    "non_two_manifold_edges": 0
+  }
+}

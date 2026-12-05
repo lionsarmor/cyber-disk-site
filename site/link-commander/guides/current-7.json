@@ -1,0 +1,54 @@
+{
+  "status": "PRINT-FIT PROTOTYPE; not mechanically qualified",
+  "units": "mm",
+  "wall": 1.6,
+  "floor": 1.6,
+  "lid": 1.6,
+  "slide_clearance_per_side": 0.2,
+  "cable_od_nominal": 4.0,
+  "connector_insert": "nominal 12 x 9 x 11 body; common 9.5mm mini-DIN shield; exposed mating length 6.5mm; sample measurement required",
+  "versions": {
+    "dongle-cable": {
+      "outside_mm": [
+        24.2,
+        49.3,
+        16.4
+      ],
+      "base_lid_intersection_mm3": 0.0,
+      "base_electronics_intersection_mm3": 0.0,
+      "lid_electronics_intersection_mm3": 0.0,
+      "component_clearance_top_mm": 1.275,
+      "base_solids": 1,
+      "lid_solids": 1,
+      "direct_insert_unverified": false
+    },
+    "dongle-direct-concept": {
+      "outside_mm": [
+        24.2,
+        56.1,
+        16.4
+      ],
+      "base_lid_intersection_mm3": 0.0,
+      "base_electronics_intersection_mm3": 0.0,
+      "lid_electronics_intersection_mm3": 0.0,
+      "component_clearance_top_mm": 1.275,
+      "base_solids": 1,
+      "lid_solids": 1,
+      "direct_insert_unverified": true
+    },
+    "through-hole-dual-cable": {
+      "outside_mm": [
+        76.2,
+        79.3,
+        21.4
+      ],
+      "base_lid_intersection_mm3": 0.0,
+      "base_electronics_intersection_mm3": 0.0,
+      "lid_electronics_intersection_mm3": 0.0,
+      "component_clearance_top_mm": 0.905,
+      "base_solids": 1,
+      "lid_solids": 1,
+      "direct_insert_unverified": false
+    }
+  }
+}

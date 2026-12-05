@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Component model notes</title><style>body{font:15px/1.65 system-ui;max-width:1000px;margin:40px auto;padding:0 22px;background:#f3f2ec;color:#243342}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}a{color:#235482}</style><a href="../guides.html">← Build guides</a><h1>Component model notes</h1><p><a href="enclosure-2.txt" download>Download source text</a></p><pre>3D VIEWER MODEL NOTES - 2026-10-15
+
+The models are for assembly visualization; no measured clone/socket fit is implied.
+Copper, drill geometry and part numbers remain governed by the CAD/BOM and datasheets.
+
+Stock parts: KiCad model library, https://gitlab.com/kicad/libraries/kicad-packages3D
+KiCad library license: CC BY-SA 4.0 with KiCad library exception; see STOCK_LICENSE.txt.
+
+MD60S_visual_reference.step: Same Sky MD-60S manufacturer model, rigidly rotated
+and translated to this footprint&#x27;s coordinate frame. Source:
+https://www.sameskydevices.com/product/resource/3dmodel/md-60s
+https://www.sameskydevices.com/cad-model-terms
+The supplied manufacturer&#x27;s model has outer signal-pin centres +/-3.25mm,
+whereas the specified post-2022 footprint uses +/-3.40mm. Body depth differs
+by about0.1mm. DO NOT use that older model to change the checked post-2022 holes.
+Its body width14mm establishes a nominal6mm housing gap at20mm socket centres;
+actual mating plug boots still require a sample check.
+
+RP2040_Zero_Waveshare.stp: original Waveshare STEP, no geometry modified.
+https://www.waveshare.com/wiki/RP2040-Zero
+https://files.waveshare.com/upload/f/f7/RP2040_Zero_stp.zip
+This is a visual stand-in for the specified hiBCTR clone, not a certified clone model.
+Placement (+0.05,-23.60,+12.13mm) aligns the eighteen side-row holes with the
+nominal carrier footprint. Its five end-row holes differ by0.21mm from the
+existing nominal footprint. Measure the actual clone before ordering the carrier;
+do not force a module into sockets or treat this viewer as fit approval.
+
+RP2040_socket_stack_nominal.step: stock KiCad header/socket shapes positioned
+at the carrier&#x27;s nominal pad coordinates. Socket height8.5mm, male spacer2.54mm.
+The end row uses five separate one-position sockets as required by the BOM.
+These generic illustrative bodies and heights must be checked against the actual
+Samtec socket dimensions and purchased strips.
+
+TE_terminal_nominal.wrl and Fuse_clips_5x20_nominal.wrl: original RODDY simplified
+visual approximations based on the existing footprints. They are NOT manufacturer
+STEP models and are NOT suitable for enclosure or tolerance sign-off.
+
+Mounting holes, test-point holes, fiducials and silkscreen logos intentionally
+have no separate component bodies. The underside breakout headers face down.
+
+USB_C_UJ20.step: Same Sky UJ20-C-R-G-TH-1-P14-TR manufacturer STEP, downloaded2026-10-15. RotationX90/Z180, translation(0,-7.9077,4.57)mm aligns contacts to datasheet TOP VIEW rotated180deg. Selected 3mm front overhang;1.6mm PCB. Model shell height differs drawing by0.1mm; sample fit required. No substitution with0.8mm-board16pin part.
+
+DIP-8/DIP-16 chip bodies now sit3.2mm above their socket model. Nominal KiCad visual stack; actual socket seating height must be checked.
+
+D3: Kingbright WP934CB/GD right-angle green power LED. Manufacturer STEP 934CB.STEP from https://www.kingbrightusa.com/images/catalog/3D/STEP/934CB.STEP normalized to cathode origin; lens points -X, axis z=5mm,2.54mm pin pitch. Dimensions checked against datasheet Rev15B https://www.kingbrightusa.com/images/catalog/spec/wp934cb-gd.pdf. Drawing overrides model; sample fit/brightness not verified.
+</pre>

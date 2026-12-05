@@ -2,7 +2,11 @@
 
 Website: https://disk.roddy.world/
 
-The home page links to Classic TV, Cyber Disk, Kestrel Pocket and Commander X16 Wedge. Existing Cyber Disk inspector query links still resolve to their models.
+The home page links to Classic TV, Cyber Disk, Kestrel Pocket, Commander X16 Wedge, Link Commander and Keychain Kreatures. Existing Cyber Disk inspector query links still resolve to their models.
+
+The Link Commander preview uses the public engineering inspector and assets from `lionsarmor/link-commander-site` at commit `3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d`. The model data and board drawings are served locally. Fabrication and assembly downloads point to the matching public release files.
+
+Keychain Kreatures uses the Shell B assembly meshes and print package. The Kestrel Carrier A3 inspector includes isolated reader, hub and Mars adapter views and links to the separate Management A2 board study.
 
 The Classic TV page at `classic-tv/` opens on the A3 direct HDMI build with a top-mounted Pi 5, a socketed Tang Nano 20K and a GPIO ribbon. It includes the optional-output assembly, a KiCad-derived 3D model, the board STEP, and a downloadable KiCad project with electrical and layout checks. See its assembly notes for physical qualification and converter requirements.
 

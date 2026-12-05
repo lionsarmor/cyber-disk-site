@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Print and assembly instructions</title><style>body{font:15px/1.65 system-ui;max-width:1000px;margin:40px auto;padding:0 22px;background:#f3f2ec;color:#243342}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}a{color:#235482}</style><a href="../guides.html">← Build guides</a><h1>Print and assembly instructions</h1><p><a href="enclosure-0.txt" download>Download source text</a></p><pre>RODDY LINK COMMANDER — ENCLOSURE A.1 / COMMON REV E + REV F
+15 October 2026
+
+START HERE
+1. Open print/SNAP_TEST_layout.3mf as a model in Bambu Studio. Select X1 Carbon, 0.4mm nozzle and your actual unfilled ABS filament/plate profile.
+2. Print the two small snap test pieces first. The lid coupon is already face down. Let both cool completely, then press together and release through the small wall window using a plastic pick. Check that the hook seats freely and survives at least 10 open/close cycles without whitening, cracking or loosening. Do not force a tight latch.
+3. Open print/COMMON_SHELL_X1C_layout.3mf as a model. The base is floor down; the lid&#x27;s broad EXTERIOR is on the bed. Keep those orientations. Two pieces are positioned inside the X1C&#x27;s 256mm plate, away from the front-left exclusion area. These are geometry-only 3MF files, not sliced machine profiles or G-code. Recheck the plate and toolhead exclusion areas in your installed Bambu Studio.
+4. Inspect the sliced layer view: four roof-rooted snap fingers, four board capture posts, port windows and short latch-window bridges. No supports are intended on the show surfaces. Do not accept supports fused into the snap clearances; use the coupon to qualify short overhangs before the full shell.
+
+STARTING PRINT SETTINGS — ADJUST TO YOUR ACTUAL ABS
+Nozzle: 0.4mm. Layer height: 0.16mm, initial layer 0.20mm.
+Walls: 4. Top/bottom: 8 layers. Infill: 15% gyroid.
+Outer-wall speed: 35mm/s. Seam: paint onto the rear/right corner, away from snaps and port apertures; no random seam.
+Brim: 8mm outer brim for the large parts, 0.10mm gap as a starting point. Calibrate bed adhesion on your plate; remove brim only after full cooling.
+Elephant-foot compensation: start at 0.15mm; geometry already has a 0.25mm show-face perimeter chamfer. Do not combine aggressive compensation with scaling.
+Temperatures: select the matching Bambu ABS or tested generic ABS profile for your actual filament and selected plate; do not assume one temperature fits all ABS. Bambu&#x27;s ABS guidance lists 240–280C nozzle and 90–100C PEI bed ranges. Do not use a PLA/cool-plate profile. Follow the plate&#x27;s adhesive/release-layer guidance.
+Keep the X1C closed while printing ABS; allow the chamber to warm from the bed and let the part cool gradually. Use suitable ventilation for ABS fumes without cold drafts through the print chamber. Do not add improvised chamber heaters or disable printer protections. Use unfilled ABS for the flexing latches, not ABS-CF/GF.
+Part cooling: use the matched ABS profile. Extra auxiliary cooling can cause uneven shrinkage; avoid increasing it to hide defects. Dry filament according to its maker.
+
+HOW THE DESIGN LIMITS VISIBLE LAYER LINES
+The lid has a broad, truly flat show face, printed against a clean smooth or satin PEI plate. That surface receives the plate finish rather than top-skin toolpaths. The base is also flat on the bed. No domed roof, shallow top slopes, raised lettering or external support scars.
+Sides are vertical with rounded corners, so 0.16mm layers do not produce stepped shallow slopes. Side layer lines will still exist: this is FDM, not a molded finish. A consistent slow outer-wall speed and a hidden aligned seam improve uniformity. A textured plate gives a deliberate texture on the large show face; it does not texture the side walls.
+Do not enable fuzzy skin globally: it changes latch, mounting and opening fits. If later desired, restrict it to selected cosmetic walls only, away from fit surfaces. Avoid vapor smoothing the snaps or interfaces; smoothing can change dimensions and material behavior. No chemical finishing is required by this design.
+
+ASSEMBLY
+Disconnect all power and cables. Inspect/trim solder tails without damaging joints. The PCB underside sits 5mm above the floor; confirm no actual lead or solder blob touches plastic. Four 2.6mm locating pegs enter the 3.2mm board holes. Fit either Rev E OR Rev F on the same supports, component side up. A conservative fuse-clip clearance envelope is checked.
+Align USB keyboard/mouse with the two USB-A openings, PS/2 sockets with the opposite two windows, power USB-C with the rear-right opening beside USB-A, and green D3 with the left LED aperture. The LED is recessed; no separate light pipe is needed for initial testing.
+Lower the lid straight and press near each corner latch until all four engage. The lid posts stop 0.3mm above the nominal PCB top and have relief bores over the locating pegs; do not preload components. The shell seam seats on the base wall, not the PCB. Check the integral lid baffle stays clear of the RP2040 USB shell; nominal clearance is 1.084mm. The recessed rear 5V POWER label identifies the only customer power input.
+To reopen, disconnect power; use a narrow plastic pick through each of the four latch windows to press its hook INWARD while gently lifting that corner. Avoid metal tools near a powered PCB. Do not pry against USB or PS/2 connector shells.
+CUSTOMER POWER: use only the rear USB-C marked 5V POWER. The RP2040 module USB-C is SERVICE ONLY, not a second customer power input. An unbroken rear wall and integral lid guard block it when closed. JP1 is factory-fitted for RUN and stays internal; no customer jumper setting or module programming is required in the planned assembled product.
+AUTHORIZED SERVICE: disconnect ALL external cables and power, open the lid, then remove JP1 BEFORE connecting module USB. Disconnect programming USB before refitting JP1. Never power both connectors together. The guard is not electrical isolation and is removed with the lid. Ship only after firmware installation, functional tests, JP1 verification and enclosure closure.
+
+FIT CHECKS BEFORE ACCEPTING THIS ENCLOSURE
+The exact E/F mechanical interfaces match in CAD. F1 screening uses its saved KiCad courtyard (7.70mm wide) with conservative vertical allowance; the earlier blanket 11mm envelope produced false capacitor overlaps. Nominal model overlap tests pass for both boards; the fuse has a conservative envelope because its assembled STEP model is unavailable. The actual hiBCTR clone, header/socket stack, fuse clips and connector tolerance are not measured. CAD model checks do not certify cable fit or electrical operation.
+Verify four mounting pegs and board seating; check every solder tail and lead clearance, especially the fuse and top-right support. Check the lid seats without touching the RP2040, fuse, capacitors or socketed chips. Confirm all four posts contact only mounting-hole keepouts.
+Try your actual USB-A, upright USB-C and both PS/2 cable boots with the shell closed: full insertion, no load on solder joints, and two PS/2 boots simultaneously. PS/2 openings are 18.6mm square, 20mm centers; larger boots may need revised windows. USB-A windows are 18mm wide. The drawings are not plug-overmold certificates.
+Check green LED visibility at normal viewing angles. Inspect the shell after unplugging/replugging each connector. Test temperatures with the final firmware and maximum intended peripheral load; no thermal qualification or ingress rating is claimed. Use the open shell for early debugging if temperatures are uncertain.
+The first shell is an engineering prototype, not production-qualified. Do not order a bulk print run before the fit and snap coupon are accepted.
+
+PARAMETERS / REBUILD
+cad/COMMON_E_F_SHELL.step is the editable neutral assembly; base_assembled.step and lid_assembled.step use the common PCB datum. print/*_print.step and STL are already oriented for printing. All units millimeters.
+Physical envelope: 113.6 x 88.6 x 30mm; PCB 100 x 75 x 1.6mm; 90 x 65mm hole pitch. Wall/floor/roof: 2.4mm. Board underside: z7.4mm; top: z9.0mm. Seam: z16mm. Roof inside: z27.6mm. Nominal RP2040 height: z24.38mm, leaving about 3.22mm headroom.
+Nominal lid guide clearance: 0.40mm per side. Snap beam: 1.2mm thick x 6mm wide, about 14.65mm effective length. Hook projection: 1.0mm; nominal engagement/deflection: 0.6mm. Approximate elastic surface strain: 0.50%, before root effects and printed anisotropy. Fingers print along Z for a clean face-down lid; this is the weaker print direction, which is why the low-deflection design and cycle-tested coupon are required. This is not an FEA or fatigue prediction.
+Tune local lid_fit_clearance / hook_projection in cad/parameters.json using coupon measurements. Do not blindly scale one half or globally enlarge holes: a global scale changes PCB and port spacing. Adjust both mating parts through the generator and regenerate the coupon.
+Generator: tools/enclosure/build_shell.py in the LINK-COMMANDER checkout. Requires the existing CadQuery 2.8 venv and the read-only geometry manifest from tools/cad/extract_case_geometry.py. The copied cad/build_shell.py is a source snapshot for use within that checkout, not a standalone installation. The STEP/STL/3MF files are portable and do not require KiCad or Python.
+Board hashes and numerical checks: review/FIT_REPORT.json. Power-area PCB layout revised to rear USB-C on both E/F; the circuit topology is unchanged.
+
+SOURCES / LIMITATIONS
+Bambu ABS printing guidance: https://bambulab.com/filament/abs
+Bambu X1 Carbon specifications: https://public-cdn.bambulab.com/store/bambulab-X1-carbon-tech-specs.pdf?v=20241026051855
+Prusa ABS enclosure/warping guidance: https://help.prusa3d.com/article/abs_2058 and https://help.prusa3d.com/article/warping_2011
+Littelfuse 111 clip dimensions: https://www.littelfuse.com/assetdocs/littelfuse_fuse_clip_111_datasheet?assetguid=b1ca8750-5406-48d2-b921-b86728e90adf
+Formlabs snap-fit process/orientation guide: https://formlabs.com/global/blog/designing-3d-printed-snap-fit-enclosures/
+Dimensions and local process settings above are RODDY design choices, not manufacturer-certified fits. Visuals are rendered from actual exported enclosure CAD and nominal board models, not photographs of a printed sample. Board-model provenance is retained in docs/BOARD_MODEL_NOTES.txt and docs/STOCK_LICENSE.txt.
+</pre>
