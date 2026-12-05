@@ -10,7 +10,7 @@ Mount the Pi on 10 mm M2.5 insulating standoffs at H5–H8 in the rear-right cor
 
 Socket the Tang Nano 20K on top at J2/J3. Its **own full-size HDMI socket** meets the rear bezel at the **TV OUT** opening. Plug the TV directly into it. The signal path is Pi DPI → short straight-through female-to-female 40-way ribbon → J1 → 20 PCB traces → Tang → TV OUT. Align the stripe to pin 1 at both ends. The FPGA receives 16 RGB565 color bits, pixel clock, data enable and both sync signals. The eight Pi ground contacts join the carrier planes.
 
-**Run power.** Power the Pi through its right-side USB-C port with a supply sized for the Pi, Tang and fitted accessories. The ribbon carries Pi header pins 2 and 4 (+5 V) to shorting link JP1. Fit the shunt to feed the Tang’s 5 V header input J3-1. The Pi and Tang share ground. Both Tang 3V3 power contacts are open on the carrier. Monitor voltage at J3-1 under load. Program the Tang out of its sockets with its service USB cable, disconnect that cable, power the carrier down, then install the flashed module. This avoids connecting two 5 V supplies or driving GPIO on an unpowered module. Check the exact module revision against the vendor schematic before first power. [Tang 3921/3922 schematic](https://dl.sipeed.com/TANG/Nano_20K/2_Schematic/v3921_3922/Tang_Nano_20K_3921_Schematics.pdf)
+**Run power.** In the base assembly, power the Pi through its right-side USB-C port. The three-drive option uses one supply at the storage module instead, as described below. The ribbon carries Pi header pins 2 and 4 (+5 V) to shorting link JP1. Fit the shunt to feed the Tang’s 5 V header input J3-1. The Pi and Tang share ground. Both Tang 3V3 power contacts are open on the carrier. Monitor voltage at J3-1 under load. Program the Tang out of its sockets with its service USB cable, disconnect that cable, power the carrier down, then install the flashed module. This avoids connecting two 5 V supplies or driving GPIO on an unpowered module. Check the exact module revision against the vendor schematic before first power. [Tang 3921/3922 schematic](https://dl.sipeed.com/TANG/Nano_20K/2_Schematic/v3921_3922/Tang_Nano_20K_3921_Schematics.pdf)
 
 **Control.** The Pi 5’s separate three-pin 3.3 V debug UART carries commands and replies over a JST-SH pigtail to J6. Match signal names at both ends. J6 pin 1 takes Pi TX (Pi socket pin 3) to Tang J3-7 / FPGA 56. J6 pin 2 is ground (Pi pin 2). J6 pin 3 carries Tang TX from J3-8 / FPGA 54 to Pi RX (Pi pin 1). Disable the serial login console on this UART before use. Select the dedicated UART device (normally /dev/ttyAMA10) at 115200 8N1. The diagnostic build target is `make -C fpga/link build/dpi_receiver_a3.fs`. It accepts ASCII 0–3 for tube modes and ? for readback. The USB bench image has a different UART pin assignment. Leave the Tang LCD and microSD slots empty and its audio amp disabled during bring-up. [Pi UART documentation](https://www.raspberrypi.com/documentation/computers/configuration.html#configuring-uarts)
 
@@ -33,6 +33,8 @@ The assignments below use the original project's `display-knob.py`, `hardware-te
 
 **Display:** fit the vertical 1×4 female socket at J4. A matching red or green front-facing TM1637 module plugs in using its four 90-degree male pins. From the square pad the order is **CLK, DIO, 3V3, GND**. Low-cost modules differ in pin order, header side and mounting position. Compare the module silkscreen and measure its header before fitting the case. Use a four-wire crossed harness if only the pin order differs. Select a module verified to operate from 3.3 V with 3.3 V pull-ups. A module pulling DIO up to 5 V requires level conversion.
 
+**Volume:** SW4 (VOL −) and SW5 (VOL +) are front-facing, normally-open PTS645Vx39 through-hole buttons. Each grounds a Tang input through a 1 kΩ series resistor. SW4 uses J3 contact 4 (FPGA pin 80) and SW5 uses J2 contact 4 (pin 85). These contacts share DAT2/DAT1 on the Tang microSD socket. Run from the Pi microSD and leave the Tang slot empty. The switches are independent of the tuning knob and channel buttons.
+
 **IR:** J5 is 3V3, GND, OUT in order. Wire the existing 3.3 V-compatible receiver to this header using its own pin labels.
 
 **Tuning:** fit SW1 **or** the SW2/SW3 button pair. SW2 and SW3 ground the A and B lines. Use input pull-ups and select encoder decoding or active-low button handling in the Pi software according to the fitted controls. The recovered code already uses pull-ups. Its original A/B pins (BCM5/6) and LED pin (BCM18) now carry pixels. Update those constants before using the recovered scripts on A3.
@@ -40,6 +42,14 @@ The assignments below use the original project's `display-knob.py`, `hardware-te
 **Optional number pad:** a USB keypad can connect to a spare Pi USB port. A bare seven-wire matrix needs a separate scanner. Its former expander and matrix header belong to A1. J7 supplies 3V3, GND and one spare GPIO.
 
 **Optional storage:** H9–H12 accept an insulated SSD adapter bracket on a 27 × 74 mm pattern. A separate Pi-compatible PCIe-to-M.2 adapter supplies the FFC connector, M-key socket and regulator. Start with the Pi's microSD.
+
+For three simultaneous internal M-key NVMe drives, use a removable Waveshare PCIE TO 4-CH NVME Board (B). Fit one to three drives as needed and leave its fourth socket available. All SSDs share the Pi's single PCIe Gen 2 lane. The video bus uses the separate GPIO ribbon. The module contains the PCIe switch, SSD sockets and regulator, keeping those surface-mount parts off the hand-soldered carrier. [Module and options](https://www.waveshare.com/pcie-to-4-ch-nvme-board-b.htm)
+
+Use one 12 V / 4 A supply at the storage board DC jack. Its regulated output feeds the Pi (up to 5 V / 5 A according to Waveshare), and the Pi feeds the Tang through JP1 and the front-panel electronics through J1. Use the Pi fan header for the active cooler. Leave the Pi USB-C power input disconnected in this configuration. The 48 W rating is the available input budget.
+
+The three-drive assembly is a packaging proposal. Support the larger module on an insulated case tray, allow underside SSD service and fan airflow, and retain the Pi and Tang jack heights at the bezel. The existing H9–H12 pattern is for a separate bracket. Confirm the module drawing, 40 mm PCIe cable reach, clearance to solder tails and routing of its three-pin Pi power lead alongside the occupied GPIO header. The Pi power path must be rated for its full load. Before releasing a harness, verify polarity, cold boot, all three drives enumerating, voltage at the Pi and Tang, and HDMI stability with SSD I/O and the fan running. Use microSD and Pi USB-C for builds without the storage board. [Waveshare hardware guide](https://www.waveshare.com/wiki/PCIE_TO_4-CH_NVME_Board_(B))
+
+A 3.5-inch SATA hard drive needs both 5 V and 12 V and its own case mounting. Size the supply to the drive model's spin-up rating if fitting one internally. The carrier supplies no 12 V rail.
 
 ## Output population
 
@@ -75,7 +85,7 @@ The rear and right fit gauge bolts under H1 and H2. Both STL files include raise
 | Location | Physical legends |
 | --- | --- |
 | Rear upper bank | GAME IN and VCR IN, each with VIDEO, L/MONO and R |
-| Rear lower row | VGA OUT, VIDEO OUT, S-VIDEO OUT, L OUT, R OUT and Tang TV OUT |
+| Rear lower row | VGA OUT, S-VIDEO OUT, VIDEO OUT, L OUT, R OUT and Tang TV OUT |
 | Rear Pi ports | USB 3, USB 2 and LAN |
 | Right Pi ports | POWER, HDMI 0 and HDMI 1 |
 

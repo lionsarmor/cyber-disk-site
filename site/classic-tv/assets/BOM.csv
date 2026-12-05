@@ -39,3 +39,7 @@ MP10,GAME IN R / REAN NYS367-2 red,Rear brace / panel solder lug,game
 MP11,VCR IN VIDEO / REAN NYS367-4 yellow,Rear brace / panel solder lug,vcr
 MP12,VCR IN L/MONO / REAN NYS367-9 white,Rear brace / panel solder lug,vcr
 MP13,VCR IN R / REAN NYS367-2 red,Rear brace / panel solder lug,vcr
+SW4,Volume down,Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS,volume
+R5,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,volume
+SW5,Volume up,Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS,volume
+R6,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,volume
