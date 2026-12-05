@@ -1,46 +1,95 @@
 'use strict';
-const canvas=document.querySelector('canvas'),stage=canvas.parentElement,statusLine=stage.querySelector('p');
-const camera=new THREE.PerspectiveCamera(31,1,.3,2500);
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.outputEncoding=THREE.sRGBEncoding;
-const scene=new THREE.Scene(),orbit=new THREE.OrbitControls(camera,canvas);
-scene.add(new THREE.HemisphereLight(0xfff8e7,0xc6af99,1.5));
-const light=new THREE.DirectionalLight(0xfff5e4,1.55);
-light.position.set(-150,300,280);scene.add(light);
-const backLight=new THREE.DirectionalLight(0xd9e9ef,.5);
-backLight.position.set(150,180,-200);scene.add(backLight);
-orbit.enablePan=false;orbit.minDistance=170;orbit.maxDistance=1850;
-let model,selection='',view='front',request=0;
-const draw=()=>renderer.render(scene,camera);
-orbit.addEventListener('change',draw);
-function frame(angle){
-  view=angle;
-  if(model)model.traverse(node=>{if(node.isMesh && node.name.startsWith('Lid'))node.position.y=angle==='inside'?70:0;});
-  const focus=new THREE.Vector3(110,angle==='inside'?50:30,74);
-  const direction=new THREE.Vector3(...(angle==='rear'?[.34,.28,-1]:angle==='inside'?[.38,.95,1]:[-.36,.34,1])).normalize();
-  const distance=Math.max(402,426/(2*Math.tan(camera.fov*Math.PI/360)*camera.aspect));
-  orbit.target.copy(focus);camera.position.copy(focus).addScaledVector(direction,distance);orbit.update();draw();
-  document.querySelectorAll('[data-camera]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.camera===angle));
+const stage=document.querySelector('.case-stage'), canvas=stage.querySelector('canvas');
+const poster=stage.querySelector('.poster'),statusLine=stage.querySelector('[role=status]');
+const query=new URLSearchParams(location.search);
+let edition=query.get('edition')==='tv'?'tv':'tv-vcr',angle=['front','rear','inside','exploded'].includes(query.get('angle'))?query.get('angle'):'front';
+let renderer,scene,camera,orbit,model,lid,request=0;
+const posterURL=(tag,view)=>'assets/assembled-'+tag+'-'+view+'.webp';
+function links(){
+ const tape=edition==='tv-vcr';
+ document.querySelectorAll('[data-variant]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.variant===edition));
+ document.querySelector('#edition-notes').textContent=tape?'Five front-panel transport keys for rewind, stop, play, pause and fast-forward.':'Channel, volume and tuning controls with orange detailing beside the dial. The rear VCR input stays available.';
+ document.querySelector('#model-download').href='assets/assembled-'+edition+'.glb';
+ document.querySelector('#case-download').href='assets/RODDY-'+(tape?'TV-VCR':'TV')+'.3mf?rev=rect-a3';
+ document.querySelector('#pcb-download').href='assets/'+(tape?'classic-tv-a3':'classic-tv-a3-tv')+'.zip';
+ for(const a of document.querySelectorAll('[data-image]')){a.href=posterURL(edition,a.dataset.image);a.querySelector('img').src=a.href;}
 }
+function frame(next){
+ angle=next;poster.src=posterURL(edition,angle);poster.alt=(edition==='tv'?'Classic TV':'Classic TV with VCR controls')+', '+{front:'front panel',rear:'rear ports',inside:'installed electronics',exploded:'raised lid'}[angle];
+ document.querySelectorAll('[data-camera]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.camera===angle));
+ if(!model)return;
+ lid.visible=angle!=='inside';lid.position.set(0,angle==='exploded'?.09:0,angle==='exploded'?-.043:0);
+ const views={front:[-.32,.31,1],rear:[.31,.34,-1],inside:[.13,1.8,.85],exploded:[-.65,.6,1]};
+ const target=new THREE.Vector3(.11,angle==='exploded'?.072:angle==='inside'?.018:.030,.072);
+ const rays=new THREE.Vector3(...views[angle]).normalize();
+ const vertical=angle==='exploded'?.245:angle==='inside'?.225:.161;
+ const distance=Math.max(vertical,.395/camera.aspect)/(2*Math.tan(camera.fov*Math.PI/360))+.057;
+ camera.position.copy(target).addScaledVector(rays,distance);orbit.target.copy(target);orbit.update();
+ // Fit the projected assembly, including the raised cover, on any aspect ratio.
+ model.updateMatrixWorld(true);
+ const corners=[];
+ model.traverseVisible(mesh=>{
+  if(!mesh.isMesh)return;
+  const geo=mesh.geometry;if(!geo.boundingBox)geo.computeBoundingBox();
+  const {min,max}=geo.boundingBox;
+  for(const x of [min.x,max.x])for(const y of [min.y,max.y])for(const z of [min.z,max.z])
+   corners.push(new THREE.Vector3(x,y,z).applyMatrix4(mesh.matrixWorld));
+ });
+ for(let pass=0;pass<4;pass++){
+  camera.updateMatrixWorld();const bounds=new THREE.Box2();
+  for(const corner of corners){const p=corner.clone().project(camera);bounds.expandByPoint(p);}
+  const center=bounds.getCenter(new THREE.Vector2()),size=bounds.getSize(new THREE.Vector2());
+  const range=camera.position.distanceTo(orbit.target),half=range*Math.tan(camera.fov*Math.PI/360);
+  const shift=new THREE.Vector3(center.x*half*camera.aspect,center.y*half,0).applyQuaternion(camera.quaternion);
+  orbit.target.add(shift);camera.position.copy(orbit.target).addScaledVector(rays,range*Math.max(size.x/1.79,size.y/1.64));orbit.update();
+ }
+ draw();
+}
+function draw(){renderer.render(scene,camera);}
 function resize(){
-  const w=canvas.clientWidth,h=canvas.clientHeight;
-  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();frame(view);
+ if(!renderer)return;
+ const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();frame(angle);
 }
-async function choose(variant){
-  const id=++request,tape=variant==='tv-vcr';selection=variant;
-  document.querySelectorAll('[data-variant]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.variant===selection));
-  document.querySelector('#edition-notes').textContent=tape?'Five transport keys across the front for rewind, stop, play, pause and fast-forward.':'A clean tuning panel with orange detailing beside the knob. The rear VCR input stays available.';
-  document.querySelector('#case-download').href='assets/RODDY-'+(tape?'TV-VCR':'TV')+'.3mf';
-  document.querySelector('#pcb-download').href='assets/'+(tape?'classic-tv-a3':'classic-tv-a3-tv')+'.zip';
-  statusLine.hidden=false;
-  try{
-    const gltf=await new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/case-'+variant+'.glb',resolve,undefined,reject));
-    if(id!==request)return;
-    if(model){scene.remove(model);model.traverse(n=>{if(n.isMesh){n.geometry.dispose();n.material.dispose();}});}
-    model=gltf.scene;scene.add(model);statusLine.hidden=true;stage.dataset.ready=variant;frame(view);
-  }catch(e){if(id===request)statusLine.textContent='The 3D preview could not load. The print projects are available below.';}
+function init3D(){
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.93;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(30,1,.002,4);
+ orbit=new THREE.OrbitControls(camera,canvas);orbit.enablePan=false;orbit.minDistance=.12;orbit.maxDistance=1.9;orbit.maxPolarAngle=Math.PI*.56;
+ orbit.addEventListener('change',draw);
+ scene.add(new THREE.HemisphereLight(0xfff7e9,0xb2bac1,.68));
+ const studio=new THREE.Scene();studio.background=new THREE.Color(0x7e7870);
+ for(const [x,y,z,w,h,c] of [[-1,1,2,2,1,0xffefd5],[2,.6,-1,1,2,0xc8dbea]]){
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));p.position.set(x,y,z);p.lookAt(0,0,0);studio.add(p);
+ }
+ const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(studio).texture;pmrem.dispose();
+ const key=new THREE.DirectionalLight(0xfff3df,.91);key.position.set(-.24,.49,.35);key.target.position.set(.11,0,.07);scene.add(key,key.target);
+ key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-.32,right:.32,top:.29,bottom:-.29,near:.05,far:1.3});key.shadow.normalBias=.00018;key.shadow.bias=-.00012;
+ const fill=new THREE.DirectionalLight(0xe6efff,.38);fill.position.set(.4,.3,-.3);scene.add(fill);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(3,3),new THREE.ShadowMaterial({opacity:.075}));floor.rotation.x=-Math.PI/2;floor.position.y=-.00045;floor.receiveShadow=true;scene.add(floor);
+ new ResizeObserver(resize).observe(stage);resize();
 }
-document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>frame(b.dataset.camera));
-document.querySelectorAll('[data-variant]').forEach(b=>b.onclick=()=>choose(b.dataset.variant));
-new ResizeObserver(resize).observe(canvas);resize();choose(new URLSearchParams(location.search).get('edition')==='tv'?'tv':'tv-vcr');
+function free(obj){
+ const geometries=new Set(),materials=new Set(),textures=new Set();
+ obj.traverse(m=>{if(m.isMesh){geometries.add(m.geometry);for(const mat of [].concat(m.material)){materials.add(mat);if(mat.map)textures.add(mat.map);}}});
+ for(const r of [...geometries,...materials,...textures])r.dispose();
+}
+async function choose(tag){
+ const id=++request;edition=tag;stage.classList.remove('live');delete stage.dataset.ready;
+ if(model){scene.remove(model);free(model);model=null;}
+ links();frame(angle);
+ if(!renderer){statusLine.hidden=true;return;}
+ statusLine.textContent='Loading interactive model…';statusLine.hidden=false;
+ try{
+  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/assembled-'+tag+'.glb',ok,undefined,fail));
+  if(id!==request){free(gltf.scene);return;}
+  model=gltf.scene;lid=model.getObjectByName('Removable_lid');
+  model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;if(m.material.isMeshStandardMaterial)m.material.envMapIntensity=.48;}});
+  scene.add(model);frame(angle);stage.classList.add('live');statusLine.hidden=true;stage.dataset.ready=tag;
+ }catch(error){console.error(error);if(id===request){stage.classList.remove('live');statusLine.textContent='Showing rendered views.';}}
+}
+for(const b of document.querySelectorAll('[data-camera]'))b.onclick=()=>frame(b.dataset.camera);
+for(const b of document.querySelectorAll('[data-variant]'))b.onclick=()=>{if(b.dataset.variant!==edition)choose(b.dataset.variant);};
+try{init3D();}catch(error){renderer=null;}
+choose(edition);
