@@ -2,7 +2,8 @@
 const stage=document.querySelector('.case-stage'), canvas=stage.querySelector('canvas');
 const poster=stage.querySelector('.poster'),statusLine=stage.querySelector('[role=status]');
 const query=new URLSearchParams(location.search);
-let edition='compact-a4',angle=['front','rear','inside','exploded','underside','fascia','frontparts','piside','coveroff','inserts','lcd'].includes(query.get('angle'))?query.get('angle'):'front';
+if(query.get('angle')==='lcd')query.set('angle','display');
+let edition='compact-a4',angle=['front','rear','inside','exploded','underside','fascia','frontparts','piside','coveroff','inserts','display'].includes(query.get('angle'))?query.get('angle'):'front';
 let renderer,scene,camera,orbit,model,lid,request=0;
 const displaySelect=document.querySelector('#display-color');
 const ledColors={purple:0xb15aff,green:0x9be94f,red:0xff2515,yellow:0xffce22,blue:0x438bff,white:0xf6f8ff};
@@ -10,8 +11,8 @@ if(Object.hasOwn(ledColors,query.get('led')))displaySelect.value=query.get('led'
 function lightDisplay(){
  if(!model)return;
  model.traverse(mesh=>{
-  if(!mesh.isMesh||!/^Display_[24][0-6]$/.test(mesh.name))return;
-  // The TFT emits its own light. Only the acrylic in front should dim its RGB.
+  if(!mesh.isMesh||!/^Display_[0-3][0-6]$/.test(mesh.name))return;
+  // The active LED segments emit light. Only the acrylic in front should dim its RGB.
   if(!mesh.userData.ledMaterial){
    mesh.material=new THREE.MeshBasicMaterial({toneMapped:false});
    mesh.userData.ledMaterial=true;
@@ -25,18 +26,46 @@ displaySelect.onchange=()=>{
  history.replaceState(null,'',url);
  lightDisplay();links();frame('front');
 };
-const posterURL=(tag,view)=>'assets/compact-a4-'+view+(view==='front'?frontSuffix():'')+'.webp?v=smoke2-v1';
+const posterURL=(tag,view)=>'assets/compact-a4-'+view+(view==='front'?frontSuffix():'')+'.webp?v=segments4-flush-v1';
+const displayParts={
+ "white": [
+  "LCS-5612TW1C",
+  "https://www.lc-led.com/item/625/single-digit-white-led-display-056-inch-1420mm-cathode"
+ ],
+ "green": [
+  "LCS-5612YG1C",
+  "https://www.lc-led.com/item/676/7-segment-green-led-single-056-inch-1420mm-cathode"
+ ],
+ "blue": [
+  "LCS-5612TB1C",
+  "https://www.lc-led.com/item/679/7-segment-blue-led-single-056-inch-1420mm-cathode"
+ ],
+ "red": [
+  "LCS-5612AUR1C",
+  "https://www.lc-led.com/item/680/7-segment-red-led-single-056-inch-1420mm-cathode"
+ ],
+ "yellow": [
+  "LCS-5612UY1C",
+  "https://www.lc-led.com/item/681/7-segment-yellow-led-single-056-inch-1420mm-cathode"
+ ],
+ "purple": [
+  "LCS-5612TP1C",
+  "https://www.lc-led.com/item/682/7-segment-purple-led-single-056-inch-1420mm-cathode"
+ ]
+};
 function links(){
+ const [sku,url]=displayParts[displaySelect.value];
+ const part=document.querySelector(".display-part");part.href=url;part.textContent="LC LED · "+sku+" ↗";
  for(const a of document.querySelectorAll('[data-image]')){a.href=posterURL(edition,a.dataset.image);a.querySelector('img').src=a.href;}
 }
 function frame(next){
- angle=next;poster.src=posterURL(edition,angle);poster.alt='RODDY Classic TV + VCR'+', '+{lcd:'rear LCD mounting detail',inserts:'fourteen M3 and sixteen M2.5 brass heat-set inserts in their installed positions',front:'front panel',rear:'rear ports',inside:'installed electronics',exploded:'raised lid',underside:'feet and underside',fascia:'rear face of the button panel',frontparts:'separate cream bezel and walnut faceplate',piside:'Pi side with HDMI and power cover fitted',coveroff:'Pi HDMI and power cover removed'}[angle];
+ angle=next;poster.src=posterURL(edition,angle);poster.alt='RODDY Classic TV + VCR'+', '+{display:'rear four-digit PCB mounting detail',inserts:'fourteen M3 and sixteen M2.5 brass heat-set inserts in their installed positions',front:'front panel',rear:'rear ports',inside:'installed electronics',exploded:'raised lid',underside:'feet and underside',fascia:'rear face of the button panel',frontparts:'separate cream bezel and walnut faceplate',piside:'Pi side with HDMI and power cover fitted',coveroff:'Pi HDMI and power cover removed'}[angle];
  document.querySelectorAll('[data-camera]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.camera===angle));
  if(!model)return;
  model.traverse(m=>{
   if(!m.isMesh)return;
   const support=/^(Tray_|Spacer_)/.test(m.name);
-  const displayMount=/^(LCD_|Smoked_lens|IR_receiver_|IR_lead_|TFT_screw_|Insert_TFT_|Display_[24][0-6]$)/.test(m.name);
+  const displayMount=/^(Segment_|Smoked_lens|IR_receiver_|IR_lead_|Insert_display_|Display_[0-3][0-6]$)/.test(m.name);
   if(support){
    if(!m.userData.solidMaterial){
     m.userData.solidMaterial=m.material;
@@ -54,12 +83,12 @@ function frame(next){
   }
   const bezel=m.name.startsWith('Sculpted_bezel');
   if(bezel)m.position.y=angle==='frontparts'?.080:0;
-  if(angle==='lcd'){m.visible=displayMount||m.name.startsWith('Fascia');return;}
+  if(angle==='display'){m.visible=displayMount||m.name.startsWith('Fascia');return;}
   if(angle==='frontparts'){m.visible=bezel||m.name.startsWith('Fascia');return;}
   m.visible=angle!=='fascia'||displayMount||/^(Fascia|Dial|CH[+−]|VOL[+−]|POWER[_ ]?[23]$|REW|STOP|PLAY|PAUSE|FF[_ ]|Smoked[_ ]lens|Power[_ ]pilot)/.test(m.name);
  });
  lid.visible=angle!=='inside';lid.position.set(0,angle==='exploded'?.09:0,angle==='exploded'?-.043:0);
- const views={lcd:[.18,.40,-1],inserts:[-.39,1.18,1],front:[-.26,.113,1],rear:[.31,.34,-1],inside:[.13,1.8,.85],exploded:[-.65,.6,1],underside:[-.25,-1.3,.67],fascia:[.38,.43,-1],frontparts:[-.20,.22,1],piside:[1,.32,.80],coveroff:[1,.26,-.38]};
+ const views={display:[.18,.40,-1],inserts:[-.39,1.18,1],front:[-.26,.113,1],rear:[.31,.34,-1],inside:[.13,1.8,.85],exploded:[-.65,.6,1],underside:[-.25,-1.3,.67],fascia:[.38,.43,-1],frontparts:[-.20,.22,1],piside:[1,.32,.80],coveroff:[1,.26,-.38]};
  const target=new THREE.Vector3(.085,angle==='exploded'?.072:angle==='inside'?.018:.030,.072);
  const rays=new THREE.Vector3(...views[angle]).normalize();
  const vertical=angle==='exploded'?.245:angle==='inside'?.225:.161;
@@ -75,7 +104,7 @@ function frame(next){
   for(const x of [min.x,max.x])for(const y of [min.y,max.y])for(const z of [min.z,max.z])
    corners.push(new THREE.Vector3(x,y,z).applyMatrix4(mesh.matrixWorld));
  });
- if(angle==='lcd'){
+ if(angle==='display'){
   corners.length=0;
   for(const x of [-.022,.058])for(const y of [.014,.065])for(const z of [.139,.160])corners.push(new THREE.Vector3(x,y,z));
  }
@@ -131,7 +160,7 @@ async function choose(tag){
  if(!renderer){statusLine.hidden=true;return;}
  statusLine.textContent='Loading interactive model…';statusLine.hidden=false;
  try{
-  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb?v=smoke2-v1',ok,undefined,fail));
+  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb?v=segments4-flush-v1',ok,undefined,fail));
   if(id!==request){free(gltf.scene);return;}
   model=gltf.scene;lid=model.getObjectByName('Removable_lid');
   model.traverse(m=>{if(m.isMesh){m.castShadow=m.name!=='Smoked_lens';m.receiveShadow=true;
