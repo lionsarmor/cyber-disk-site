@@ -40,7 +40,9 @@ function createInspectionLabels(canvas,camera) {
  for(const [id,[name,pos,lift,group]] of Object.entries(labels)){
   const text=document.createElement('span');text.textContent=(id.match(/^[gv](Video|Left|Right)$/)?(id[0]==='g'?'GAME · ':'VCR · '):'')+name;text.className='part-label';text.dataset.label=id;layer.append(text);
   const line=document.createElementNS('http://www.w3.org/2000/svg','path');svg.append(line);
-  const dot=document.createElementNS(svg.namespaceURI,'circle');dot.setAttribute('r','2.3');svg.append(dot);
+  const dot=document.createElementNS(svg.namespaceURI,'circle');dot.setAttribute('r','2.3');
+  if(/Video$|Left$|Right$/.test(id))dot.style.fill=id.endsWith('Video')?'#ffcb36':id.endsWith('Left')?'#fff9e7':'#ff6355';
+  svg.append(dot);
   entries[id]={text,line,dot,pos,lift,group};
  }
  return (view,depth,visible,enabled)=>{
@@ -61,9 +63,11 @@ function createInspectionLabels(canvas,camera) {
   active.sort((a,b)=>a.x-b.x);
   const half=Math.ceil(active.length/2);
   for(const [side,stack] of [active.slice(0,half),active.slice(half)].entries()){
-   stack.sort((a,b)=>a.y-b.y);
+   const frontJacks=view==='Input banks';
+   stack.sort(frontJacks?(a,b)=>side?a.x-b.x:b.x-a.x:(a,b)=>a.y-b.y);
    const gap=small?24:29,min=58,max=h-63;
-   const ys=stack.map((e,i)=>Math.min(max-gap*(stack.length-1-i),Math.max(min,e.y-20)));
+   const firstJack=Math.min(...stack.map(e=>e.y));
+   const ys=stack.map((e,i)=>Math.min(max-gap*(stack.length-1-i),Math.max(min,frontJacks?firstJack-18-(stack.length-i)*gap:e.y-20)));
    for(let i=1;i<ys.length;i++)ys[i]=Math.max(ys[i],ys[i-1]+gap);
    stack.forEach((e,i)=>{
     const width=e.text.offsetWidth,left=side?w-width-9:9,y=ys[i],lead=side?left:left+width;
