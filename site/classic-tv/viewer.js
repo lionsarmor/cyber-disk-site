@@ -1,13 +1,13 @@
 'use strict';
 const byId=id=>document.getElementById(id);
-const outputNames={vga:'VGA',composite:'Composite',svideo:'S-Video',audio:'Stereo RCA'};
+const outputNames={game:'Game inputs',vcr:'VCR inputs',vga:'VGA out',composite:'Video out',svideo:'S-Video out',audio:'Stereo out'};
 const presets={
  Assembled:[[192,201,-162],[99,4,64]],Top:[[98,316,72.05],[98,0,72]],
  Underside:[[185,-249,203],[98,-8,72]],Front:[[144,83,247],[95,5,124]],
- Rear:[[127,86,-190],[99,7,10]],'TV OUT':[[120,30,-78],[116,9,5]],'Pi ports':[[262,85,-92],[165,11,23]],'Tang socket':[[165,96,105],[116,8,30]],Stack:[[162,77,324],[99,-1,77]],'GPIO ribbon':[[68,124,142],[145,13,52]]
+ Rear:[[99,29,-212],[99,18,0]],'Input banks':[[65,40,-110],[63,29,-2]],'Pi side':[[290,28,58],[194,16,59]],'TV OUT':[[120,30,-78],[116,9,5]],'Pi ports':[[262,85,-92],[165,11,23]],'Tang socket':[[165,96,105],[116,8,30]],Stack:[[162,77,324],[99,-1,77]],'GPIO ribbon':[[68,124,142],[145,13,52]]
 };
 async function start(){
- const response=await fetch('assets/layout.json?rev=a3-r3mm');if(!response.ok)throw Error('Layout unavailable');
+ const response=await fetch('assets/layout.json?rev=a3-ports');if(!response.ok)throw Error('Layout unavailable');
  const pcb=await response.json(), scene=new THREE.Scene(), canvas=byId('view');
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
@@ -91,16 +91,6 @@ async function start(){
  for(let i=0;i<15;i++)for(const s of [-1,1]){box(147+s*5.55,10.15,72.15+i*.68,1,.4,.28,'tin');box(142.2+i*.68,10.15,77+s*5.55,.28,.4,1,'tin');}
  box(147,10.5,63,7,1.3,8,'chip');box(145,10.55,90,5.6,1.35,5,'chip');print('TANG 20K',147,9.77,57.6,14);
  for(let i=0;i<20;i++){const x=140+(i%3)*4.1,z=66+(i%10)*2.8;if(x>141&&x<153&&z>70&&z<84)continue;box(x,10,z,1.8,.75,1,'tin');box(x,10.44,z,.9,.2,1,'#a39772');}
- // HDMI Type A shell, with the two keyed lower corners, recessed tongue and contacts.
- function hdmiOutline(points) {
-  const shape=new THREE.Shape();points.forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath();return shape;
- }
- const hdmi=hdmiOutline([[-7.5,2.75],[7.5,2.75],[7.5,-.8],[5.45,-2.75],[-5.45,-2.75],[-7.5,-.8]]);
- const cavity=hdmiOutline([[-6.85,2.13],[6.85,2.13],[6.85,-.58],[5.18,-2.1],[-5.18,-2.1],[-6.85,-.58]]);
- hdmi.holes.push(cavity);
- mesh(new THREE.ExtrudeGeometry(hdmi,{depth:8,bevelEnabled:false}),'metal',147.16,12,45);
- box(147.16,12,49.2,13.4,4.45,.45,'black');box(147.16,12.35,46.8,10.4,.72,2.6,'chip');
- for(let pin=0;pin<10;pin++)box(142.85+pin*.95,12.74,46.6,.31,.12,1.7,'gold');
  box(147,11.7,99,9,3.6,7,'metal');box(147,11.6,102.6,7,2.2,.4,'black');
  for(const x of [141.8,152]){box(x,10.3,94,3.2,1.2,3.5,'tin');cyl(x,11.1,94,1.05,1,'black');}
  // Both modules mount component-side up. Rotate the Pi to put its header beside J1.
@@ -108,9 +98,6 @@ async function start(){
  orientPi(component('Raspberry Pi 5 · top-mounted on M2.5 standoffs',25));box(84.5,-23,78,85,1.6,56,'#386648');
  for(const [x,z] of [[45.5,53.5],[103.5,53.5],[45.5,102.5],[103.5,102.5]]){ring(x,-22.1,z,1.8,.4,'gold');}
  box(74.5,-18.3,53.5,50.8,8.2,5.1,'black');for(let i=0;i<20;i++)for(const z of [52.23,54.77])box(50.37+i*2.54,-12,z,.62,7,.62,'gold');
- for(const z of [59,76.9]){box(120,-15.3,z,17,13,14.3,'metal');for(let i=0;i<2;i++){box(128.65,-18.6+i*6.1,z,.35,4.65,12,'black');box(128.9,-19+i*6.1,z,.42,.95,11.1,z===59?'blue':'black');}}
- box(119.5,-15.3,95.8,18,13.7,14,'metal');box(128.6,-15.2,95.8,.4,10,11.2,'black');
- for(const x of [53.2,67.8,81.2]){box(x,-20.5,104,9,3.4,6,'metal');box(x,-20.5,107.2,7.4,1.9,.3,'black');}
  box(57,-21.1,65,9.4,2,10,'chip');print('Raspberry Pi 5',84,-22,99,21);
  // Underside service features on the Pi, visible through the bottom inspection view.
  box(48.3,-24.3,78,12.4,1.3,12.1,'metal');box(45,-25.05,78,12.5,.4,9.6,'black');
@@ -167,25 +154,43 @@ async function start(){
  portGroups.ssd[0].visible=false;
  component('Three-wire IR lead',7);
  for(let i=0;i<3;i++)cable([[52+2.5*i,6,134],[48+i,8,137],[50+i,4,140]],.35,['ruby','black','cream'][i]);
- // Connector apertures share their dimensions with the printable rear and right bezel.
- const bezel=component('A3 rear and right shell fit bezel',0);
- const rim=await (await fetch('assets/bezel.json?rev=a3-fit')).json();
- for(const [x,h,z,w,t,d] of rim.walls)box(x,h,z,w,t,d,'#49423b');
- const blanks=rim.blanks.map(([port,x,h,w,t])=>{
-  box(x,h,-2,w,t,2,'#49423b');return [port,current.children.at(-1)];
+ // Millimetre-scale meshes share the STEP fit-model geometry and print-brace generator.
+ const loadGLB=url=>new Promise((resolve,reject)=>new THREE.GLTFLoader().load(url,resolve,undefined,reject));
+ const [sockets,braceFile]=await Promise.all(['port-models','bezel-ports'].map(file=>loadGLB('assets/'+file+'.glb?rev=a3-ports')));
+ function jack(model,label,x,h,z,rotation,lift,group='',accent=''){
+  const holder=component(label,lift,group);holder.position.set(x,h,z);holder.userData.seatedY=h;holder.rotation.y=rotation;
+  const prefix=model+'_';
+  sockets.scene.traverse(part=>{
+   if(!part.isMesh||!part.name.startsWith(prefix))return;
+   const copy=part.clone(),id=Number(part.name.slice(prefix.length));
+   if(accent&&((model==='REAN-NYS367'&&[1,6].includes(id))||(model==='Pi-USB-A-stack'&&[1,2].includes(id)))){copy.material=mat(accent).clone();copy.material.flatShading=true;}
+   copy.castShadow=true;copy.receiveShadow=true;holder.add(copy);pickables.push(copy);
+  });
+ }
+ jack('HDMI-A','TV OUT · Tang HDMI',116.16,12,-.74,0,24);
+ for(const [x,name,accent] of [[148,'USB 3','blue'],[165.9,'USB 2','black']])jack('Pi-USB-A-stack',name+' · Pi double USB-A',x,18.5,-1.65,0,25,'',accent);
+ jack('Pi-Ethernet','LAN · Pi Ethernet',184.8,18.5,-1.65,0,25);
+ for(const [y,name,model] of [[73.8,'POWER','Pi-USB-C'],[59.2,'HDMI 0','Pi-Micro-HDMI'],[45.8,'HDMI 1','Pi-Micro-HDMI']])jack(model,name+' · Pi',196.2,13.3,y,-Math.PI/2,25);
+ for(const [group,xs] of [['game',[110,92,74]],['vcr',[51,33,15]]]){
+  xs.forEach((x,i)=>jack('REAN-NYS367',group.toUpperCase()+' IN · '+['VIDEO','L/MONO','R'][i],x,29.5,-3,0,0,group,['yellow','white','ruby'][i]));
+ }
+ const bezel=component('Rear and side brace · raised port legends');bezel.add(braceFile.scene);
+ const populations=[];
+ braceFile.scene.traverse(o=>{
+  if(!o.isMesh)return;
+  const [kind,group]=o.name.split('_');
+  if((kind==='Blank'||kind==='Legend')&&group!=='base')populations.push({o,group,blank:kind==='Blank'});
  });
- const label=document.createElement('canvas');label.width=384;label.height=72;
- const ink=label.getContext('2d');ink.fillStyle='#f1e0b5';ink.font='bold 50px monospace';ink.textAlign='center';ink.textBaseline='middle';ink.fillText('TV OUT',192,37);
- const labelMap=new THREE.CanvasTexture(label);labelMap.encoding=THREE.sRGBEncoding;
- const badge=mesh(new THREE.PlaneGeometry(22,4.1),new THREE.MeshBasicMaterial({map:labelMap,transparent:true,depthWrite:false}),116.16,21,-3.05);badge.rotation.y=Math.PI;
  byId('bezel').oninput=visibility;
  function render(){renderer.render(scene,camera);}
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();render();}
  function view(name){const [eye,target]=presets[name];camera.position.fromArray(eye);orbit.target.fromArray(target);
-  if(canvas.clientWidth/canvas.clientHeight<1.22)camera.position.sub(orbit.target).multiplyScalar(1.35).add(orbit.target);
+  const aspect=canvas.clientWidth/canvas.clientHeight, span={Rear:207,'Input banks':123,'Pi side':55}[name];
+  if(span){const offset=camera.position.clone().sub(orbit.target);const distance=span/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*aspect)+14;camera.position.copy(orbit.target).add(offset.setLength(Math.max(offset.length(),distance)));}
+  else if(aspect<1.22)camera.position.sub(orbit.target).multiplyScalar(1.35).add(orbit.target);
   camera.lookAt(orbit.target);orbit.update();byId('angle').textContent=name;document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===name));render();}
  for(const name of Object.keys(presets)){const b=document.createElement('button');b.textContent=name;b.onclick=()=>view(name);byId('views').append(b);}
- for(const [key,title] of Object.entries(outputNames)){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=key==='hdmi';c.dataset.port=key;c.oninput=visibility;l.append(c,document.createTextNode(title));byId('ports').append(l);}
+ for(const [key,title] of Object.entries(outputNames)){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=true;c.dataset.port=key;c.oninput=visibility;l.append(c,document.createTextNode(title));byId('ports').append(l);}
  let cadModel,loadingCAD;
  const assemblyInputs=()=>[byId('front'),byId('digits'),byId('bezel'),byId('bare'),byId('ssd'),byId('trace'),byId('explode'),...byId('ports').querySelectorAll('input')];
  byId('model').onchange=async()=>{
@@ -193,7 +198,7 @@ async function start(){
   if(cad&&!cadModel){
    byId('status').hidden=false;byId('status').textContent='Loading KiCad geometry…';
    try{
-    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb?rev=a3-r3mm',resolve,undefined,reject));
+    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb?rev=a3-ports',resolve,undefined,reject));
     const gltf=await loadingCAD;
     if(!cadModel){cadModel=gltf.scene;cadModel.scale.setScalar(1000);scene.add(cadModel);}
    }catch(error){loadingCAD=null;byId('model').value='assembly';visibility();byId('status').hidden=false;byId('status').textContent='Could not load CAD. Select KiCad again to retry.';return;}
@@ -208,7 +213,7 @@ async function start(){
   for(const g of groups)g.visible=!bare || g===groups[0];
   for(const c of byId('ports').querySelectorAll('input'))for(const g of portGroups[c.dataset.port])g.visible=c.checked&&!bare;
   for(const key of ['knob','buttons'])for(const g of portGroups[key])g.visible=!bare&&byId('front').value===key;
-  bezel.visible=byId('bezel').checked&&!bare;for(const [port,blank] of blanks)blank.visible=!byId('ports').querySelector('[data-port="'+port+'"]').checked;portGroups.ssd[0].visible=byId('ssd').checked&&!bare;if(cad)groups.forEach(g=>g.visible=false);byId('status').hidden=true;render();
+  bezel.visible=byId('bezel').checked&&!bare;for(const {o,group,blank} of populations){const fitted=byId('ports').querySelector('[data-port="'+group+'"]').checked;o.visible=blank?!fitted:fitted;}portGroups.ssd[0].visible=byId('ssd').checked&&!bare;if(cad)groups.forEach(g=>g.visible=false);byId('status').hidden=true;render();
  }
  byId('front').onchange=visibility;byId('ssd').oninput=visibility;byId('bare').oninput=visibility;
  byId('trace').oninput=e=>{showCopper=e.target.checked;surfaces.forEach((m,i)=>{m.map=showCopper?brightTexture[i]:normalTexture[i];m.needsUpdate=true;});render();};
@@ -223,6 +228,6 @@ async function start(){
   byId('explode').value=button.dataset.lift||0;byId('explode').dispatchEvent(new Event('input'));
   view(button.dataset.detail);canvas.parentElement.scrollIntoView({block:'center'});
  };
- new ResizeObserver(resize).observe(canvas.parentElement);resize();visibility();view('Assembled');byId('status').hidden=true;canvas.dataset.ready='true';
+ new ResizeObserver(resize).observe(canvas.parentElement);resize();visibility();const requested=new URLSearchParams(location.search).get('view');view(Object.hasOwn(presets,requested)?requested:'Assembled');byId('status').hidden=true;canvas.dataset.ready='true';
 }
-start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp?rev=a3-r3mm), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});
+start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp?rev=a3-ports), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});

@@ -33,3 +33,9 @@ J10,S-Video,ClassicTV:MD-40S,svideo
 J16,Encoder CVBS,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,composite
 J17,Encoder Y/C,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,svideo
 J21,Stereo DAC,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,audio
+MP8,GAME IN VIDEO / REAN NYS367-4 yellow,Rear brace / panel solder lug,game
+MP9,GAME IN L/MONO / REAN NYS367-9 white,Rear brace / panel solder lug,game
+MP10,GAME IN R / REAN NYS367-2 red,Rear brace / panel solder lug,game
+MP11,VCR IN VIDEO / REAN NYS367-4 yellow,Rear brace / panel solder lug,vcr
+MP12,VCR IN L/MONO / REAN NYS367-9 white,Rear brace / panel solder lug,vcr
+MP13,VCR IN R / REAN NYS367-2 red,Rear brace / panel solder lug,vcr

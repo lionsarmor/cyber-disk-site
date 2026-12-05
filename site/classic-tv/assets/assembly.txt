@@ -2,7 +2,7 @@
 
 [Open the interactive assembly](https://disk.roddy.world/classic-tv/)
 
-A **196 × 144 × 1.6 mm** four-layer prototype with a 3 mm radius on all four PCB corners for the Pi 5 and socketed Tang Nano 20K. Open `Classic-TV-A3.kicad_pro` with KiCad 10. Both custom libraries and three local STEP envelopes travel with the project. The public assembly inspector includes the Pi, cooler, Tang, cables, front-panel modules and independently selectable outputs. The downloadable STEP describes the carrier and its board-mounted parts.
+A **196 × 144 × 1.6 mm** four-layer prototype with a 3 mm radius on all four PCB corners for the Pi 5 and socketed Tang Nano 20K. Open `Classic-TV-A3.kicad_pro` with KiCad 10. The project includes the custom libraries and local connector fit models. The assembly inspector opens with every rear jack fitted. Select **Rear**, **Input banks** or **Pi side** to read the molded legends. Select **Bare PCB** to see the matching silkscreen. The STEP includes the carrier, rear input sockets and exposed ports on both compute boards.
 
 ## Build the simple HDMI version
 
@@ -59,15 +59,29 @@ CVBS means composite video. The yellow RCA jack carries picture brightness, colo
 
 ## External inputs
 
-All A3 external A/V jacks are outputs. Tang HDMI drives the TV. The two Pi micro-HDMI ports drive service displays. The optional VGA, composite, S-Video and stereo RCA jacks send signals from their internal driver headers to a display or amplifier. J15, J16, J17 and J21 are inputs **from those modules**, not capture inputs for a player. Pi USB-A and Ethernet carry data both ways. Pi USB-C accepts power and the front IR receiver accepts remote commands.
+The upper rear row accepts the two external sources listed below. Viewed from behind the box, each bank reads **VIDEO · L/MONO · R** from left to right. The lower row carries the outputs. Pi USB-A and Ethernet carry data in both directions.
 
-For a future input panel, the first choice is a dedicated **AV IN** bank with yellow composite video, white L/mono and red R line audio. Use a decoder/capture module for video and an audio input stage for sound. A Pi-compatible USB capture device can prototype this path before a PCB change. Check VCR field handling, real 240p console compatibility and button-to-picture delay with the chosen device. [Composite, S-Video and stereo wiring reference](https://www.elgato.com/us/en/explorer/products/capture/video-capture-quick-start-guide/)
+| Rear bank | Default channel | Yellow | White | Red |
+| --- | --- | --- | --- | --- |
+| GAME IN | 3 | Composite video | Left or mono audio | Right audio |
+| VCR IN | 4 | Composite video | Left or mono audio | Right audio |
 
-Place both proposed input banks on the rear panel. Label one **GAME IN** (default channel 3) and the other **VCR IN** (default channel 4). Each gets its own yellow video and white/red audio jacks. A selector feeds one bank’s video and both audio channels to the capture module. Both sources can keep playing, with one captured at a time. S-Video IN can be added later and share the audio jacks of its bank. These jacks and the capture module are proposals for the next revision.
+The six input jacks mount in the plastic brace and have solder lugs. Their symbols MP8–MP13 in the PCB editor are mechanical placements with no carrier pads. Wire the two triples to a selector and capture module when implementing external playback. The selector must switch video and both audio channels together. Test VCR sync, console 240p handling and input latency with that hardware. J15/J16/J17/J21 supply the separate output jacks from internal analog drivers. [REAN panel socket drawing](https://www.rean-connectors.com/media/15027/download/NYS367-4.pdf?v=1)
 
 ## Rear and right panel fit
 
-The supplied bezel is a printable fit gauge for the two enclosure walls. It bolts under H1 and H2, allows the native sockets to meet the openings and marks the Tang socket **TV OUT** in raised letters. The base STL has only TV OUT and Pi port openings. The AV version also opens the optional jacks. Use it to check HDMI plug boots, Ethernet latches, Pi power access, standoff height and the actual Tang socket seating depth before finishing the shell. The earlier Rev A enclosure used a generic cable opening and needs a matching panel and carrier mounts. Regenerate the STL with `python bezel.py bezel.stl` using manifold3d and trimesh. For a custom population, add `--outputs` followed by any of `vga composite svideo audio`.
+The rear and right fit gauge bolts under H1 and H2. Both STL files include raised lettering on the outside of the plastic, 0.63 mm proud of the wall. The carrier has matching top silkscreen. Paint the tops of the letters or use a filament change where appropriate for contrast.
+
+| Location | Physical legends |
+| --- | --- |
+| Rear upper bank | GAME IN and VCR IN, each with VIDEO, L/MONO and R |
+| Rear lower row | VGA OUT, VIDEO OUT, S-VIDEO OUT, L OUT, R OUT and Tang TV OUT |
+| Rear Pi ports | USB 3, USB 2 and LAN |
+| Right Pi ports | POWER, HDMI 0 and HDMI 1 |
+
+Use `bezel.stl` for Tang HDMI and native Pi ports, or `bezel-av.stl` for the full population including six rear inputs. Their nominal holes are 8.5 mm, with 18 mm centre spacing within each bank. Dry-fit the actual RCA bushings, flange, nut, solder lugs and two adjacent plugs before printing the case. Verify Pi standoffs, the HDMI plug boots and Ethernet latch as well.
+
+For a custom print, install Python packages manifold3d, trimesh, numpy and pycairo plus the DejaVu Sans Bold font. Run `python bezel.py custom.stl --outputs game vcr composite audio` with any combination of `game vcr vga composite svideo audio`. Omitted optional sockets get solid plastic in place of their openings and legends.
 
 ## Fit and bench checks
 
@@ -82,4 +96,4 @@ The reports in `checks/` cover the saved board and schematic. Their scope is con
 
 The Pi mount follows the published Pi 5 reference drawing. Confirm the standoff height and ribbon fit against the unit in hand. [Pi 5 mechanical drawing](https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf) · [Tang Nano 20K and header orientation](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
 
-J10 uses the MD-40S post-March-2022 PCB layout. The RCA footprints use the standard SparkFun RCA-Jack hole pattern. The three custom STEP files are fit envelopes. Inspect manufacturer dimensions against the exact parts before ordering boards. [Same Sky MD-S drawing](https://www.sameskydevices.com/product/resource/md-s.pdf) · [SparkFun RCA jack drawing](https://www.sparkfun.com/datasheets/Prototyping/Connectors/RCA-Jack.pdf) · [Bourns PEC12R drawing](https://www.bourns.com/docs/product-datasheets/pec12r.pdf)
+J10 uses the MD-40S post-March-2022 PCB layout. The RCA footprints use the standard SparkFun RCA-Jack hole pattern. The local STEP files model the connector fit and mating faces. Inspect manufacturer dimensions against the exact parts before ordering boards. [Same Sky MD-S drawing](https://www.sameskydevices.com/product/resource/md-s.pdf) · [SparkFun RCA jack drawing](https://www.sparkfun.com/datasheets/Prototyping/Connectors/RCA-Jack.pdf) · [Bourns PEC12R drawing](https://www.bourns.com/docs/product-datasheets/pec12r.pdf)
