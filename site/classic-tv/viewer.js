@@ -7,7 +7,7 @@ const presets={
  Rear:[[127,86,-190],[99,7,10]],'TV OUT':[[120,30,-78],[116,9,5]],'Pi ports':[[262,85,-92],[165,11,23]],'Tang socket':[[165,96,105],[116,8,30]],Stack:[[162,77,324],[99,-1,77]],'GPIO ribbon':[[68,124,142],[145,13,52]]
 };
 async function start(){
- const response=await fetch('assets/layout.json?rev=a3');if(!response.ok)throw Error('Layout unavailable');
+ const response=await fetch('assets/layout.json?rev=a3-r3mm');if(!response.ok)throw Error('Layout unavailable');
  const pcb=await response.json(), scene=new THREE.Scene(), canvas=byId('view');
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
@@ -193,7 +193,7 @@ async function start(){
   if(cad&&!cadModel){
    byId('status').hidden=false;byId('status').textContent='Loading KiCad geometry…';
    try{
-    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb?rev=a3',resolve,undefined,reject));
+    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb?rev=a3-r3mm',resolve,undefined,reject));
     const gltf=await loadingCAD;
     if(!cadModel){cadModel=gltf.scene;cadModel.scale.setScalar(1000);scene.add(cadModel);}
    }catch(error){loadingCAD=null;byId('model').value='assembly';visibility();byId('status').hidden=false;byId('status').textContent='Could not load CAD. Select KiCad again to retry.';return;}
@@ -225,4 +225,4 @@ async function start(){
  };
  new ResizeObserver(resize).observe(canvas.parentElement);resize();visibility();view('Assembled');byId('status').hidden=true;canvas.dataset.ready='true';
 }
-start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp?rev=a3), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});
+start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp?rev=a3-r3mm), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});

@@ -2,7 +2,7 @@
 
 [Open the interactive assembly](https://disk.roddy.world/classic-tv/)
 
-A **196 × 144 × 1.6 mm** four-layer prototype for the Pi 5 and socketed Tang Nano 20K. Open `Classic-TV-A3.kicad_pro` with KiCad 10. Both custom libraries and three local STEP envelopes travel with the project. The public assembly inspector includes the Pi, cooler, Tang, cables, front-panel modules and independently selectable outputs. The downloadable STEP describes the carrier and its board-mounted parts.
+A **196 × 144 × 1.6 mm** four-layer prototype with a 3 mm radius on all four PCB corners for the Pi 5 and socketed Tang Nano 20K. Open `Classic-TV-A3.kicad_pro` with KiCad 10. Both custom libraries and three local STEP envelopes travel with the project. The public assembly inspector includes the Pi, cooler, Tang, cables, front-panel modules and independently selectable outputs. The downloadable STEP describes the carrier and its board-mounted parts.
 
 ## Build the simple HDMI version
 
@@ -54,6 +54,14 @@ The rear headers accept **already conditioned analog signals** from the selected
 | Stereo | J19–20 + J21 | L, GND, R | Line-level stereo DAC |
 
 Composite and S-Video may share an encoder with separately driven outputs. Qualify combined loads before promising simultaneous playback. A converter using the Tang's HDMI output also needs an active distributor to drive a second independent HDMI sink. The A3 rear/right fit bezel locates the direct ports. No RF stage or coax footprint is included.
+
+## External inputs
+
+All A3 external A/V jacks are outputs. Tang HDMI drives the TV. The two Pi micro-HDMI ports drive service displays. The optional VGA, composite, S-Video and stereo RCA jacks send signals from their internal driver headers to a display or amplifier. J15, J16, J17 and J21 are inputs **from those modules**, not capture inputs for a player. Pi USB-A and Ethernet carry data both ways. Pi USB-C accepts power and the front IR receiver accepts remote commands.
+
+For a future input panel, the first choice is a dedicated **AV IN** bank with yellow composite video, white L/mono and red R line audio. Use a decoder/capture module for video and an audio input stage for sound. A Pi-compatible USB capture device can prototype this path before a PCB change. Check VCR field handling, real 240p console compatibility and button-to-picture delay with the chosen device. [Composite, S-Video and stereo wiring reference](https://www.elgato.com/us/en/explorer/products/capture/video-capture-quick-start-guide/)
+
+One bank can be assigned to channel 3 or 4. To keep both devices plugged in, the proposed build adds **GAME IN** on the front and **VCR IN** at the rear, with a selector for video and both audio channels feeding one capture module. Both sources can keep playing, with one captured at a time. S-Video IN can be added later and share the audio jacks of its bank. These jacks and the capture module are proposals for the next revision.
 
 ## Rear and right panel fit
 
