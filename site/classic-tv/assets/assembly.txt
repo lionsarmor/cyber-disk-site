@@ -1,5 +1,7 @@
 # RODDY Classic TV carrier A3
 
+This is the **TV + VCR** edition. [TV board without transport keys](../carrier-a3-tv/README.md) · [Matching printable cases](../case-a3/README.md).
+
 [Open the interactive assembly](https://disk.roddy.world/classic-tv/)
 
 A **318 mm wide front rail on a 196 mm wide main board**, 144 mm deep and 1.6 mm thick, with four copper layers and 3 mm corner radii for the Pi 5 and socketed Tang Nano 20K. Open `Classic-TV-A3.kicad_pro` with KiCad 10. The project includes the custom libraries and local connector fit models. The assembly inspector opens with every rear jack fitted. Select **Rear**, **Input banks** or **Pi side** to read the molded legends. Select **Bare PCB** to see the matching silkscreen. The STEP includes the carrier, rear input sockets and exposed ports on both compute boards.
