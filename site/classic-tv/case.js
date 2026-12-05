@@ -2,25 +2,22 @@
 const stage=document.querySelector('.case-stage'), canvas=stage.querySelector('canvas');
 const poster=stage.querySelector('.poster'),statusLine=stage.querySelector('[role=status]');
 const query=new URLSearchParams(location.search);
-let edition=query.get('edition')==='tv'?'tv':'tv-vcr',angle=['front','rear','inside','exploded'].includes(query.get('angle'))?query.get('angle'):'front';
+let edition='compact-a4',angle=['front','rear','inside','exploded','underside','fascia'].includes(query.get('angle'))?query.get('angle'):'front';
 let renderer,scene,camera,orbit,model,lid,request=0;
-const posterURL=(tag,view)=>'assets/assembled-'+tag+'-'+view+'.webp';
+const posterURL=(tag,view)=>'assets/compact-a4-'+view+'.webp';
 function links(){
- const tape=edition==='tv-vcr';
- document.querySelectorAll('[data-variant]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.variant===edition));
- document.querySelector('#edition-notes').textContent=tape?'Five front-panel transport keys for rewind, stop, play, pause and fast-forward.':'Channel, volume and tuning controls with orange detailing beside the dial. The rear VCR input stays available.';
- document.querySelector('#model-download').href='assets/assembled-'+edition+'.glb';
- document.querySelector('#case-download').href='assets/RODDY-'+(tape?'TV-VCR':'TV')+'.3mf?rev=rect-a3';
- document.querySelector('#pcb-download').href='assets/'+(tape?'classic-tv-a3':'classic-tv-a3-tv')+'.zip';
  for(const a of document.querySelectorAll('[data-image]')){a.href=posterURL(edition,a.dataset.image);a.querySelector('img').src=a.href;}
 }
 function frame(next){
- angle=next;poster.src=posterURL(edition,angle);poster.alt=(edition==='tv'?'Classic TV':'Classic TV with VCR controls')+', '+{front:'front panel',rear:'rear ports',inside:'installed electronics',exploded:'raised lid'}[angle];
+ angle=next;poster.src=posterURL(edition,angle);poster.alt='RODDY Classic TV + VCR'+', '+{front:'front panel',rear:'rear ports',inside:'installed electronics',exploded:'raised lid',underside:'feet and underside',fascia:'rear face of the button panel'}[angle];
  document.querySelectorAll('[data-camera]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.camera===angle));
  if(!model)return;
+ model.traverse(m=>{
+  if(m.isMesh)m.visible=angle!=='fascia'||/^(Fascia|Dial|CH[+−]|VOL[+−]|POWER[_ ]?[23]$|REW|STOP|PLAY|PAUSE|FF[_ ]|Smoked[_ ]lens|Power[_ ]pilot)/.test(m.name);
+ });
  lid.visible=angle!=='inside';lid.position.set(0,angle==='exploded'?.09:0,angle==='exploded'?-.043:0);
- const views={front:[-.32,.31,1],rear:[.31,.34,-1],inside:[.13,1.8,.85],exploded:[-.65,.6,1]};
- const target=new THREE.Vector3(.11,angle==='exploded'?.072:angle==='inside'?.018:.030,.072);
+ const views={front:[-.26,.113,1],rear:[.31,.34,-1],inside:[.13,1.8,.85],exploded:[-.65,.6,1],underside:[-.25,-1.3,.67],fascia:[.38,.43,-1]};
+ const target=new THREE.Vector3(.085,angle==='exploded'?.072:angle==='inside'?.018:.030,.072);
  const rays=new THREE.Vector3(...views[angle]).normalize();
  const vertical=angle==='exploded'?.245:angle==='inside'?.225:.161;
  const distance=Math.max(vertical,.395/camera.aspect)/(2*Math.tan(camera.fov*Math.PI/360))+.057;
@@ -56,7 +53,7 @@ function init3D(){
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.93;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(30,1,.002,4);
- orbit=new THREE.OrbitControls(camera,canvas);orbit.enablePan=false;orbit.minDistance=.12;orbit.maxDistance=1.9;orbit.maxPolarAngle=Math.PI*.56;
+ orbit=new THREE.OrbitControls(camera,canvas);orbit.enablePan=false;orbit.minDistance=.12;orbit.maxDistance=1.9;orbit.maxPolarAngle=Math.PI*.96;
  orbit.addEventListener('change',draw);
  scene.add(new THREE.HemisphereLight(0xfff7e9,0xb2bac1,.68));
  const studio=new THREE.Scene();studio.background=new THREE.Color(0x7e7870);
@@ -82,7 +79,7 @@ async function choose(tag){
  if(!renderer){statusLine.hidden=true;return;}
  statusLine.textContent='Loading interactive model…';statusLine.hidden=false;
  try{
-  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/assembled-'+tag+'.glb',ok,undefined,fail));
+  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb',ok,undefined,fail));
   if(id!==request){free(gltf.scene);return;}
   model=gltf.scene;lid=model.getObjectByName('Removable_lid');
   model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;if(m.material.isMeshStandardMaterial)m.material.envMapIntensity=.48;}});
