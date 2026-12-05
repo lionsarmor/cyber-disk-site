@@ -54,7 +54,7 @@ Mount the module on insulating standoffs in the left bay with the M.2 sockets fa
 | Connection | Side-by-side assembly |
 | --- | --- |
 | Storage data | The module's underside 16-pin PCIe connector goes directly to the Pi PCIe connector. The kit includes a 40 mm flex. Raspberry Pi recommends 50 mm or shorter. The preview leaves roughly 44 mm **between board edges** before either connector offset or a bend, so the supplied cable cannot span the illustrated position. Move the bay to the Pi's PCIe end on a revised carrier to use the short flex. A longer purpose-built 16-pin Pi PCIe flex is an alternative only after measuring the routed length, matching contact orientation and testing three drives at Gen 2. |
-| Power into the box | One matching 12 V / 4 A supply connects to the module. In the illustrated orientation an internally secured DC panel extension can bring that jack to the rear panel. |
+| Power into the box | One matching 12 V / 4 A supply connects to the module. In the illustrated orientation a short extension connects the rear panel inlet to the module’s side-facing jack. |
 | Power from module to Pi | The Waveshare PH2.0 three-pin output supplies 5 V and ground. Its supplied header ends occupy the same physical space as our keyed GPIO ribbon. Use a current-rated power-in/pass-through at the Pi header with the two 5 V pins and ground. Pass all video pins straight through. The high-current Pi feed connects at the Pi end. Validate the complete harness and connector ratings before assembly. |
 | Video, controls and fan | J1 continues to carry the existing 40-way Pi-to-carrier connection. JP1 supplies the Tang, and the Pi fan connector powers its cooler. |
 
@@ -91,7 +91,7 @@ The six input jacks mount in the plastic brace and have solder lugs. Their symbo
 
 ### Inspect the harness
 
-Open **Input wiring** in the assembly viewer to trace each rear RCA center lug and shield return. GAME IN feeds selector input A and VCR IN feeds input B. The modeled selector and USB capture share a proposed module. Its removable USB lead loops back into the Pi's rear USB 2 port. This shows the occupied port and cable clearance. The capture hardware, mount and case pass-through still require selection and testing. [Input wiring view](https://disk.roddy.world/classic-tv/?view=Input%20wiring)
+Open **Input wiring** in the assembly viewer to trace each rear RCA center lug and shield return. GAME IN feeds selector input A and VCR IN feeds input B. The modeled selector and USB capture share a proposed module. Only the optional **Capture USB** view shows a lead from the capture module to the Pi’s USB 2 port. The Pi-to-Tang video link uses GPIO and J1. The Tang USB-C programming port stays empty in the assembled box. The capture hardware, mount and case pass-through still require selection and testing. [Input wiring view](https://disk.roddy.world/classic-tv/?view=Input%20wiring)
 
 **Storage wiring** shows the underside PCIe socket, proposed DC inlet extension and proposed 5 V pass-through at the Pi header. The front dress panel and open chassis are enclosure studies. **Output paths** projects the saved board's front and back signal traces onto its upper surface for inspection. J15, J16, J17 and J21 are the input headers for the optional analog output drivers. [Storage wiring](https://disk.roddy.world/classic-tv/?view=Storage%20wiring) · [Output paths](https://disk.roddy.world/classic-tv/?view=Output%20paths)
 
@@ -106,9 +106,9 @@ The rear and right fit gauge bolts under H1 and H2. Both STL files include raise
 | Rear Pi ports | USB 3, USB 2 and LAN |
 | Right Pi ports | POWER, HDMI 0 and HDMI 1 |
 
-Use `bezel.stl` for Tang HDMI and native Pi ports, or `bezel-av.stl` for the full population including six rear inputs. Their nominal holes are 8.5 mm, with 18 mm centre spacing within each bank. Dry-fit the actual RCA bushings, flange, nut, solder lugs and two adjacent plugs before printing the case. Verify Pi standoffs, the HDMI plug boots and Ethernet latch as well.
+Use `bezel.stl` for Tang HDMI and native Pi ports, or `bezel-av.stl` for the full population including the 12 V inlet and six rear inputs. The temporary rear plate is 230 mm wide. The inlet has a nominal 10 mm bore that needs checking against the selected socket. The six RCA jacks’ nominal holes are 8.5 mm, with 18 mm centre spacing within each bank. Dry-fit the actual RCA bushings, flange, nut, solder lugs and two adjacent plugs before printing the case. Verify Pi standoffs, the HDMI plug boots and Ethernet latch as well.
 
-For a custom print, install Python packages manifold3d, trimesh, numpy and pycairo plus the DejaVu Sans Bold font. Run `python bezel.py custom.stl --outputs game vcr composite audio` with any combination of `game vcr vga composite svideo audio`. Omitted optional sockets get solid plastic in place of their openings and legends.
+For a custom print, install Python packages manifold3d, trimesh, numpy and pycairo plus the DejaVu Sans Bold font. Run `python bezel.py custom.stl --storage --outputs game vcr composite audio` with any combination of `game vcr vga composite svideo audio`. Use the optional `--storage` flag for the rear 12 V inlet. Omitted optional sockets get solid plastic in place of their openings and legends.
 
 ## Fit and bench checks
 

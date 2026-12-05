@@ -2,14 +2,14 @@
 const byId=id=>document.getElementById(id);
 const outputNames={game:'Game inputs',vcr:'VCR inputs',vga:'VGA out',composite:'Video out',svideo:'S-Video out',audio:'Stereo out'};
 const presets={
- Assembled:[[175,237,262],[98,7,63]],'Input wiring':[[75,265,192],[97,12,56]],'Output paths':[[60,145,80],[60,3,15]],'Storage wiring':[[105,191,241],[98,9,75]],Top:[[98,316,72.05],[98,0,72]],
+ Assembled:[[164,237,262],[87,7,63]],'Input wiring':[[75,265,192],[97,12,56]],'Output paths':[[60,145,80],[60,3,15]],'Storage wiring':[[105,191,241],[98,9,75]],Top:[[98,316,72.05],[98,0,72]],
  Underside:[[185,-249,203],[98,-8,72]],Front:[[144,83,247],[95,5,124]],
- 'Storage tray':[[100,298,119],[98,5,75]],'Channel buttons':[[126,43,244],[116,2,132]],'Volume keys':[[91,35,198],[91,2,134]],Rear:[[99,29,-212],[99,18,0]],'Input banks':[[65,40,-110],[63,29,-2]],'Pi side':[[290,28,58],[194,16,59]],'TV OUT':[[120,30,-78],[116,9,5]],'Pi ports':[[262,85,-92],[165,11,23]],'Tang socket':[[165,96,105],[116,8,30]],Stack:[[162,77,324],[99,-1,77]],'GPIO ribbon':[[68,124,142],[145,13,52]]
+ 'Storage tray':[[100,298,119],[98,5,75]],'Channel buttons':[[126,43,244],[116,2,132]],'Volume keys':[[91,35,198],[91,2,134]],Rear:[[84,29,-240],[84,18,0]],'Power inlet':[[-70,52,-80],[-8,12,12]],'Capture USB':[[248,188,124],[163,12,48]],'Input banks':[[65,40,-110],[63,29,-2]],'Pi side':[[290,28,58],[194,16,59]],'TV OUT':[[120,30,-78],[116,9,5]],'Pi ports':[[262,85,-92],[165,11,23]],'Tang socket':[[165,96,105],[116,8,30]],Stack:[[162,77,324],[99,-1,77]],'GPIO ribbon':[[68,124,142],[145,13,52]]
 };
 async function start(){
- const response=await fetch('assets/layout.json?rev=a3-inspection');if(!response.ok)throw Error('Layout unavailable');
+ const response=await fetch('assets/layout.json?rev=a3-rear-dc');if(!response.ok)throw Error('Layout unavailable');
  const pcb=await response.json();
- const pathsResponse=await fetch('assets/output-paths.json?rev=a3-inspection');if(!pathsResponse.ok)throw Error('Output routes unavailable');
+ const pathsResponse=await fetch('assets/output-paths.json?rev=a3-rear-dc');if(!pathsResponse.ok)throw Error('Output routes unavailable');
  const outputPaths=await pathsResponse.json();
  const scene=new THREE.Scene(), canvas=byId('view');
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
@@ -192,7 +192,7 @@ async function start(){
  for(let i=0;i<3;i++)cable([[52+2.5*i,6,134],[49+i,8,137],[49.6+2.4*i,4,140]],.35,['ruby','black','cream'][i]);
  // Millimetre-scale meshes share the STEP fit-model geometry and print-brace generator.
  const loadGLB=url=>new Promise((resolve,reject)=>new THREE.GLTFLoader().load(url,resolve,undefined,reject));
- const [sockets,braceFile]=await Promise.all(['port-models','bezel-ports'].map(file=>loadGLB('assets/'+file+'.glb?rev=a3-inspection')));
+ const [sockets,braceFile]=await Promise.all(['port-models','bezel-ports'].map(file=>loadGLB('assets/'+file+'.glb?rev=a3-rear-dc')));
  function jack(model,label,x,h,z,rotation,lift,group='',accent=''){
   const holder=component(label,lift,group);holder.position.set(x,h,z);holder.userData.seatedY=h;holder.rotation.y=rotation;
   const prefix=model+'_';
@@ -226,16 +226,17 @@ async function start(){
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();render();}
  function view(name){
   activeView=name;
-  if(['Input wiring','Storage wiring','Output paths','Storage tray','Channel buttons'].includes(name)){
+  if(['Input wiring','Capture USB','Power inlet','Storage wiring','Output paths','Storage tray','Channel buttons'].includes(name)){
    byId('model').value='assembly';byId('bare').checked=false;
   }
-  if(name==='Storage tray'||name==='Storage wiring')byId('ssd').checked=true;
+  if(name==='Power inlet')byId('bezel').checked=true;
+  if(['Storage tray','Storage wiring','Power inlet'].includes(name))byId('ssd').checked=true;
   if(name==='Channel buttons')byId('front').value='buttons';
-  if(name==='Input wiring'||name==='Storage wiring')byId('wiring').checked=true;
-  if(name==='Input wiring')for(const group of ['game','vcr'])byId('ports').querySelector('[data-port="'+group+'"]').checked=true;
+  if(['Capture USB','Power inlet','Input wiring','Storage wiring'].includes(name))byId('wiring').checked=true;
+  if(['Capture USB','Input wiring'].includes(name))for(const group of ['game','vcr'])byId('ports').querySelector('[data-port="'+group+'"]').checked=true;
   visibility();
   const [eye,target]=presets[name];camera.position.fromArray(eye);orbit.target.fromArray(target);
-  const aspect=canvas.clientWidth/canvas.clientHeight, span={Assembled:214,'Input wiring':211,'Storage wiring':210,'Storage tray':205,'Output paths':135,Rear:207,'Input banks':123,'Pi side':55}[name];
+  const aspect=canvas.clientWidth/canvas.clientHeight, span={Assembled:237,'Input wiring':211,'Storage wiring':210,'Storage tray':205,'Output paths':135,Rear:242,'Input banks':123,'Pi side':55}[name];
   if(span){const offset=camera.position.clone().sub(orbit.target);const distance=span/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*aspect)+14;camera.position.copy(orbit.target).add(offset.setLength(Math.max(offset.length(),distance)));}
   else if(aspect<1.22)camera.position.sub(orbit.target).multiplyScalar(1.35).add(orbit.target);
   camera.lookAt(orbit.target);orbit.update();byId('angle').textContent=name;document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===name));render();}
@@ -248,7 +249,7 @@ async function start(){
   if(cad&&!cadModel){
    byId('status').hidden=false;byId('status').textContent='Loading KiCad geometry…';
    try{
-    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb?rev=a3-inspection',resolve,undefined,reject));
+    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb?rev=a3-rear-dc',resolve,undefined,reject));
     const gltf=await loadingCAD;
     if(!cadModel){cadModel=gltf.scene;cadModel.scale.setScalar(1000);scene.add(cadModel);}
    }catch(error){loadingCAD=null;byId('model').value='assembly';visibility();byId('status').hidden=false;byId('status').textContent='Could not load CAD. Select KiCad again to retry.';return;}
@@ -263,8 +264,9 @@ async function start(){
   for(const g of groups)g.visible=!bare || g===groups[0];
   for(const c of byId('ports').querySelectorAll('input'))for(const g of portGroups[c.dataset.port])g.visible=c.checked&&!bare;
   for(const key of ['knob','buttons'])for(const g of portGroups[key])g.visible=!bare&&byId('front').value===key;
-  bezel.visible=byId('bezel').checked&&!bare;for(const {o,group,blank} of populations){const fitted=byId('ports').querySelector('[data-port="'+group+'"]').checked;o.visible=blank?!fitted:fitted;}for(const g of portGroups.ssd)g.visible=byId('ssd').checked&&!bare;
+  bezel.visible=byId('bezel').checked&&!bare;for(const {o,group,blank} of populations){const fitted=group==='storage'?byId('ssd').checked:byId('ports').querySelector('[data-port="'+group+'"]').checked;o.visible=blank?!fitted:fitted;}for(const g of portGroups.ssd)g.visible=byId('ssd').checked&&!bare;
   const inputsFitted=['game','vcr'].some(k=>byId('ports').querySelector('[data-port="'+k+'"]').checked);
+  for(const g of portGroups.captureUSB)g.visible=activeView==='Capture USB'&&inputsFitted&&byId('wiring').checked&&!bare;
   for(const g of portGroups.capture)g.visible=inputsFitted&&byId('wiring').checked&&!bare;
   for(const g of groups)if(g.userData.harness&&!byId('wiring').checked)g.visible=false;
   for(const g of groups)if(g.userData.trim&&!byId('bezel').checked)g.visible=false;
@@ -291,4 +293,4 @@ async function start(){
  };
  new ResizeObserver(resize).observe(canvas.parentElement);resize();visibility();const requested=new URLSearchParams(location.search).get('view');view(Object.hasOwn(presets,requested)?requested:'Assembled');byId('status').hidden=true;canvas.dataset.ready='true';
 }
-start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp?rev=a3-inspection), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});
+start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp?rev=a3-rear-dc), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});

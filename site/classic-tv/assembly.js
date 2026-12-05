@@ -20,14 +20,14 @@ function buildBoxAssembly({pcb,component,box,cyl,ring,mesh,mat,print}) {
   mesh(new THREE.PlaneGeometry(w,d),material,x,y,z).rotation.x=-Math.PI/2;
  }
  part('Open chassis · cutaway fit concept',-14,'chassis');
- box(98,-10,71,206,2.4,157,'#3b4242');
- for(const xx of [-4,200])box(xx,-7.8,71,2,4,157,'#515955');
+ box(84.5,-10,71,235,2.4,157,'#3b4242');
+ for(const xx of [-31,200])box(xx,-7.8,71,2,4,157,'#515955');
  for(const p of pcb.parts.filter(p=>['H1','H2','H3','H4'].includes(p.ref)))cyl(p.x,-5.3,p.y,2.8,7.1,'gold','y',6);
- for(const xx of [3,191])for(const zz of [4,140])cyl(xx,-12,zz,4.2,2.8,'black');
+ for(const xx of [-24,191])for(const zz of [4,140])cyl(xx,-12,zz,4.2,2.8,'black');
  // Removable front dress panel. The cutaway is a case fit study, independent of the PCB export.
  part('Front faceplate · cutaway enclosure study',-14,'chassis');
- const front=new THREE.Shape();front.moveTo(-4,-9);front.lineTo(200,-9);front.lineTo(200,23);
- front.quadraticCurveTo(200,25,198,25);front.lineTo(-2,25);front.quadraticCurveTo(-4,25,-4,23);front.closePath();
+ const front=new THREE.Shape();front.moveTo(-31,-9);front.lineTo(200,-9);front.lineTo(200,23);
+ front.quadraticCurveTo(200,25,198,25);front.lineTo(-29,25);front.quadraticCurveTo(-31,25,-31,23);front.closePath();
  function aperture(cx,cy,w,h){
   const path=new THREE.Path();path.moveTo(cx-w/2,cy-h/2);path.lineTo(cx-w/2,cy+h/2);
   path.lineTo(cx+w/2,cy+h/2);path.lineTo(cx+w/2,cy-h/2);path.closePath();front.holes.push(path);
@@ -137,10 +137,23 @@ function buildBoxAssembly({pcb,component,box,cyl,ring,mesh,mat,print}) {
  }
  part('Pi PCIe connector · storage flex',25,'ssd');
  box(157,12.8,84,10,2.3,4.5,'cream');box(157,13.8,84.5,9.3,.6,1.4,'black');
- // A panel-mount DC extension is a proposed case part; no corresponding hole exists in the A3 brace.
- part('Rear DC inlet · proposed enclosure mounting',0,'ssd');
- box(-5,9,-3,12,14,2,'#3a403c');cyl(-5,10,-4.6,4.55,4,'metal','z',6);cyl(-5,10,-7,3.45,1.2,'black','z');cyl(-5,10,-7.7,.85,1,'tin','z');
- route('DC extension · rear inlet to Waveshare 12 V jack','ssd',[[-5,10,-2],[-5,9,8],[-1,8,18],[1,9,43],[2,10,49],[3,12,z-26,14],[x-45,12.3,z-26,18]],'#343c40',1.15);
+ // Panel-mounted inlet and short extension into the storage board's side-facing jack.
+ part('12 V IN · rear panel barrel socket',0,'ssd');
+ cyl(-15,14,0,4.9,9,'metal','z');
+ cyl(-15,14,1.1,6.1,2.2,'metal','z',6);
+ cyl(-15,14,-3.7,6.3,1.4,'black','z');
+ ring(-15,14,-4.5,3.4,.52,'metal','z');
+ cyl(-15,14,-4.5,2.9,.22,'black','z');
+ cyl(-15,14,-4.8,.75,.9,'tin','z');
+ for(const offset of [-2,2]){
+  box(-15+offset,14,5.3,1.1,.7,3,'tin');
+  route('Rear inlet terminals','ssd',[[-15+offset,14,6],[-15+offset,13.9,8],[-15,13,12]],offset<0?'black':'ruby',.55);
+ }
+ part('12 V barrel plug seated in Waveshare jack',18,'ssd');
+ cyl(x-46,12.3,z-26,2.6,3,'metal','x');
+ cyl(x-51,12.3,z-26,3.4,9,'black','x');
+ for(let n=0;n<4;n++)cyl(x-56-n,12.3,z-26,2.65-n*.23,.8,'black','x');
+ route('12 V extension · rear inlet to storage jack','ssd',[[-15,13,12],[-18,11,18],[-20,9,37],[-18,10,49],[-13,12.3,z-26,12],[x-59,12.3,z-26,18]],'#343c40',1.16);
  for(let i=0;i<3;i++){
   const c=i===2?'#303232':'#bb4d3d';
   route('5 V power harness · Waveshare to proposed Pi header pass-through','ssd',[[x+31,13+i*.55,z-9+1.4*i,18],[96,12+i,72+i,17],[111,15+i,70+i,20],[126,21+i,75+i,22],[142,24.4,74+1.3*i,25]],c,.57);
@@ -171,8 +184,8 @@ function buildBoxAssembly({pcb,component,box,cyl,ring,mesh,mat,print}) {
   }
  }
  // The removable USB lead makes a loop outside the rear port bank.
- part('Capture USB-A plug · Pi USB 2 lower port',25,'capture');
+ part('Capture USB-A plug · Pi USB 2 lower port',25,'captureUSB');
  box(165.9,15.6,-13,10.8,4.6,12,'black');box(165.9,15.6,-4.8,10.6,3.5,5,'metal');
- route('Proposed USB capture output → Pi USB 2 → GPIO video → Tang','capture',[[180,10,109,10],[191,8,116,10],[204,9,100,12],[206,11,20,16],[204,14,-16,20],[189,16,-24,23],[168,16,-23,25],[165.9,15.6,-18,25]],'#617e86',1.15);
+ route('Optional AV capture module → Pi USB 2','captureUSB',[[180,10,109,10],[191,8,116,10],[204,9,100,12],[206,11,20,16],[204,14,-16,20],[189,16,-24,23],[168,16,-23,25],[165.9,15.6,-18,25]],'#617e86',1.15);
  return function updateWires(depth){for(const {item,make} of wires){const old=item.geometry;item.geometry=make(depth);old.dispose();}};
 }
