@@ -8,7 +8,11 @@ function createInspectionLabels(canvas,camera) {
   tang:['Tang Nano 20K',[116,13,30],24],
   game:['GAME IN · CH 3',[92,31,-3],0,'game'],
   vcr:['VCR IN · CH 4',[33,31,-3],0,'vcr'],
-  selector:['AV capture · proposed',[157,11,108],10,'capture'],
+  selector:['K1 · composite relay',[138,11.5,109],0,'selector'],
+  stereo:['K2 · stereo relay',[163,11.5,109],0,'selector'],
+  driver:['Q1 · coil driver',[125,7,116],0,'selector'],
+  fly:['D2 · flyback',[166,2,121],0,'selector'],
+  out:['Selected A/V out',[166,6,96],0,'selector'],
   usb:['Capture → Pi USB 2',[165.9,16,-14],25,'captureUSB'],
   data:['16-pin PCIe flex',[126,11,102],16,'ssd'],
   five:['5 V → Pi header',[125,22,76],22,'ssd'],
@@ -35,7 +39,7 @@ function createInspectionLabels(canvas,camera) {
  ];
  for(const [id,title,position,group] of destinations)labels[id]=[title,position,0,group];
  const over=['storage','game','vcr','tang','pi','gpio'];
- const views={Assembled:over,Top:over,'Input wiring':['game','vcr','gLoom','vLoom','selector'],'Capture USB':['selector','usb'],'Power inlet':['dc','plug'],'Input banks':['gVideo','gLeft','gRight','vVideo','vLeft','vRight'],'Output paths':['vga','composite','svideo','audio'],Rear:['dc','game','vcr','hdmi','analog'],'Storage tray':['storage','spare','data','five','dc','pi'],'Storage wiring':['dc','storage','five','data','pi'],'GPIO ribbon':['gpio','pi','tang'],Front:['display','ir','vol','controls'],'Channel buttons':['controls','vol'],'Volume keys':['vol'],Stack:['storage','selector','gpio','pi','tang'],'TV OUT':['hdmi'],'Pi ports':['usb2','usb3','ether'],'Pi side':['pwr','h0','h1'],'Tang socket':['tang']};
+ const views={Assembled:over,Top:over,'Onboard selector':['selector','stereo','driver','fly','out'],'Input wiring':['game','vcr','gLoom','vLoom','selector'],'Capture USB':['out','usb'],'Power inlet':['dc','plug'],'Input banks':['gVideo','gLeft','gRight','vVideo','vLeft','vRight'],'Output paths':['vga','composite','svideo','audio'],Rear:['dc','game','vcr','hdmi','analog'],'Storage tray':['storage','spare','data','five','dc','pi'],'Storage wiring':['dc','storage','five','data','pi'],'GPIO ribbon':['gpio','pi','tang'],Front:['display','ir','vol','controls'],'Channel buttons':['controls','vol'],'Volume keys':['vol'],Stack:['storage','selector','gpio','pi','tang'],'TV OUT':['hdmi'],'Pi ports':['usb2','usb3','ether'],'Pi side':['pwr','h0','h1'],'Tang socket':['tang']};
  const svg=document.querySelector('#leaders'),layer=document.querySelector('#partLabels');
  const entries={};
  for(const [id,[name,pos,lift,group]] of Object.entries(labels)){

@@ -160,32 +160,69 @@ function buildBoxAssembly({pcb,component,box,cyl,ring,mesh,mat,print}) {
  }
  part('Pi header power takeoff · proposed pass-through at pins 2, 4 and 6',25,'ssd');
  box(142,23.2,76.1,6.4,3.1,6.4,'#3f4541');
- // A proposed selector / USB capture module is a fit envelope with functional connectors.
- part('Proposed two-input selector and USB capture module · part and mount TBD',10,'capture');
- box(157,7.5,108,44,1.5,24,'#364a4d');
- for(const xx of [138,176])for(const zz of [98.5,117.5]){cyl(xx,3.5,zz,1.9,6.7,'#b5ab91','y',6);ring(xx,8.3,zz,1.65,.26,'gold');}
- box(154,9.3,105,7,1.4,8,'chip');box(166,9.3,107,9,1.4,9,'chip');
- print('AV SELECT  /  USB',157,8.33,116,23,'#edf0dd');
- box(177.2,10,109,5,4.1,8,'metal');
- for(const [bank,xs,lane] of [['game',[110,92,74],0],['vcr',[51,33,15],1]]){
-  const groupName=bank==='game'?'GAME IN':'VCR IN';
-  part(groupName+' · capture-side six-contact plug',10,bank).userData.harness=true;
-  box(137.4,10,102+lane*10,4.1,4,8.8,'cream');
+ // This population is a fit study on the next carrier. All component leads enter the main PCB.
+ function lead(x,z,r=.34){
+  ring(x,.12,z,.73,.19,'gold');cyl(x,-1.15,z,r,4.3,'tin');
+  cyl(x,-1.75,z,.69,.35,'tin');
+ }
+ function header6(x,name,group){
+  part(name+' · six-pin through-hole JST XH',0,group);
+  box(x,1.4,96,17.5,2.6,5.75,'cream');
+  for(const side of [-1,1])box(x+side*8.25,4,96,.85,5,5.75,'cream');
+  box(x,4,98.4,17.5,5,.8,'cream');
+  for(let i=0;i<6;i++){const xx=x-6.25+i*2.5;lead(xx,96);box(xx,4,96,.64,5,.64,'gold');}
+  print(name,x,.18,101.1,15);
+  part(name+' · removable six-way plug',4,group).userData.harness=true;
+  box(x,6.2,96,15,4,3.9,'#eee8d5');
+  for(let i=0;i<6;i++)box(x-6.25+i*2.5,8.23,96,1.15,.12,1.7,'black');
+ }
+ header6(118,'GAME IN','game');header6(140,'VCR IN','vcr');header6(166,'CAPTURE OUT','selector');
+ for(const [rx,tag,role] of [[138,'K1','VIDEO'],[163,'K2','STEREO']]){
+  part(tag+' · Omron G5V-2-H1-DC5 · '+role,0,'selector');
+  for(const offset of [-8.89,-1.27,3.81,8.89])for(const dz of [-3.81,3.81])lead(rx+offset,109+dz);
+  box(rx,5.78,109,20.3,11.4,9.9,'#272626');
+  print('OMRON',rx,11.52,107.4,12);print('G5V-2-H1  DC5',rx,11.52,110.1,17);
+  print(tag+'  '+role,rx,.17,115.9,17);
+ }
+ function axial(x,z,label,body,bands){
+  part(label+' · axial through-hole',0,'selector');
+  for(const d of [-3.81,3.81]){lead(x+d,z);cyl(x+d,1.05,z,.28,2.1,'tin');}
+  cyl(x,2.05,z,.28,7.62,'tin','x');cyl(x,2.05,z,1.22,5.7,body,'x');
+  bands.forEach(([offset,c])=>cyl(x+offset,2.05,z,1.25,.43,c,'x'));
+  print(label.split(' · ')[0],x,.16,z+2.9,8);
+ }
+ axial(137,121,'R7 · 470 Ω','#a2b0ad',[[-1.7,'yellow'],[-.8,'#654580'],[.1,'black'],[1.3,'#835734']]);
+ axial(150,121,'R8 · 100 kΩ','#c4ab86',[[-1.7,'#835734'],[-.8,'black'],[.1,'yellow'],[1.6,'gold']]);
+ axial(166,121,'D2 · 1N4001 flyback','black',[[-1.95,'tin']]);
+ part('Q1 · PN2222A · through-hole coil driver',0,'selector');
+ for(const d of [-1.27,0,1.27]){lead(125+d,116,.23);cyl(125+d,1.7,116,.25,3.4,'tin');}
+ const outline=new THREE.Shape();outline.moveTo(-2.4,-1.1);outline.lineTo(2.4,-1.1);outline.bezierCurveTo(2.8,3.3,-2.8,3.3,-2.4,-1.1);
+ mesh(new THREE.ExtrudeGeometry(outline,{depth:4.8,bevelEnabled:false}),'chip',125,2.6,116).rotation.x=-Math.PI/2;
+ print('Q1',125,.16,120,5.5);
+ for(const [bank,xs,header,lane] of [['game',[110,92,74],118,0],['vcr',[51,33,15],140,1]]){
   for(let i=0;i<3;i++){
-   const sx=xs[i],ex=136,ez=99.4+lane*10+i*2.5;
-   const color=['#d6ae42','#e0dcd2','#ad4335'][i],name=groupName+' · '+['composite video','left / mono audio','right audio'][i];
-   const stripe=lane*4.5+i*1.05;
-   part(name+' · solder and heat shrink at jack lug',0,bank).userData.harness=true;
+   const sx=xs[i],ex=header-6.25+5*i,stripe=lane*4.5+i*1.05;
+   const color=['#d6ae42','#e0dcd2','#ad4335'][i],name=bank.toUpperCase()+' · '+['composite','left audio','right audio'][i];
+   part(name+' · jack terminals',0,bank).userData.harness=true;
    cyl(sx,29.5,12.5,.85,4.4,'tin','z');cyl(sx,29.5,15,.94,3.4,color,'z');
-   cyl(sx,22.6,9,.65,2.4,'tin','z');
-   route(name+' · shielded lead to selector',bank,[[sx,29.5,12],[sx,29.4,18+i],[sx+5,30,21+stripe],[98+stripe,29,25+stripe],[100+stripe,19,51],[100+stripe,9,74],[109+stripe,8,91+lane*5],[127,9.5,ez],[ex,10.2,ez,10]],color,.69);
-   route(name+' · shield return to jack ground lug',bank,[[sx,22.5,8.6],[sx,23,13],[sx,27,17],[sx,29.4,18+i]],'#363a39',.43);
-   route(name+' · shield termination at selector',bank,[[128,9.6,ez],[131,10.8,ez+.7],[ex,10.2,ez+.95,10]],'#343635',.31);
+   route(name+' · center conductor',bank,[[sx,29.5,12],[sx,29.4,18+i],[sx+5,30,21+stripe],[98+stripe,29,25+stripe],[100+stripe,19,51],[100+stripe,9,74],[106+stripe,8,84+lane*3],[ex,12,92,4],[ex,8.2,96,4]],color,.65);
+   route(name+' · jack shield',bank,[[sx,22.5,8.6],[sx,23,13],[sx,27,17],[sx,29.4,18+i]],'#363a39',.43);
+   route(name+' · shield return',bank,[[ex,12,92,4],[ex+2.5,10.8,94,4],[ex+2.5,8.2,96,4]],'#343635',.36);
   }
+ }
+ // Only the capture inspection view shows the downstream device, outside the carrier.
+ part('External USB capture interface · connection example',0,'captureUSB');
+ box(226,4.5,95,23,8,22,'#414745');print('CAPTURE',226,8.58,95,19);
+ for(let i=0;i<3;i++){
+  const xx=166-6.25+i*5,zz=88+i*6;
+  const c=['yellow','white','ruby'][i];
+  cyl(214.3,4.7,zz,2.1,2,'metal','x');
+  route('Selected '+['video','left audio','right audio'][i]+' to capture','captureUSB',[[xx,8.2,96,4],[xx,12,92,4],[185,9,90+i*2],[204,6,zz],[214,4.7,zz]],c,.58);
+  route('Capture shield return','captureUSB',[[xx+2.5,8.2,96,4],[xx+1.2,11.5,93,4],[xx,12,92,4]],'#363a39',.35);
  }
  // The removable USB lead makes a loop outside the rear port bank.
  part('Capture USB-A plug · Pi USB 2 lower port',25,'captureUSB');
  box(165.9,15.6,-13,10.8,4.6,12,'black');box(165.9,15.6,-4.8,10.6,3.5,5,'metal');
- route('Optional AV capture module → Pi USB 2','captureUSB',[[180,10,109,10],[191,8,116,10],[204,9,100,12],[206,11,20,16],[204,14,-16,20],[189,16,-24,23],[168,16,-23,25],[165.9,15.6,-18,25]],'#617e86',1.15);
+ route('Optional AV capture module → Pi USB 2','captureUSB',[[229,5,84],[229,7,79],[212,9,69,8],[206,11,20,16],[204,14,-16,20],[189,16,-24,23],[168,16,-23,25],[165.9,15.6,-18,25]],'#617e86',1.15);
  return function updateWires(depth){for(const {item,make} of wires){const old=item.geometry;item.geometry=make(depth);old.dispose();}};
 }
