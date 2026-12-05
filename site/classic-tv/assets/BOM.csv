@@ -7,10 +7,10 @@ H5,Pi mount,MountingHole:MountingHole_2.7mm_M2.5,base
 H6,Pi mount,MountingHole:MountingHole_2.7mm_M2.5,base
 H7,Pi mount,MountingHole:MountingHole_2.7mm_M2.5,base
 H8,Pi mount,MountingHole:MountingHole_2.7mm_M2.5,base
-H9,SSD bracket,MountingHole:MountingHole_2.7mm_M2.5,base
-H10,SSD bracket,MountingHole:MountingHole_2.7mm_M2.5,base
-H11,SSD bracket,MountingHole:MountingHole_2.7mm_M2.5,base
-H12,SSD bracket,MountingHole:MountingHole_2.7mm_M2.5,base
+H9,NVMe module mount,MountingHole:MountingHole_2.7mm_M2.5,base
+H10,NVMe module mount,MountingHole:MountingHole_2.7mm_M2.5,base
+H11,NVMe module mount,MountingHole:MountingHole_2.7mm_M2.5,base
+H12,NVMe module mount,MountingHole:MountingHole_2.7mm_M2.5,base
 J1,Pi GPIO ribbon,Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical,base
 J2,Tang L,Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical,base
 J3,Tang R,Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical,base
@@ -20,8 +20,8 @@ J4,TM1637 display,Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical,bas
 J5,IR / 3V3,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,panel
 J7,Spare GPIO27,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,panel
 SW1,Tuning knob,Rotary_Encoder:RotaryEncoder_Bourns_Horizontal_PEC12R-2x17F-Sxxxx,base
-SW2,Channel down,Button_Switch_THT:SW_PUSH_6mm,base
-SW3,Channel up,Button_Switch_THT:SW_PUSH_6mm,base
+SW2,Channel down,Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS,base
+SW3,Channel up,Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS,base
 R4,680,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,base
 D1,Status,LED_THT:LED_D3.0mm,base
 J8,VGA,Connector_Dsub:DSUB-15-HD_Socket_Horizontal_P2.29x1.90mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm,vga
@@ -43,3 +43,4 @@ SW4,Volume down,Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS,volume
 R5,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,volume
 SW5,Volume up,Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS,volume
 R6,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,volume
+MP14,Waveshare PCIE TO 4-CH NVME Board (B),ClassicTV:Fit_Waveshare_4CH_NVMe_B,optional storage

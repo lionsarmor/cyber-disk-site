@@ -4,10 +4,10 @@ const outputNames={game:'Game inputs',vcr:'VCR inputs',vga:'VGA out',composite:'
 const presets={
  Assembled:[[192,201,-162],[99,4,64]],Top:[[98,316,72.05],[98,0,72]],
  Underside:[[185,-249,203],[98,-8,72]],Front:[[144,83,247],[95,5,124]],
- 'Storage tray':[[100,298,119],[98,5,75]],'Volume keys':[[91,35,198],[91,2,134]],Rear:[[99,29,-212],[99,18,0]],'Input banks':[[65,40,-110],[63,29,-2]],'Pi side':[[290,28,58],[194,16,59]],'TV OUT':[[120,30,-78],[116,9,5]],'Pi ports':[[262,85,-92],[165,11,23]],'Tang socket':[[165,96,105],[116,8,30]],Stack:[[162,77,324],[99,-1,77]],'GPIO ribbon':[[68,124,142],[145,13,52]]
+ 'Storage tray':[[100,298,119],[98,5,75]],'Channel buttons':[[126,43,244],[116,2,132]],'Volume keys':[[91,35,198],[91,2,134]],Rear:[[99,29,-212],[99,18,0]],'Input banks':[[65,40,-110],[63,29,-2]],'Pi side':[[290,28,58],[194,16,59]],'TV OUT':[[120,30,-78],[116,9,5]],'Pi ports':[[262,85,-92],[165,11,23]],'Tang socket':[[165,96,105],[116,8,30]],Stack:[[162,77,324],[99,-1,77]],'GPIO ribbon':[[68,124,142],[145,13,52]]
 };
 async function start(){
- const response=await fetch('assets/layout.json?rev=a3-nvme-up');if(!response.ok)throw Error('Layout unavailable');
+ const response=await fetch('assets/layout.json?rev=a3-channel-bay');if(!response.ok)throw Error('Layout unavailable');
  const pcb=await response.json(), scene=new THREE.Scene(), canvas=byId('view');
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
@@ -128,9 +128,9 @@ async function start(){
  component('S-Video · MD-40S',8,'svideo').position.x=hardware('J10').x-84;box(84,6.4,7.2,14,12.8,12.4,'black');cyl(84,6.4,.8,4.8,1,'metal','z');cyl(84,6.4,.18,4.15,.48,'black','z');for(const [dx,dy] of [[-2,-1],[2,-1],[-1.3,1.25],[1.3,1.25]])cyl(84+dx,6.4+dy,-.08,.5,.24,'tin','z');
  component('VGA · DE-15 socket',8,'vga').position.x=-13;box(32.3,6.2,4,30.8,11.5,14,'metal');box(32.3,6.2,-3.4,19.5,8.5,2.3,'blue');for(let row=0;row<3;row++)for(let i=0;i<5;i++)cyl(27.3+i*2.3+(row%2)*1,4.15+row*2,-4.7,.58,.42,'black','z');for(const x of [19.8,44.8])cyl(x,6,-3.5,2.5,5,'tin','z',6);
  component('Tuning knob and push switch · SW1',7,'knob');box(172.5,6,131.3,12,12,13,'metal');cyl(172.5,6,143,3.4,10,'gold','z');cyl(172.5,6,149,9.1,8,'black','z');for(let i=0;i<32;i++){const a=i*Math.PI/16;box(172.5+8.9*Math.cos(a),6+8.9*Math.sin(a),149,.6,.6,7,'#495049');}ring(172.5,6,153.2,7.8,.41,'gold','z');box(172.5,11.2,153.35,.85,3.7,.4,'cream');
- for(const p of [hardware('SW2'),hardware('SW3')]){component(p.name+' · '+p.ref,4,'buttons');box(p.x+3,2,p.y+2.25,6.2,3.4,6.2,'metal');cyl(p.x+3,4.2,p.y+2.25,1.8,2,'black');}
- for(const p of [hardware('SW4'),hardware('SW5')]){
-  const x=p.x+2.25;component(p.name+' · '+p.ref,4);
+ for(const ref of ['SW2','SW3','SW4','SW5']){
+  const p=hardware(ref),x=p.x+2.25;
+  component(p.name+' · '+ref,4,ref==='SW2'||ref==='SW3'?'buttons':'');
   box(x,3.5,p.y+1,7.1,6.8,5.3,'metal');cyl(x,3.6,p.y+5.2,1.75,3.9,'black','z');
   for(const [px,pz] of Object.values(p.pads))box(px,1,pz,.55,2,.55,'tin');
  }
@@ -155,7 +155,7 @@ async function start(){
  // Socket face up. The measured 108.8 x 88 mm board is rotated across the left bay.
  // The four corner anchors use Waveshare's 101.8 x 80 mm pattern.
  component('Top-access NVMe module · three installed, fourth socket open',18,'ssd');
- const bayX=50, bayZ=77, storageHeight=17;
+ const [bayX,bayZ]=pcb.storageCenter, storageHeight=17;
  box(bayX,storageHeight,bayZ,88,1.6,108.8,'#242829');
  for(const x of [bayX-40,bayX+40])for(const z of [bayZ-50.9,bayZ+50.9]){
   cyl(x,storageHeight/2,z,2.3,storageHeight-1,'gold','y',6);
@@ -182,7 +182,7 @@ async function start(){
  for(let i=0;i<3;i++)cable([[52+2.5*i,6,134],[48+i,8,137],[50+i,4,140]],.35,['ruby','black','cream'][i]);
  // Millimetre-scale meshes share the STEP fit-model geometry and print-brace generator.
  const loadGLB=url=>new Promise((resolve,reject)=>new THREE.GLTFLoader().load(url,resolve,undefined,reject));
- const [sockets,braceFile]=await Promise.all(['port-models','bezel-ports'].map(file=>loadGLB('assets/'+file+'.glb?rev=a3-nvme-up')));
+ const [sockets,braceFile]=await Promise.all(['port-models','bezel-ports'].map(file=>loadGLB('assets/'+file+'.glb?rev=a3-channel-bay')));
  function jack(model,label,x,h,z,rotation,lift,group='',accent=''){
   const holder=component(label,lift,group);holder.position.set(x,h,z);holder.userData.seatedY=h;holder.rotation.y=rotation;
   const prefix=model+'_';
@@ -210,7 +210,7 @@ async function start(){
  byId('bezel').oninput=visibility;
  function render(){renderer.render(scene,camera);}
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();render();}
- function view(name){if(name==='Storage tray'){byId('ssd').checked=true;visibility();}const [eye,target]=presets[name];camera.position.fromArray(eye);orbit.target.fromArray(target);
+ function view(name){if(name==='Channel buttons'){byId('front').value='buttons';byId('bare').checked=false;visibility();}if(name==='Storage tray'){byId('ssd').checked=true;visibility();}const [eye,target]=presets[name];camera.position.fromArray(eye);orbit.target.fromArray(target);
   const aspect=canvas.clientWidth/canvas.clientHeight, span={Rear:207,'Input banks':123,'Pi side':55}[name];
   if(span){const offset=camera.position.clone().sub(orbit.target);const distance=span/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*aspect)+14;camera.position.copy(orbit.target).add(offset.setLength(Math.max(offset.length(),distance)));}
   else if(aspect<1.22)camera.position.sub(orbit.target).multiplyScalar(1.35).add(orbit.target);
@@ -224,7 +224,7 @@ async function start(){
   if(cad&&!cadModel){
    byId('status').hidden=false;byId('status').textContent='Loading KiCad geometry…';
    try{
-    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb?rev=a3-nvme-up',resolve,undefined,reject));
+    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb?rev=a3-channel-bay',resolve,undefined,reject));
     const gltf=await loadingCAD;
     if(!cadModel){cadModel=gltf.scene;cadModel.scale.setScalar(1000);scene.add(cadModel);}
    }catch(error){loadingCAD=null;byId('model').value='assembly';visibility();byId('status').hidden=false;byId('status').textContent='Could not load CAD. Select KiCad again to retry.';return;}
@@ -256,4 +256,4 @@ async function start(){
  };
  new ResizeObserver(resize).observe(canvas.parentElement);resize();visibility();const requested=new URLSearchParams(location.search).get('view');view(Object.hasOwn(presets,requested)?requested:'Assembled');byId('status').hidden=true;canvas.dataset.ready='true';
 }
-start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp?rev=a3-nvme-up), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});
+start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp?rev=a3-channel-bay), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});
