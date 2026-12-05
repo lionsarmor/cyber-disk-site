@@ -26,7 +26,7 @@ displaySelect.onchange=()=>{
  history.replaceState(null,'',url);
  lightDisplay();links();frame(angle);
 };
-const posterURL=(tag,view)=>'assets/compact-a4-'+view+(['front','window','windowoff'].includes(view)?frontSuffix():'')+'.webp?v=window-fit-v2';
+const posterURL=(tag,view)=>'assets/compact-a4-'+view+(['front','window','windowoff'].includes(view)?frontSuffix():'')+'.webp?v=front-ir-v1';
 const displayParts={
  "white": [
   "LCS-5612TW1C",
@@ -194,7 +194,7 @@ async function choose(tag){
  if(!renderer){statusLine.hidden=true;return;}
  statusLine.textContent='Loading interactive model…';statusLine.hidden=false;
  try{
-  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb?v=window-fit-v2',ok,undefined,fail));
+  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb?v=front-ir-v1',ok,undefined,fail));
   if(id!==request){free(gltf.scene);return;}
   model=gltf.scene;lid=model.getObjectByName('Removable_lid');
   model.traverse(m=>{if(m.isMesh){m.castShadow=m.name!=='Smoked_lens';m.receiveShadow=true;
