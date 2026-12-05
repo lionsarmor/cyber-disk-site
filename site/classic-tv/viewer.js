@@ -1,13 +1,13 @@
 'use strict';
 const byId=id=>document.getElementById(id);
-const outputNames={hdmi:'HDMI',vga:'VGA',composite:'Composite',svideo:'S-Video',component:'Component',audio:'Stereo RCA'};
+const outputNames={vga:'VGA',composite:'Composite',svideo:'S-Video',audio:'Stereo RCA'};
 const presets={
- Assembled:[[182,211,294],[99,2,78]],Top:[[98,316,72.05],[98,0,72]],
+ Assembled:[[192,201,-162],[99,4,64]],Top:[[98,316,72.05],[98,0,72]],
  Underside:[[185,-249,203],[98,-8,72]],Front:[[144,83,247],[95,5,124]],
- Rear:[[130,75,-128],[99,7,15]],'Tang socket':[[202,100,168],[147,7,77]],Stack:[[162,77,324],[99,-1,77]],'GPIO ribbon':[[177,133,151],[113,11,66]]
+ Rear:[[127,86,-190],[99,7,10]],'TV OUT':[[120,30,-78],[116,9,5]],'Pi ports':[[262,85,-92],[165,11,23]],'Tang socket':[[165,96,105],[116,8,30]],Stack:[[162,77,324],[99,-1,77]],'GPIO ribbon':[[68,124,142],[145,13,52]]
 };
 async function start(){
- const response=await fetch('assets/layout.json?rev=a2');if(!response.ok)throw Error('Layout unavailable');
+ const response=await fetch('assets/layout.json?rev=a3');if(!response.ok)throw Error('Layout unavailable');
  const pcb=await response.json(), scene=new THREE.Scene(), canvas=byId('view');
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
@@ -62,9 +62,9 @@ async function start(){
   const h=back?-6:3.9,sign=back?-1:1;box(x,h,z,2.55,8,count*2.54,'black');
   for(let i=0;i<count;i++){const y=z+(i-(count-1)/2)*2.54;box(x,h+sign*4.02,y,1.25,.12,1.25,'gold');box(x,h+sign*4.1,y,.8,.12,.8,'black');}
  }
- component('Tang removable sockets · J2 / J3');female(137,74.87,20);female(157.32,74.87,20);
+ component('Tang removable sockets · J2 / J3');female(106,29.13,20);female(126.32,29.13,20);
  component('J1 · keyed 40-pin GPIO ribbon header');
- const idcX=122.27,idcZ=68;
+ const idcX=134.27,idcZ=52.5;
  box(idcX,2.1,idcZ,8.8,4.2,55.4,'black');
  for(const side of [-1,1]){
   box(idcX,5.5,idcZ+side*27.2,8.8,6.7,1,'black');
@@ -85,23 +85,32 @@ async function start(){
    component(p.name+' resistor · '+ref);const cx=x+3.81;cyl(cx,1.25,z,.36,7.62,'tin','x');cyl(cx,1.25,z,1.12,5.3,'#bfa47b','x');
    for(const [i,c] of (ref==='R4'?['blue','#84725c','#543726','gold']:['#956634','#222727','#a84131','gold']).entries())cyl(cx-1.75+i*1.06,1.25,z,1.14,.36,c,'x');
   }}
- component('Sipeed Tang Nano 20K · FPGA',24);box(147.16,9,74.87,23,1.4,55,'#32343d');
+ component('Socketed Tang Nano 20K · TV OUT',24).position.set(-31,0,-45.74);box(147.16,9,74.87,23,1.4,55,'#32343d');
  for(const x of [137,157.32])for(let i=0;i<20;i++){cyl(x,9.78,50.74+i*2.54,.92,.2,'gold');box(x,8.4,50.74+i*2.54,.58,4.7,.58,'tin');}
  box(147,10.4,77,10.6,1.5,10.6,'chip');print('GOWIN',147,11.18,77,8);
  for(let i=0;i<15;i++)for(const s of [-1,1]){box(147+s*5.55,10.15,72.15+i*.68,1,.4,.28,'tin');box(142.2+i*.68,10.15,77+s*5.55,.28,.4,1,'tin');}
  box(147,10.5,63,7,1.3,8,'chip');box(145,10.55,90,5.6,1.35,5,'chip');print('TANG 20K',147,9.77,57.6,14);
  for(let i=0;i<20;i++){const x=140+(i%3)*4.1,z=66+(i%10)*2.8;if(x>141&&x<153&&z>70&&z<84)continue;box(x,10,z,1.8,.75,1,'tin');box(x,10.44,z,.9,.2,1,'#a39772');}
- function socket(x,h,z,w,d,t){box(x,h,z,w,t,d,'metal');box(x,h,z-d/2-.08,w*.83,t*.61,.35,'black');}
- socket(147,12,49,15,8,5);box(147,11.7,99,9,3.6,7,'metal');box(147,11.6,102.6,7,2.2,.4,'black');
+ // HDMI Type A shell, with the two keyed lower corners, recessed tongue and contacts.
+ function hdmiOutline(points) {
+  const shape=new THREE.Shape();points.forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath();return shape;
+ }
+ const hdmi=hdmiOutline([[-7.5,2.75],[7.5,2.75],[7.5,-.8],[5.45,-2.75],[-5.45,-2.75],[-7.5,-.8]]);
+ const cavity=hdmiOutline([[-6.85,2.13],[6.85,2.13],[6.85,-.58],[5.18,-2.1],[-5.18,-2.1],[-6.85,-.58]]);
+ hdmi.holes.push(cavity);
+ mesh(new THREE.ExtrudeGeometry(hdmi,{depth:8,bevelEnabled:false}),'metal',147.16,12,45);
+ box(147.16,12,49.2,13.4,4.45,.45,'black');box(147.16,12.35,46.8,10.4,.72,2.6,'chip');
+ for(let pin=0;pin<10;pin++)box(142.85+pin*.95,12.74,46.6,.31,.12,1.7,'gold');
+ box(147,11.7,99,9,3.6,7,'metal');box(147,11.6,102.6,7,2.2,.4,'black');
  for(const x of [141.8,152]){box(x,10.3,94,3.2,1.2,3.5,'tin');cyl(x,11.1,94,1.05,1,'black');}
  // Both modules mount component-side up. Rotate the Pi to put its header beside J1.
- function orientPi(g){g.rotation.y=-Math.PI/2;g.position.set(159,33.8,-6.5);g.userData.seatedY=33.8;}
+ function orientPi(g){g.rotation.y=Math.PI/2;g.position.set(89,33.8,127);g.userData.seatedY=33.8;}
  orientPi(component('Raspberry Pi 5 · top-mounted on M2.5 standoffs',25));box(84.5,-23,78,85,1.6,56,'#386648');
  for(const [x,z] of [[45.5,53.5],[103.5,53.5],[45.5,102.5],[103.5,102.5]]){ring(x,-22.1,z,1.8,.4,'gold');}
  box(74.5,-18.3,53.5,50.8,8.2,5.1,'black');for(let i=0;i<20;i++)for(const z of [52.23,54.77])box(50.37+i*2.54,-12,z,.62,7,.62,'gold');
- for(const z of [68,86]){box(120,-15.3,z,17,13,14.3,'metal');for(let i=0;i<2;i++){box(128.65,-18.6+i*6.1,z,.35,4.65,12,'black');box(128.9,-19+i*6.1,z,.42,.95,11.1,z===68?'blue':'black');}}
- box(119.5,-15.3,100,18,13.7,14,'metal');box(128.6,-15.2,100,.4,10,11.2,'black');
- for(const x of [53,68,81]){box(x,-20.5,104,9,3.4,6,'metal');box(x,-20.5,107.2,7.4,1.9,.3,'black');}
+ for(const z of [59,76.9]){box(120,-15.3,z,17,13,14.3,'metal');for(let i=0;i<2;i++){box(128.65,-18.6+i*6.1,z,.35,4.65,12,'black');box(128.9,-19+i*6.1,z,.42,.95,11.1,z===59?'blue':'black');}}
+ box(119.5,-15.3,95.8,18,13.7,14,'metal');box(128.6,-15.2,95.8,.4,10,11.2,'black');
+ for(const x of [53.2,67.8,81.2]){box(x,-20.5,104,9,3.4,6,'metal');box(x,-20.5,107.2,7.4,1.9,.3,'black');}
  box(57,-21.1,65,9.4,2,10,'chip');print('Raspberry Pi 5',84,-22,99,21);
  // Underside service features on the Pi, visible through the bottom inspection view.
  box(48.3,-24.3,78,12.4,1.3,12.1,'metal');box(45,-25.05,78,12.5,.4,9.6,'black');
@@ -113,20 +122,24 @@ async function start(){
  cyl(88,-15.6,80,10.5,4.6,'black');ring(88,-12.7,80,9.4,.7,'metal');cyl(88,-12.5,80,3.2,1,'metal');
  for(let i=0;i<11;i++){const a=i*2*Math.PI/11;const leaf=mesh(new THREE.BoxGeometry(6,.6,2),'#626d68',88+Math.cos(a)*6,-12.6,80+Math.sin(a)*6);leaf.rotation.y=-a+.4;}
  component('40-way straight-through ribbon · RGB565 and sync',30);
- box(105.5,20.6,68,7.6,5.8,51.3,'black');box(idcX,9.4,68,6.9,5.8,51.3,'black');
+ box(142.5,20.6,idcZ,7.6,5.8,51.3,'black');box(idcX,9.4,idcZ,6.9,5.8,51.3,'black');
  for(let i=0;i<40;i++){
-  const z=43.235+i*1.27;
-  cable([[105.5,23.4,z],[108,29,z],[113,33,z],[118.5,27,z],[121.5,17,z],[idcX,12.4,z]],.65,i===0?'ruby':'#a6aaa3');
+  const z=77.265-i*1.27;
+  cable([[142.5,23.4,z],[143,27,z],[139,30,z],[135,26,z],[idcX,18,z],[idcX,12.4,z]],.65,i===0?'ruby':'#a6aaa3');
  }
- component('Pi USB-A to Tang USB-C · power and serial',8);
- cable([[147,11.7,103],[147,12,112],[142,13,119],[124,14,126],[105,16,131],[91,15.2,130],[91,15.2,125]],1.6,'black');
- box(147,11.8,105.7,7,4,8,'black');box(91,15.2,125,12.8,5.3,8,'black');
- component('Optional Tang HDMI panel extension',10,'hdmi');cable([[147,12,45],[147,12.7,37],[144,16,30],[148,24,18],[148,24,2]],2.1,'black');box(147,12,42,15,6,10,'black');socket(148,24,1,20,10,8);for(const x of [135.5,160.5]){box(x,24,-2,5,8,2,'black');cyl(x,24,-3.4,1.5,1,'tin','z');}
- for(const [ref,c] of [['J9','yellow'],['J11','green'],['J12','blue'],['J13','ruby'],['J19','white'],['J20','ruby']]){
+ component('JP1 · removable Tang 5 V run shunt');
+ box(120.27,3.5,66,4.98,6.7,2.58,'black');
+ component('Pi dedicated UART · TX, ground and RX to J6',6);
+ box(191,14.1,52.6,4,3,4.6,'cream');
+ for(const [i,c] of ['cream','black','ruby'].entries()){
+  const dx=i*.8;
+  cable([[191+dx,15,52.6],[190+dx,18,63],[187+dx,17,84],[165+dx,15,93],[140+dx,13,88],[113+2.5*i,8,81]],.43,c);
+ }
+ for(const [ref,c] of [['J9','yellow'],['J19','white'],['J20','ruby']]){
   const p=hardware(ref);component(p.name+' RCA · '+ref,8,p.group);box(p.x,5,5.9,10,10,9.9,'black');cyl(p.x,5,-2.8,4.15,9.3,'metal','z');ring(p.x,5,-7.5,3.66,.55,'tin','z');cyl(p.x,5,-7.54,3.3,.35,c,'z');cyl(p.x,5,-7.77,1.65,.23,'black','z');
  }
- component('S-Video · MD-40S',8,'svideo');box(84,6.4,7.2,14,12.8,12.4,'black');cyl(84,6.4,.8,4.8,1,'metal','z');cyl(84,6.4,.18,4.15,.48,'black','z');for(const [dx,dy] of [[-2,-1],[2,-1],[-1.3,1.25],[1.3,1.25]])cyl(84+dx,6.4+dy,-.08,.5,.24,'tin','z');
- component('VGA · DE-15 socket',8,'vga');box(32.3,6.2,4,30.8,11.5,14,'metal');box(32.3,6.2,-3.4,19.5,8.5,2.3,'blue');for(let row=0;row<3;row++)for(let i=0;i<5;i++)cyl(27.3+i*2.3+(row%2)*1,4.15+row*2,-4.7,.58,.42,'black','z');for(const x of [19.8,44.8])cyl(x,6,-3.5,2.5,5,'tin','z',6);
+ component('S-Video · MD-40S',8,'svideo').position.x=-25;box(84,6.4,7.2,14,12.8,12.4,'black');cyl(84,6.4,.8,4.8,1,'metal','z');cyl(84,6.4,.18,4.15,.48,'black','z');for(const [dx,dy] of [[-2,-1],[2,-1],[-1.3,1.25],[1.3,1.25]])cyl(84+dx,6.4+dy,-.08,.5,.24,'tin','z');
+ component('VGA · DE-15 socket',8,'vga').position.x=-13;box(32.3,6.2,4,30.8,11.5,14,'metal');box(32.3,6.2,-3.4,19.5,8.5,2.3,'blue');for(let row=0;row<3;row++)for(let i=0;i<5;i++)cyl(27.3+i*2.3+(row%2)*1,4.15+row*2,-4.7,.58,.42,'black','z');for(const x of [19.8,44.8])cyl(x,6,-3.5,2.5,5,'tin','z',6);
  component('Tuning knob and push switch · SW1',7,'knob');box(172.5,6,131.3,12,12,13,'metal');cyl(172.5,6,143,3.4,10,'gold','z');cyl(172.5,6,149,9.1,8,'black','z');for(let i=0;i<32;i++){const a=i*Math.PI/16;box(172.5+8.9*Math.cos(a),6+8.9*Math.sin(a),149,.6,.6,7,'#495049');}ring(172.5,6,153.2,7.8,.41,'gold','z');box(172.5,11.2,153.35,.85,3.7,.4,'cream');
  for(const p of [hardware('SW2'),hardware('SW3')]){component(p.name+' · '+p.ref,4,'buttons');box(p.x+3,2,p.y+2.25,6.2,3.4,6.2,'metal');cyl(p.x+3,4.2,p.y+2.25,1.8,2,'black');}
  component('Status LED · D1',4);cyl(70,2.6,137,1.5,4,'ruby');cyl(70,.8,137,1.85,.65,'ruby');
@@ -154,6 +167,18 @@ async function start(){
  portGroups.ssd[0].visible=false;
  component('Three-wire IR lead',7);
  for(let i=0;i<3;i++)cable([[52+2.5*i,6,134],[48+i,8,137],[50+i,4,140]],.35,['ruby','black','cream'][i]);
+ // Connector apertures share their dimensions with the printable rear and right bezel.
+ const bezel=component('A3 rear and right shell fit bezel',0);
+ const rim=await (await fetch('assets/bezel.json?rev=a3')).json();
+ for(const [x,h,z,w,t,d] of rim.walls)box(x,h,z,w,t,d,'#49423b');
+ const blanks=rim.blanks.map(([port,x,h,w,t])=>{
+  box(x,h,-2,w,t,2,'#49423b');return [port,current.children.at(-1)];
+ });
+ const label=document.createElement('canvas');label.width=384;label.height=72;
+ const ink=label.getContext('2d');ink.fillStyle='#f1e0b5';ink.font='bold 50px monospace';ink.textAlign='center';ink.textBaseline='middle';ink.fillText('TV OUT',192,37);
+ const labelMap=new THREE.CanvasTexture(label);labelMap.encoding=THREE.sRGBEncoding;
+ const badge=mesh(new THREE.PlaneGeometry(22,4.1),new THREE.MeshBasicMaterial({map:labelMap,transparent:true,depthWrite:false}),116.16,21,-3.05);badge.rotation.y=Math.PI;
+ byId('bezel').oninput=visibility;
  function render(){renderer.render(scene,camera);}
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();render();}
  function view(name){const [eye,target]=presets[name];camera.position.fromArray(eye);orbit.target.fromArray(target);
@@ -162,13 +187,13 @@ async function start(){
  for(const name of Object.keys(presets)){const b=document.createElement('button');b.textContent=name;b.onclick=()=>view(name);byId('views').append(b);}
  for(const [key,title] of Object.entries(outputNames)){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=key==='hdmi';c.dataset.port=key;c.oninput=visibility;l.append(c,document.createTextNode(title));byId('ports').append(l);}
  let cadModel,loadingCAD;
- const assemblyInputs=()=>[byId('front'),byId('digits'),byId('bare'),byId('ssd'),byId('trace'),byId('explode'),...byId('ports').querySelectorAll('input')];
+ const assemblyInputs=()=>[byId('front'),byId('digits'),byId('bezel'),byId('bare'),byId('ssd'),byId('trace'),byId('explode'),...byId('ports').querySelectorAll('input')];
  byId('model').onchange=async()=>{
   const cad=byId('model').value==='cad';
   if(cad&&!cadModel){
    byId('status').hidden=false;byId('status').textContent='Loading KiCad geometry…';
    try{
-    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb?rev=a2',resolve,undefined,reject));
+    loadingCAD??=new Promise((resolve,reject)=>new THREE.GLTFLoader().load('assets/carrier.glb?rev=a3',resolve,undefined,reject));
     const gltf=await loadingCAD;
     if(!cadModel){cadModel=gltf.scene;cadModel.scale.setScalar(1000);scene.add(cadModel);}
    }catch(error){loadingCAD=null;byId('model').value='assembly';visibility();byId('status').hidden=false;byId('status').textContent='Could not load CAD. Select KiCad again to retry.';return;}
@@ -183,7 +208,7 @@ async function start(){
   for(const g of groups)g.visible=!bare || g===groups[0];
   for(const c of byId('ports').querySelectorAll('input'))for(const g of portGroups[c.dataset.port])g.visible=c.checked&&!bare;
   for(const key of ['knob','buttons'])for(const g of portGroups[key])g.visible=!bare&&byId('front').value===key;
-  portGroups.ssd[0].visible=byId('ssd').checked&&!bare;if(cad)groups.forEach(g=>g.visible=false);byId('status').hidden=true;render();
+  bezel.visible=byId('bezel').checked&&!bare;for(const [port,blank] of blanks)blank.visible=!byId('ports').querySelector('[data-port="'+port+'"]').checked;portGroups.ssd[0].visible=byId('ssd').checked&&!bare;if(cad)groups.forEach(g=>g.visible=false);byId('status').hidden=true;render();
  }
  byId('front').onchange=visibility;byId('ssd').oninput=visibility;byId('bare').oninput=visibility;
  byId('trace').oninput=e=>{showCopper=e.target.checked;surfaces.forEach((m,i)=>{m.map=showCopper?brightTexture[i]:normalTexture[i];m.needsUpdate=true;});render();};
@@ -200,4 +225,4 @@ async function start(){
  };
  new ResizeObserver(resize).observe(canvas.parentElement);resize();visibility();view('Assembled');byId('status').hidden=true;canvas.dataset.ready='true';
 }
-start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp?rev=a2), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});
+start().catch(error=>{console.error(error);const stage=byId('view').parentElement;stage.style.background='center / contain no-repeat url(assets/carrier.webp?rev=a3), #29312b';byId('status').textContent='Static assembly view · Interactive 3D unavailable';});

@@ -1,18 +1,22 @@
-# RODDY Classic TV carrier A2
+# RODDY Classic TV carrier A3
 
 [Open the interactive assembly](https://disk.roddy.world/classic-tv/)
 
-A **196 × 144 × 1.6 mm** four-layer prototype for the Pi 5 and socketed Tang Nano 20K. Open `Classic-TV-A2.kicad_pro` with KiCad 10. Both custom libraries and three local STEP envelopes travel with the project. The public assembly inspector includes the Pi, cooler, Tang, cables, front-panel modules and independently selectable outputs. The downloadable STEP describes the carrier and its board-mounted parts.
+A **196 × 144 × 1.6 mm** four-layer prototype for the Pi 5 and socketed Tang Nano 20K. Open `Classic-TV-A3.kicad_pro` with KiCad 10. Both custom libraries and three local STEP envelopes travel with the project. The public assembly inspector includes the Pi, cooler, Tang, cables, front-panel modules and independently selectable outputs. The downloadable STEP describes the carrier and its board-mounted parts.
 
 ## Build the simple HDMI version
 
-Mount the **Pi 5 and its cooler on top** at H5–H8 using insulating M2.5 standoffs (10 mm nominal in the preview). Plug the **Tang Nano 20K into J2 and J3 on top**, with HDMI facing the rear. Run a short straight-through 40-conductor female-to-female 2×20 IDC ribbon from the Pi's GPIO header to the carrier's **male shrouded J1**. The stripe marks conductor 1. Align it at both ends and check continuity before power-up, especially at the Pi's unkeyed header. Physical Pi pin 1 goes to J1 pin 1.
+Mount the Pi on 10 mm M2.5 insulating standoffs at H5–H8 in the rear-right corner. Its USB-A stacks and Ethernet face rearward. USB-C power and both micro-HDMI ports face right. The Pi’s micro-HDMI ports are for service. A micro-HDMI Type D to full-size HDMI Type A adapter can be used there.
 
-**Video:** Pi DPI → 40-way ribbon → J1 → PCB traces → Tang → Tang HDMI. Each pixel uses 16 parallel RGB565 lines. Pixel clock, data enable, horizontal sync and vertical sync bring the total to 20 signal lines. The eight Pi ground contacts connect to the carrier ground planes. Pi 5 V is isolated at J1. Power the Pi at its USB-C port. A separate internal Pi USB-A to Tang USB-C cable powers the Tang and provides serial control/programming.
+Socket the Tang Nano 20K on top at J2/J3. Its **own full-size HDMI socket** meets the rear bezel at the **TV OUT** opening. Plug the TV directly into it. The signal path is Pi DPI → short straight-through female-to-female 40-way ribbon → J1 → 20 PCB traces → Tang → TV OUT. Align the stripe to pin 1 at both ends. The FPGA receives 16 RGB565 color bits, pixel clock, data enable and both sync signals. The eight Pi ground contacts join the carrier planes.
+
+**Run power.** Power the Pi through its right-side USB-C port with a supply sized for the Pi, Tang and fitted accessories. The ribbon carries Pi header pins 2 and 4 (+5 V) to shorting link JP1. Fit the shunt to feed the Tang’s 5 V header input J3-1. The Pi and Tang share ground. Both Tang 3V3 power contacts are open on the carrier. Monitor voltage at J3-1 under load. Program the Tang out of its sockets with its service USB cable, disconnect that cable, power the carrier down, then install the flashed module. This avoids connecting two 5 V supplies or driving GPIO on an unpowered module. Check the exact module revision against the vendor schematic before first power. [Tang 3921/3922 schematic](https://dl.sipeed.com/TANG/Nano_20K/2_Schematic/v3921_3922/Tang_Nano_20K_3921_Schematics.pdf)
+
+**Control.** The Pi 5’s separate three-pin 3.3 V debug UART carries commands and replies over a JST-SH pigtail to J6. Match signal names at both ends. J6 pin 1 takes Pi TX (Pi socket pin 3) to Tang J3-7 / FPGA 56. J6 pin 2 is ground (Pi pin 2). J6 pin 3 carries Tang TX from J3-8 / FPGA 54 to Pi RX (Pi pin 1). Disable the serial login console on this UART before use. Select the dedicated UART device (normally /dev/ttyAMA10) at 115200 8N1. The diagnostic build target is `make -C fpga/link build/dpi_receiver_a3.fs`. It accepts ASCII 0–3 for tube modes and ? for readback. The USB bench image has a different UART pin assignment. Leave the Tang LCD and microSD slots empty and its audio amp disabled during bring-up. [Pi UART documentation](https://www.raspberrypi.com/documentation/computers/configuration.html#configuring-uarts)
 
 **720p target:** 1280 × 720 at 60 Hz uses a 74.25 MHz pixel clock with standard blanking and 110.592 MB/s of visible RGB565 pixels. The diagnostic receiver passed simulation. The cable, actual Pi drive timing, FPGA input timing, and full-resolution effects playback await physical testing. Keep the ribbon short and position it beside the cooler. Start with a test pattern and check dropped frames, color-bit order, clock quality and sync before qualifying media playback. [Project measurements and pin map](https://github.com/lionsarmor/RODDY-Classic-TV/blob/simulation-first/docs/PASS_6_MEDIA_LINK.md)
 
-All soldered carrier components use **through-hole footprints**. The HDMI-only build needs the ribbon header and two Tang sockets. Add the desired front controls. The only discrete electrical part those controls require is a 680 Ω resistor if the separate status LED is fitted. The Pi, Tang and TM1637 are finished modules with factory-installed surface-mount parts. The display driver is on the display module.
+All soldered carrier components use **through-hole footprints**. The HDMI-only build needs J1, the two Tang sockets, the JP1 header and shunt, and J6 with its three-wire control lead. Add the desired front controls. The only discrete electrical part those controls require is a 680 Ω resistor if the separate status LED is fitted. The Pi, Tang and TM1637 are finished modules with factory-installed surface-mount parts. The display driver is on the display module.
 
 ## Direct front-panel wiring
 
@@ -31,7 +35,7 @@ The assignments below use the original project's `display-knob.py`, `hardware-te
 
 **IR:** J5 is 3V3, GND, OUT in order. Wire the existing 3.3 V-compatible receiver to this header using its own pin labels.
 
-**Tuning:** fit SW1 **or** the SW2/SW3 button pair. SW2 and SW3 ground the A and B lines. Use input pull-ups and select encoder decoding or active-low button handling in the Pi software according to the fitted controls. The recovered code already uses pull-ups. Its original A/B pins (BCM5/6) and LED pin (BCM18) now carry pixels. Update those constants before using the recovered scripts on A2.
+**Tuning:** fit SW1 **or** the SW2/SW3 button pair. SW2 and SW3 ground the A and B lines. Use input pull-ups and select encoder decoding or active-low button handling in the Pi software according to the fitted controls. The recovered code already uses pull-ups. Its original A/B pins (BCM5/6) and LED pin (BCM18) now carry pixels. Update those constants before using the recovered scripts on A3.
 
 **Optional number pad:** a USB keypad can connect to a spare Pi USB port. A bare seven-wire matrix needs a separate scanner. Its former expander and matrix header belong to A1. J7 supplies 3V3, GND and one spare GPIO.
 
@@ -43,20 +47,23 @@ The rear headers accept **already conditioned analog signals** from the selected
 
 | Option | Fit | Connector input order | Additional hardware |
 | --- | --- | --- | --- |
-| HDMI | Panel extension to Tang HDMI | Digital cable | Optional panel extension and strain relief |
+| TV OUT | The Tang’s own rear-facing HDMI socket | Full-size HDMI cable | Direct through the bezel |
 | VGA | J8 + J15 | R, GND, G, GND, B, H, V | Analog RGBHV driver at the chosen monitor timing |
 | Composite | J9 + J16 | CVBS, GND | SD encoder with composite output |
 | S-Video | J10 + J17 | Y, GND, C, GND | SD encoder with luma and chroma outputs |
-| Component | J11–13 + J18 | Y, Pb, Pr, GND | YPbPr driver at a supported CRT timing |
 | Stereo | J19–20 + J21 | L, GND, R | Line-level stereo DAC |
 
-Composite and S-Video may share an encoder with separately driven outputs. Qualify combined loads before promising simultaneous playback. A converter using the Tang's HDMI output also needs an active distributor to drive a second independent HDMI sink. The enclosure's existing generic rear panel needs matching openings. No RF stage or coax footprint is included.
+Composite and S-Video may share an encoder with separately driven outputs. Qualify combined loads before promising simultaneous playback. A converter using the Tang's HDMI output also needs an active distributor to drive a second independent HDMI sink. The A3 rear/right fit bezel locates the direct ports. No RF stage or coax footprint is included.
+
+## Rear and right panel fit
+
+The supplied bezel is a printable fit gauge for the two enclosure walls. It bolts under H1 and H2, allows the native sockets to meet the openings and marks the Tang socket **TV OUT** in raised letters. The base STL has only TV OUT and Pi port openings. The AV version also opens the optional jacks. Use it to check HDMI plug boots, Ethernet latches, Pi power access, standoff height and the actual Tang socket seating depth before finishing the shell. The earlier Rev A enclosure used a generic cable opening and needs a matching panel and carrier mounts. Regenerate the STL with `python bezel.py bezel.stl` using manifold3d and trimesh. For a custom population, add `--outputs` followed by any of `vga composite svideo audio`.
 
 ## Fit and bench checks
 
 1. Print the PCB plot at actual size and dry-fit Pi alignment, the cooler intake, Tang orientation, standoffs, all jack bodies, knob reach, cable bends and case clearance. Use a positive locating bracket for the display, IR receiver, SSD adapter and any converter.
-2. With power off, confirm Pi physical pins 1, 2 and 39 at J1; trace J2/J3 orientation against the Tang header drawing. Check common ground and isolation of the Pi 5 V rail from the Tang supply pins. Power down both modules together before unplugging either while DPI is connected.
-3. Start with USB control, microSD and Tang HDMI. Confirm control input, display current, IR polarity and channel steps. Enable native video only with the correct overlay and bitstream. Verify image stability, clock-to-data margin and behavior during power transitions.
+2. With power off, confirm Pi physical pins 1, 2 and 39 at J1; trace J2/J3 orientation against the Tang header drawing. Check common ground and continuity from Pi pin 2 to J3-1 with JP1 fitted. Removing the shunt should open that path. Power down both modules together before unplugging either while DPI is connected.
+3. Start with the dedicated UART, microSD and Tang HDMI. Confirm control input, display current, IR polarity and channel steps. Enable native video only with the correct overlay and bitstream. Verify image stability, clock-to-data margin and behavior during power transitions.
 4. Test each chosen analog output into its specified load using bars and real video. Check level, sync, color, audio hum and temperature. Verify SSD power and cooling under load using the actual adapter, drive and case.
 
 The reports in `checks/` cover the saved board and schematic. Their scope is connectivity, geometry and symbol/footprint parity. The assembled PCB, selected converters and enclosure fit still require physical validation.
