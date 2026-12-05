@@ -11,10 +11,12 @@ function lightDisplay(){
  if(!model)return;
  model.traverse(mesh=>{
   if(!mesh.isMesh||!/^Display_[24][0-6]$/.test(mesh.name))return;
-  if(!mesh.userData.ledMaterial){mesh.material=mesh.material.clone();mesh.userData.ledMaterial=true;}
+  // The TFT emits its own light. Only the acrylic in front should dim its RGB.
+  if(!mesh.userData.ledMaterial){
+   mesh.material=new THREE.MeshBasicMaterial({toneMapped:false});
+   mesh.userData.ledMaterial=true;
+  }
   mesh.material.color.setHex(ledColors[displaySelect.value]).convertSRGBToLinear();
-  mesh.material.emissive.copy(mesh.material.color);
-  mesh.material.emissiveIntensity=.85;
  });
 }
 function frontSuffix(){return displaySelect.value==='green'?'':'-'+displaySelect.value;}
@@ -23,7 +25,7 @@ displaySelect.onchange=()=>{
  history.replaceState(null,'',url);
  lightDisplay();links();frame('front');
 };
-const posterURL=(tag,view)=>'assets/compact-a4-'+view+(view==='front'?frontSuffix():'')+'.webp?v=tft22224';
+const posterURL=(tag,view)=>'assets/compact-a4-'+view+(view==='front'?frontSuffix():'')+'.webp?v=smoke2-v1';
 function links(){
  for(const a of document.querySelectorAll('[data-image]')){a.href=posterURL(edition,a.dataset.image);a.querySelector('img').src=a.href;}
 }
@@ -34,7 +36,7 @@ function frame(next){
  model.traverse(m=>{
   if(!m.isMesh)return;
   const support=/^(Tray_|Spacer_)/.test(m.name);
-  const displayMount=/^(LCD_|Waveshare_Part_|TFT_screw_|Insert_TFT_|Display_[24][0-6]$)/.test(m.name);
+  const displayMount=/^(LCD_|Smoked_lens|IR_receiver_|IR_lead_|TFT_screw_|Insert_TFT_|Display_[24][0-6]$)/.test(m.name);
   if(support){
    if(!m.userData.solidMaterial){
     m.userData.solidMaterial=m.material;
@@ -75,7 +77,7 @@ function frame(next){
  });
  if(angle==='lcd'){
   corners.length=0;
-  for(const x of [-.016,.045])for(const y of [.016,.051])for(const z of [.145,.160])corners.push(new THREE.Vector3(x,y,z));
+  for(const x of [-.022,.058])for(const y of [.014,.065])for(const z of [.139,.160])corners.push(new THREE.Vector3(x,y,z));
  }
  if(angle==='coveroff'){
   corners.length=0;
@@ -129,10 +131,11 @@ async function choose(tag){
  if(!renderer){statusLine.hidden=true;return;}
  statusLine.textContent='Loading interactive model…';statusLine.hidden=false;
  try{
-  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb?v=tft22224',ok,undefined,fail));
+  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb?v=smoke2-v1',ok,undefined,fail));
   if(id!==request){free(gltf.scene);return;}
   model=gltf.scene;lid=model.getObjectByName('Removable_lid');
-  model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;if(m.material.isMeshStandardMaterial)m.material.envMapIntensity=.48;}});
+  model.traverse(m=>{if(m.isMesh){m.castShadow=m.name!=='Smoked_lens';m.receiveShadow=true;
+   if(m.name==='Smoked_lens'){m.material.roughness=.21;m.material.depthWrite=false;m.renderOrder=1;}if(m.material.isMeshStandardMaterial)m.material.envMapIntensity=.48;}});
   scene.add(model);lightDisplay();frame(angle);stage.classList.add('live');statusLine.hidden=true;stage.dataset.ready=tag;
  }catch(error){console.error(error);if(id===request){stage.classList.remove('live');statusLine.textContent='Showing rendered views.';}}
 }
