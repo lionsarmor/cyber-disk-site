@@ -4,7 +4,7 @@ const poster=stage.querySelector('.poster'),statusLine=stage.querySelector('[rol
 const query=new URLSearchParams(location.search);
 let edition='compact-a4',angle=['front','rear','inside','exploded','underside','fascia'].includes(query.get('angle'))?query.get('angle'):'front';
 let renderer,scene,camera,orbit,model,lid,request=0;
-const posterURL=(tag,view)=>'assets/compact-a4-'+view+'.webp';
+const posterURL=(tag,view)=>'assets/compact-a4-'+view+'.webp?v=bezel';
 function links(){
  for(const a of document.querySelectorAll('[data-image]')){a.href=posterURL(edition,a.dataset.image);a.querySelector('img').src=a.href;}
 }
@@ -79,7 +79,7 @@ async function choose(tag){
  if(!renderer){statusLine.hidden=true;return;}
  statusLine.textContent='Loading interactive model…';statusLine.hidden=false;
  try{
-  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb',ok,undefined,fail));
+  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb?v=bezel',ok,undefined,fail));
   if(id!==request){free(gltf.scene);return;}
   model=gltf.scene;lid=model.getObjectByName('Removable_lid');
   model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;if(m.material.isMeshStandardMaterial)m.material.envMapIntensity=.48;}});
