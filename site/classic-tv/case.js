@@ -2,10 +2,10 @@
 const stage=document.querySelector('.case-stage'), canvas=stage.querySelector('canvas');
 const poster=stage.querySelector('.poster'),statusLine=stage.querySelector('[role=status]');
 const query=new URLSearchParams(location.search);
-let edition='compact-a4',angle=['front','rear','inside','exploded','underside','fascia','frontparts','piside','coveroff','inserts'].includes(query.get('angle'))?query.get('angle'):'front';
+let edition='compact-a4',angle=['front','rear','inside','exploded','underside','fascia','frontparts','piside','coveroff','inserts','lcd'].includes(query.get('angle'))?query.get('angle'):'front';
 let renderer,scene,camera,orbit,model,lid,request=0;
 const displaySelect=document.querySelector('#display-color');
-const ledColors={green:0x9be94f,red:0xff2515,yellow:0xffce22,blue:0x438bff,white:0xf6f8ff};
+const ledColors={purple:0xb15aff,green:0x9be94f,red:0xff2515,yellow:0xffce22,blue:0x438bff,white:0xf6f8ff};
 if(Object.hasOwn(ledColors,query.get('led')))displaySelect.value=query.get('led');
 function lightDisplay(){
  if(!model)return;
@@ -23,17 +23,18 @@ displaySelect.onchange=()=>{
  history.replaceState(null,'',url);
  lightDisplay();links();frame('front');
 };
-const posterURL=(tag,view)=>'assets/compact-a4-'+view+(view==='front'?frontSuffix():'')+'.webp?v=brass-a4';
+const posterURL=(tag,view)=>'assets/compact-a4-'+view+(view==='front'?frontSuffix():'')+'.webp?v=tft22224';
 function links(){
  for(const a of document.querySelectorAll('[data-image]')){a.href=posterURL(edition,a.dataset.image);a.querySelector('img').src=a.href;}
 }
 function frame(next){
- angle=next;poster.src=posterURL(edition,angle);poster.alt='RODDY Classic TV + VCR'+', '+{inserts:'twelve M3 and sixteen M2.5 brass heat-set inserts in their installed positions',front:'front panel',rear:'rear ports',inside:'installed electronics',exploded:'raised lid',underside:'feet and underside',fascia:'rear face of the button panel',frontparts:'separate cream bezel and walnut faceplate',piside:'Pi side with HDMI and power cover fitted',coveroff:'Pi HDMI and power cover removed'}[angle];
+ angle=next;poster.src=posterURL(edition,angle);poster.alt='RODDY Classic TV + VCR'+', '+{lcd:'rear LCD mounting detail',inserts:'fourteen M3 and sixteen M2.5 brass heat-set inserts in their installed positions',front:'front panel',rear:'rear ports',inside:'installed electronics',exploded:'raised lid',underside:'feet and underside',fascia:'rear face of the button panel',frontparts:'separate cream bezel and walnut faceplate',piside:'Pi side with HDMI and power cover fitted',coveroff:'Pi HDMI and power cover removed'}[angle];
  document.querySelectorAll('[data-camera]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.camera===angle));
  if(!model)return;
  model.traverse(m=>{
   if(!m.isMesh)return;
   const support=/^(Tray_|Spacer_)/.test(m.name);
+  const displayMount=/^(LCD_|Waveshare_Part_|TFT_screw_|Insert_TFT_|Display_[24][0-6]$)/.test(m.name);
   if(support){
    if(!m.userData.solidMaterial){
     m.userData.solidMaterial=m.material;
@@ -51,11 +52,12 @@ function frame(next){
   }
   const bezel=m.name.startsWith('Sculpted_bezel');
   if(bezel)m.position.y=angle==='frontparts'?.080:0;
+  if(angle==='lcd'){m.visible=displayMount||m.name.startsWith('Fascia');return;}
   if(angle==='frontparts'){m.visible=bezel||m.name.startsWith('Fascia');return;}
-  m.visible=angle!=='fascia'||/^(Fascia|Dial|CH[+−]|VOL[+−]|POWER[_ ]?[23]$|REW|STOP|PLAY|PAUSE|FF[_ ]|Smoked[_ ]lens|Power[_ ]pilot)/.test(m.name);
+  m.visible=angle!=='fascia'||displayMount||/^(Fascia|Dial|CH[+−]|VOL[+−]|POWER[_ ]?[23]$|REW|STOP|PLAY|PAUSE|FF[_ ]|Smoked[_ ]lens|Power[_ ]pilot)/.test(m.name);
  });
  lid.visible=angle!=='inside';lid.position.set(0,angle==='exploded'?.09:0,angle==='exploded'?-.043:0);
- const views={inserts:[-.39,1.18,1],front:[-.26,.113,1],rear:[.31,.34,-1],inside:[.13,1.8,.85],exploded:[-.65,.6,1],underside:[-.25,-1.3,.67],fascia:[.38,.43,-1],frontparts:[-.20,.22,1],piside:[1,.32,.80],coveroff:[1,.26,-.38]};
+ const views={lcd:[.18,.40,-1],inserts:[-.39,1.18,1],front:[-.26,.113,1],rear:[.31,.34,-1],inside:[.13,1.8,.85],exploded:[-.65,.6,1],underside:[-.25,-1.3,.67],fascia:[.38,.43,-1],frontparts:[-.20,.22,1],piside:[1,.32,.80],coveroff:[1,.26,-.38]};
  const target=new THREE.Vector3(.085,angle==='exploded'?.072:angle==='inside'?.018:.030,.072);
  const rays=new THREE.Vector3(...views[angle]).normalize();
  const vertical=angle==='exploded'?.245:angle==='inside'?.225:.161;
@@ -71,6 +73,10 @@ function frame(next){
   for(const x of [min.x,max.x])for(const y of [min.y,max.y])for(const z of [min.z,max.z])
    corners.push(new THREE.Vector3(x,y,z).applyMatrix4(mesh.matrixWorld));
  });
+ if(angle==='lcd'){
+  corners.length=0;
+  for(const x of [-.016,.045])for(const y of [.016,.051])for(const z of [.145,.160])corners.push(new THREE.Vector3(x,y,z));
+ }
  if(angle==='coveroff'){
   corners.length=0;
   for(const x of [.19,.23])for(const y of [.016,.116])for(const z of [.014,.10])
@@ -97,7 +103,7 @@ function init3D(){
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.93;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(30,1,.002,4);
- orbit=new THREE.OrbitControls(camera,canvas);orbit.enablePan=false;orbit.minDistance=.12;orbit.maxDistance=1.9;orbit.maxPolarAngle=Math.PI*.96;
+ orbit=new THREE.OrbitControls(camera,canvas);orbit.enablePan=false;orbit.minDistance=.04;orbit.maxDistance=1.9;orbit.maxPolarAngle=Math.PI*.96;
  orbit.addEventListener('change',draw);
  scene.add(new THREE.HemisphereLight(0xfff7e9,0xb2bac1,.68));
  const studio=new THREE.Scene();studio.background=new THREE.Color(0x7e7870);
@@ -123,7 +129,7 @@ async function choose(tag){
  if(!renderer){statusLine.hidden=true;return;}
  statusLine.textContent='Loading interactive model…';statusLine.hidden=false;
  try{
-  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb?v=brass-a4',ok,undefined,fail));
+  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb?v=tft22224',ok,undefined,fail));
   if(id!==request){free(gltf.scene);return;}
   model=gltf.scene;lid=model.getObjectByName('Removable_lid');
   model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;if(m.material.isMeshStandardMaterial)m.material.envMapIntensity=.48;}});
