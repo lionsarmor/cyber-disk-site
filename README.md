@@ -4,7 +4,7 @@ Website: https://disk.roddy.world/
 
 The home page links to Classic TV, Cyber Disk, Kestrel Pocket and Commander X16 Wedge. Existing Cyber Disk inspector query links still resolve to their models.
 
-The Classic TV page at `classic-tv/` includes the optional-output assembly, a KiCad-derived 3D model, the board STEP, and a downloadable KiCad project with electrical and layout checks. See its assembly notes for physical qualification and converter requirements.
+The Classic TV page at `classic-tv/` opens on the A2 HDMI build with a top-mounted Pi 5, a socketed Tang Nano 20K and a GPIO ribbon. It includes the optional-output assembly, a KiCad-derived 3D model, the board STEP, and a downloadable KiCad project with electrical and layout checks. See its assembly notes for physical qualification and converter requirements.
 
 GitHub Pages: https://lionsarmor.github.io/cyber-disk-site/ (redirects to the custom domain).
 

@@ -7,23 +7,21 @@ H5,Pi mount,MountingHole:MountingHole_2.7mm_M2.5,base
 H6,Pi mount,MountingHole:MountingHole_2.7mm_M2.5,base
 H7,Pi mount,MountingHole:MountingHole_2.7mm_M2.5,base
 H8,Pi mount,MountingHole:MountingHole_2.7mm_M2.5,base
-J1,Pi 5 underside,Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical,base
-J2,Tang L,Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical,base
-J3,Tang R,Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical,base
-U1,MCP23017-E/SP,Package_DIP:DIP-28_W7.62mm,base
-R1,4.7k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,base
-R2,4.7k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,base
-R3,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,base
-C1,100nF,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm,base
-J4,TM1637 / 3V3,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,panel
-J5,IR / 3V3,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,panel
-J6,3x4 keypad,Connector_JST:JST_XH_B7B-XH-A_1x07_P2.50mm_Vertical,panel
-J7,Expansion,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,panel
-SW1,Tuning knob,Rotary_Encoder:RotaryEncoder_Bourns_Horizontal_PEC12R-2x17F-Sxxxx,base
-SW2,CH_DN,Button_Switch_THT:SW_PUSH_6mm,base
-SW3,CH_UP,Button_Switch_THT:SW_PUSH_6mm,base
-R4,680,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,base
-D1,Status,LED_THT:LED_D3.0mm,base
+H9,SSD bracket,MountingHole:MountingHole_2.7mm_M2.5,optional storage bracket
+H10,SSD bracket,MountingHole:MountingHole_2.7mm_M2.5,optional storage bracket
+H11,SSD bracket,MountingHole:MountingHole_2.7mm_M2.5,optional storage bracket
+H12,SSD bracket,MountingHole:MountingHole_2.7mm_M2.5,optional storage bracket
+J1,Pi GPIO ribbon,Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical,video ribbon
+J2,Tang L,Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical,video ribbon
+J3,Tang R,Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical,video ribbon
+J4,TM1637 display,Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical,plug-in display
+J5,IR / 3V3,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,IR receiver
+J7,Spare GPIO27,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,optional spare GPIO
+SW1,Tuning knob,Rotary_Encoder:RotaryEncoder_Bourns_Horizontal_PEC12R-2x17F-Sxxxx,knob build
+SW2,Channel down,Button_Switch_THT:SW_PUSH_6mm,button build
+SW3,Channel up,Button_Switch_THT:SW_PUSH_6mm,button build
+R4,680,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,optional status LED
+D1,Status,LED_THT:LED_D3.0mm,optional status LED
 J8,VGA,Connector_Dsub:DSUB-15-HD_Socket_Horizontal_P2.29x1.90mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm,vga
 J15,RGBHV driver,Connector_JST:JST_XH_B7B-XH-A_1x07_P2.50mm_Vertical,vga
 J9,CVBS,ClassicTV:RCA_SparkFun_RA,composite
@@ -37,7 +35,3 @@ J16,Encoder CVBS,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,composite
 J17,Encoder Y/C,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,svideo
 J18,Component driver,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,component
 J21,Stereo DAC,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,audio
-H9,SSD bracket,MountingHole:MountingHole_2.7mm_M2.5,storage
-H10,SSD bracket,MountingHole:MountingHole_2.7mm_M2.5,storage
-H11,SSD bracket,MountingHole:MountingHole_2.7mm_M2.5,storage
-H12,SSD bracket,MountingHole:MountingHole_2.7mm_M2.5,storage
