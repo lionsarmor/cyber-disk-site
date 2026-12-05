@@ -4,18 +4,37 @@ const poster=stage.querySelector('.poster'),statusLine=stage.querySelector('[rol
 const query=new URLSearchParams(location.search);
 let edition='compact-a4',angle=['front','rear','inside','exploded','underside','fascia','frontparts','piside','coveroff'].includes(query.get('angle'))?query.get('angle'):'front';
 let renderer,scene,camera,orbit,model,lid,request=0;
-const posterURL=(tag,view)=>'assets/compact-a4-'+view+'.webp?v=service-cover';
+const displaySelect=document.querySelector('#display-color');
+const ledColors={green:0x9be94f,red:0xff2515,yellow:0xffce22,blue:0x438bff,white:0xf6f8ff};
+if(Object.hasOwn(ledColors,query.get('led')))displaySelect.value=query.get('led');
+function lightDisplay(){
+ if(!model)return;
+ model.traverse(mesh=>{
+  if(!mesh.isMesh||!/^Display_[24][0-6]$/.test(mesh.name))return;
+  if(!mesh.userData.ledMaterial){mesh.material=mesh.material.clone();mesh.userData.ledMaterial=true;}
+  mesh.material.color.setHex(ledColors[displaySelect.value]).convertSRGBToLinear();
+  mesh.material.emissive.copy(mesh.material.color);
+  mesh.material.emissiveIntensity=.85;
+ });
+}
+function frontSuffix(){return displaySelect.value==='green'?'':'-'+displaySelect.value;}
+displaySelect.onchange=()=>{
+ const url=new URL(location.href);url.searchParams.set('led',displaySelect.value);url.searchParams.delete('angle');
+ history.replaceState(null,'',url);
+ lightDisplay();links();frame('front');
+};
+const posterURL=(tag,view)=>'assets/compact-a4-'+view+(view==='front'?frontSuffix():'')+'.webp?v=panel-led2';
 function links(){
  for(const a of document.querySelectorAll('[data-image]')){a.href=posterURL(edition,a.dataset.image);a.querySelector('img').src=a.href;}
 }
 function frame(next){
- angle=next;poster.src=posterURL(edition,angle);poster.alt='RODDY Classic TV + VCR'+', '+{front:'front panel',rear:'rear ports',inside:'installed electronics',exploded:'raised lid',underside:'feet and underside',fascia:'rear face of the button panel',frontparts:'separate cream bezel and walnut faceplate',piside:'Pi side with HDMI cover fitted',coveroff:'Pi micro-HDMI cover removed'}[angle];
+ angle=next;poster.src=posterURL(edition,angle);poster.alt='RODDY Classic TV + VCR'+', '+{front:'front panel',rear:'rear ports',inside:'installed electronics',exploded:'raised lid',underside:'feet and underside',fascia:'rear face of the button panel',frontparts:'separate cream bezel and walnut faceplate',piside:'Pi side with HDMI and power cover fitted',coveroff:'Pi HDMI and power cover removed'}[angle];
  document.querySelectorAll('[data-camera]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.camera===angle));
  if(!model)return;
  model.traverse(m=>{
   if(!m.isMesh)return;
   if(m.name.startsWith('Pi_HDMI_cover')){
-   const removed=angle==='coveroff',center=new THREE.Vector3(.2054,.0328,.0511);
+   const removed=angle==='coveroff',center=new THREE.Vector3(.2054,.0328,.0598);
    m.rotation.y=removed?2.27:0;
    m.position.copy(center).sub(center.clone().applyQuaternion(m.quaternion));
    if(removed){m.position.x+=.036;m.position.y+=.076;}
@@ -94,11 +113,11 @@ async function choose(tag){
  if(!renderer){statusLine.hidden=true;return;}
  statusLine.textContent='Loading interactive model…';statusLine.hidden=false;
  try{
-  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb?v=service-cover',ok,undefined,fail));
+  const gltf=await new Promise((ok,fail)=>new THREE.GLTFLoader().load('assets/compact-a4.glb?v=panel-led2',ok,undefined,fail));
   if(id!==request){free(gltf.scene);return;}
   model=gltf.scene;lid=model.getObjectByName('Removable_lid');
   model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;if(m.material.isMeshStandardMaterial)m.material.envMapIntensity=.48;}});
-  scene.add(model);frame(angle);stage.classList.add('live');statusLine.hidden=true;stage.dataset.ready=tag;
+  scene.add(model);lightDisplay();frame(angle);stage.classList.add('live');statusLine.hidden=true;stage.dataset.ready=tag;
  }catch(error){console.error(error);if(id===request){stage.classList.remove('live');statusLine.textContent='Showing rendered views.';}}
 }
 for(const b of document.querySelectorAll('[data-camera]'))b.onclick=()=>frame(b.dataset.camera);

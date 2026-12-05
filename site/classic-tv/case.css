@@ -3,3 +3,7 @@
 .case-page nav{display:flex;justify-content:space-between}.case-stage{overflow:hidden;isolation:isolate}.case-stage canvas,.case-stage .poster{position:absolute;inset:0;width:100%;height:100%}.case-stage .poster{object-fit:contain}.case-stage canvas{opacity:0}.case-stage.live canvas{opacity:1}.case-stage.live .poster{visibility:hidden}.case-stage p{font-size:12px;pointer-events:none;background:#fff8e7e0;border-radius:3px;padding:3px 7px}.case-tools{z-index:2;flex-wrap:wrap}.case-page button:focus-visible,.case-page a:focus-visible{outline:3px solid #9a461b;outline-offset:2px}.render-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}.render-gallery a{display:grid;gap:4px;font-weight:600}.render-gallery img{display:block;width:100%;aspect-ratio:1.8;object-fit:contain;background:#d4c7b0;border-radius:4px}.case-order .download{line-height:1.3}@media(max-width:600px){.render-gallery{grid-template-columns:1fr}.case-tools{left:8px;bottom:7px;gap:3px}.case-tools button{font-size:13px}}
 
 .case-stage{background:radial-gradient(ellipse at 52% 38%,#8b9287,#56605b 85%)}
+
+.case-order label{display:block;font-weight:650;margin:18px 0 5px}
+.case-order select{font:inherit;width:100%;padding:7px;color:#322921;background:#fffcf5;border:1px solid #a39478;border-radius:4px}
+.case-order .display-part{display:inline;margin:0}
