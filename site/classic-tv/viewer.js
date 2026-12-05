@@ -235,7 +235,7 @@ async function start(){
   if(name==='Input wiring')for(const group of ['game','vcr'])byId('ports').querySelector('[data-port="'+group+'"]').checked=true;
   visibility();
   const [eye,target]=presets[name];camera.position.fromArray(eye);orbit.target.fromArray(target);
-  const aspect=canvas.clientWidth/canvas.clientHeight, span={Rear:207,'Input banks':123,'Pi side':55}[name];
+  const aspect=canvas.clientWidth/canvas.clientHeight, span={Assembled:214,'Input wiring':211,'Storage wiring':210,'Storage tray':205,'Output paths':135,Rear:207,'Input banks':123,'Pi side':55}[name];
   if(span){const offset=camera.position.clone().sub(orbit.target);const distance=span/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*aspect)+14;camera.position.copy(orbit.target).add(offset.setLength(Math.max(offset.length(),distance)));}
   else if(aspect<1.22)camera.position.sub(orbit.target).multiplyScalar(1.35).add(orbit.target);
   camera.lookAt(orbit.target);orbit.update();byId('angle').textContent=name;document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===name));render();}

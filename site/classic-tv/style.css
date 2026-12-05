@@ -11,3 +11,4 @@
 .ioReference{margin:12px 0}.ioReference summary{width:fit-content;cursor:pointer;font-weight:650}.ioReference table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px;background:#fffdf5}.ioReference th,.ioReference td{padding:7px 12px;border-bottom:1px solid #d2d3c7;text-align:left;vertical-align:top}.ioReference tbody th{width:28%}
 .wiringRoutes button img{width:100%;height:clamp(85px,11vw,160px);object-fit:cover;border-radius:2px;margin-bottom:3px}.gallery.physicalGallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:620px){.wiringRoutes button img{display:none}}
+@media(min-width:801px) and (max-width:1050px){.workspace{grid-template-columns:1fr}.stage{min-height:540px}aside{border-left:0;border-top:1px solid #bdbdb0}.views{grid-template-columns:repeat(4,1fr)}}
