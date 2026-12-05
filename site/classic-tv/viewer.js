@@ -169,7 +169,7 @@ async function start(){
  for(let i=0;i<3;i++)cable([[52+2.5*i,6,134],[48+i,8,137],[50+i,4,140]],.35,['ruby','black','cream'][i]);
  // Connector apertures share their dimensions with the printable rear and right bezel.
  const bezel=component('A3 rear and right shell fit bezel',0);
- const rim=await (await fetch('assets/bezel.json?rev=a3')).json();
+ const rim=await (await fetch('assets/bezel.json?rev=a3-fit')).json();
  for(const [x,h,z,w,t,d] of rim.walls)box(x,h,z,w,t,d,'#49423b');
  const blanks=rim.blanks.map(([port,x,h,w,t])=>{
   box(x,h,-2,w,t,2,'#49423b');return [port,current.children.at(-1)];
