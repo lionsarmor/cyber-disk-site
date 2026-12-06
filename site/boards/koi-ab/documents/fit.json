@@ -27,12 +27,22 @@
   "post_diameter_mm": 5.8,
   "board_hole_diameter_mm": 6.4,
   "radial_pin_clearance_mm": 0.3,
-  "lower_support_z_mm": 3.45,
-  "upper_stop_z_mm": 5.26,
+  "lower_support_z_mm": 3.37,
+  "upper_stop_z_mm": 5.13,
   "nominal_board_finish_z_mm": [
     3.45,
     5.08
   ],
+  "finished_thickness_screen_mm": [
+    1.54,
+    1.72
+  ],
+  "estimated_loaded_spring_height_mm": [
+    1.11,
+    1.39
+  ],
+  "nominal_loaded_height_mm": 1.28,
+  "contact_plane_allowance_mm": 0.05,
   "pocket_lateral_clearance_mm": 0.6,
   "pocket_vertical_clearance_mm": 0.32,
   "parts": [
