@@ -1,0 +1,7 @@
+Reversible A/B disk · R5
+Five-board prototype release
+87 × 91 mm, two layers, 1.6 mm FR-4, 1 oz copper and ENIG. Two independent 4 MiB banks. Populate the ten parts on top. The existing R12 shell needs revised pockets and locating features before fit testing.
+
+KiCad 10 required. Stock KiCad libraries are needed in addition to bundled local libraries. ZIP contains this board only. No order is placed by downloading.
+Source commit 487545dc6908dc3f556e37746d3c22559016254a
+PCB SHA256 84077ed8bf6ec91f2f7a10442fa8f727f9ffa5a20fd56bdb9b98fa8331b881c0

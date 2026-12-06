@@ -1,0 +1,18 @@
+{
+  "status": "Released for five bare prototype PCBs; physical qualification pending",
+  "board_sha256": "84077ed8bf6ec91f2f7a10442fa8f727f9ffa5a20fd56bdb9b98fa8331b881c0",
+  "fabrication_zip_sha256": "0171687ad8cf37e64f4196c3a476e6ac9c005eab578cc6387a07393e6c5c4d9d",
+  "electrical_rules": 0,
+  "design_rules": 0,
+  "opens": 0,
+  "schematic_discrepancies": 0,
+  "independent_banks": 2,
+  "capacity_per_side_MiB": 4,
+  "verified_spring_positions": 14,
+  "paste_free_contact_lands": 14,
+  "unrouted_reserved_lands": 2,
+  "placed_top_components": 10,
+  "nonplated_mounting_holes": "4 x 6.4 mm",
+  "finish": "ENIG, 1 microinch prototype quote",
+  "qualify": "Spring wipe and wear, power sequencing, read/write retention and revised shell fit"
+}

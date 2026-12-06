@@ -1,0 +1,61 @@
+Reference,Value,Manufacturer part,Mouser stock,Footprint,Status
+J1,34-PIN PC FLOPPY,5103310-7,571-5103310-7,Connector_IDC:IDC-Header_2x17_P2.54mm_Horizontal,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+J2,FLOPPY POWER 5V GND GND 12V,171826-4,571-1718264,Drive:TE_171826-4,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+A1,PICO 2 SC1632 SOCKETED,SC1632,358-SC1632,Module:RaspberryPi_Pico_Common_THT,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+U1,SN74LVC245ADWR / 5V-TOL INPUT,SN74LVC245ADWR,595-SN74LVC245ADWR,Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm,R2 hand-solder SMD
+U2,SN74LVC245ADWR / 5V-TOL INPUT,SN74LVC245ADWR,595-SN74LVC245ADWR,Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm,R2 hand-solder SMD
+Q4,TN0702 / FDD INDEX,TN0702N3-G,689-TN0702N3-G,Package_TO_SOT_THT:TO-92_Inline,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+Q5,TN0702 / FDD TRK0,TN0702N3-G,689-TN0702N3-G,Package_TO_SOT_THT:TO-92_Inline,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+Q6,TN0702 / FDD WP,TN0702N3-G,689-TN0702N3-G,Package_TO_SOT_THT:TO-92_Inline,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+Q7,TN0702 / FDD RDATA,TN0702N3-G,689-TN0702N3-G,Package_TO_SOT_THT:TO-92_Inline,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+Q8,TN0702 / FDD CHANGE,TN0702N3-G,689-TN0702N3-G,Package_TO_SOT_THT:TO-92_Inline,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+RN1,8x10k BUSSED / COMMON PIN1,4609X-101-103LF,652-4609X-1LF-10K,Resistor_THT:R_Array_SIP9,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+RN2,8x10k BUSSED / COMMON PIN1,4609X-101-103LF,652-4609X-1LF-10K,Resistor_THT:R_Array_SIP9,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+RN3,8x1k BUSSED / COMMON GND,4609X-101-102LF,652-4609X-1LF-1K,Resistor_THT:R_Array_SIP9,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+F1,2A FAST / LOW DROP,0251002.MXL,576-0251002.MXL,Resistor_THT:R_Axial_DIN0309_L9.0mm_D3.2mm_P12.70mm_Horizontal,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+D1,1N5819 / USB BACKFEED BLOCK,1N5819-E3/54,625-1N5819-E3,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+C1,47uF 16V,EEU-FC1C470,667-EEU-FC1C470,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+C2,100nF 50V,C1206C104K5RACTU,80-C1206C104K5R,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,R2 hand-solder SMD
+C3,100nF 50V,C1206C104K5RACTU,80-C1206C104K5R,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,R2 hand-solder SMD
+C5,100nF 50V,C1206C104K5RACTU,80-C1206C104K5R,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,R2 hand-solder SMD
+J3,1725708 / CONTACT WIRES 1 TO 7,1725708,651-1725708,HardwareSilk:Terminal7_Phoenix1725708,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+J4,DOCK LINK 3V3 UART,TSW-105-07-G-D,200-TSW10507GD,Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+R1,10k SPI CS DEFAULT,RC1206FR-0710KL,603-RC1206FR-0710KL,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R2 hand-solder SMD
+R2,10k MEDIA ERROR PULLUP,RC1206FR-0710KL,603-RC1206FR-0710KL,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R2 hand-solder SMD
+J5,3V3 OUT / INTERLOCK RETURN,TSW-102-07-G-S,200-TSW10207GS,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+U4,SN74LVC245ADWR / SWITCHED MEDIA ISOLATION,SN74LVC245ADWR,595-SN74LVC245ADWR,Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm,R2 hand-solder SMD
+U6,LP2951ACN / SWITCHED 3V1 100mA,LP2951ACN/NOPB,926-LP2951ACN/NOPB,Package_DIP:DIP-8_W7.62mm,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+R4,15k 1%,MFR-25FBF52-15K,603-MFR-25FBF52-15K,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+R5,10k 1%,RC1206FR-0710KL,603-RC1206FR-0710KL,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R2 hand-solder SMD
+R6,68R FAILSAFE BLEED,MF1/4DC68R0F,660-MF1/4DC68R0F,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+R7,680R DEFAULT OFF,MFR-25FBF52-680R,603-MFR-25FBF52-680R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+R8,2R2 DISCHARGE,MFR-25FBF52-2R2,603-MFR-25FBF52-2R2,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+R9,10k MISO DEFAULT,RC1206FR-0710KL,603-RC1206FR-0710KL,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R2 hand-solder SMD
+R10,1 OHM CAP ESR,MFR-25FBF52-1R,603-MFR-25FBF52-1R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+R11,2k2 ARM GATE,RC1206FR-072K2L,603-RC1206FR-072K2L,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R2 hand-solder SMD
+R12,2k2 INTERLOCK GATE,RC1206FR-072K2L,603-RC1206FR-072K2L,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R2 hand-solder SMD
+Q1,IRLZ44N / HARD DISCHARGE,IRLZ44NPBF,942-IRLZ44NPBF,Package_TO_SOT_THT:TO-220-3_Vertical,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+Q2,TN0702 / ARM PERMISSION,TN0702N3-G,689-TN0702N3-G,Package_TO_SOT_THT:TO-92_Inline,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+Q3,TN0702 / INTERLOCK PERMISSION,TN0702N3-G,689-TN0702N3-G,Package_TO_SOT_THT:TO-92_Inline,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+C6,22uF 16V / OUTPUT,EEU-FC1C220,667-EEU-FC1C220,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+C7,100nF 50V,C1206C104K5RACTU,80-C1206C104K5R,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,R2 hand-solder SMD
+C9,1uF 50V X7R,C330C105K5R5TA,80-C330C105K5R,Drive:KEMET_C340_P5.08,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+Q9,SUP53P06 / MEDIA INPUT CUT,SUP53P06-20-E3,781-SUP53P06-20-E3,Package_TO_SOT_THT:TO-220-3_Vertical,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+Q10,TN0702 / OE ARM,TN0702N3-G,689-TN0702N3-G,Package_TO_SOT_THT:TO-92_Inline,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+Q11,TN0702 / OE INTERLOCK,TN0702N3-G,689-TN0702N3-G,Package_TO_SOT_THT:TO-92_Inline,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+R13,10k OE DEFAULT OFF,RC1206FR-0710KL,603-RC1206FR-0710KL,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R2 hand-solder SMD
+U7,LM386N-1 / SAMPLE AUDIO,LM386N-1/NOPB,926-LM386N-1/NOPB,Package_DIP:DIP-8_W7.62mm,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+J6,SPEAKER 8 OHM / + GND,TSW-102-07-G-S,200-TSW10207GS,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+R14,47k AUDIO ATTENUATOR,MFR-25FBF52-47K,603-MFR-25FBF52-47K,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+R15,2k2 AUDIO BIAS,RC1206FR-072K2L,603-RC1206FR-072K2L,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R2 hand-solder SMD
+R16,2k2 AUDIO FILTER,RC1206FR-072K2L,603-RC1206FR-072K2L,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R2 hand-solder SMD
+R17,10R AUDIO STABILITY,MFR-25FBF52-10R,603-MFR-25FBF52-10R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+C10,22nF AUDIO LP1,C315C223K5R5TA,80-C315C223K5R,Drive:KEMET_C315_P2.54,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+C11,22nF AUDIO LP2,C315C223K5R5TA,80-C315C223K5R,Drive:KEMET_C315_P2.54,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+C12,100nF AUDIO COUPLING,C1206C104K5RACTU,80-C1206C104K5R,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,R2 hand-solder SMD
+C15,100nF AMP DECOUPLING,C1206C104K5RACTU,80-C1206C104K5R,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,R2 hand-solder SMD
+C16,100nF AUDIO STABILITY,C1206C104K5RACTU,80-C1206C104K5R,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,R2 hand-solder SMD
+C13,100uF 16V / SPEAKER DC BLOCK,EEU-FC1C101,667-EEU-FC1C101,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+C14,47uF 16V / AMP RESERVOIR,EEU-FC1C470,667-EEU-FC1C470,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+C17,22uF 16V / AMP BYPASS,EEU-FC1C220,667-EEU-FC1C220,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,Mouser candidate; prototype not qualified; verify exact orderable MPN before purchase
+A1 sockets (2),2 x 20-way socket strips,SSW-120-01-G-S,200-SSW12001GS,Fits Pico header rows; assembly item,Listed in stock; verify module stack height

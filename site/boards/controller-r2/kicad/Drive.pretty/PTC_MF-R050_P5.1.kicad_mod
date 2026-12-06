@@ -1,0 +1,66 @@
+(footprint "PTC_MF-R050_P5.1"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "F1"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "8830e2a1-d163-4050-a17c-f7bf935d717b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "MF-R050"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "86ab538d-13ab-4d9d-961a-40994550d2ef")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c6060a4f-f5cb-4098-8878-b1bc43d00c8d")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4e624392-bc23-454c-bc6c-b47d4f6c45a1")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.8 1.8)
+		(drill 0.9)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "cbada78a-1f2b-4414-ba7e-cb2c8d84129b")
+	)
+	(pad "2" thru_hole circle
+		(at 5.1 0)
+		(size 1.8 1.8)
+		(drill 0.9)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "67bf1e60-b580-400c-90ca-28acab62d6d6")
+	)
+	(embedded_fonts no)
+)

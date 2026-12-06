@@ -1,0 +1,38 @@
+{
+  "revision": "R2 hand-solder SMD internal controller",
+  "sha256": "3427c162379a6b4df188fc342e605978f5cd32077102e656c0d4b2bbdb15c594",
+  "connected_physical_pins": 271,
+  "unchanged_R1_pin_connections": true,
+  "all_connector_pins_and_mounts_match_R1": true,
+  "top_smd_positions": [
+    "C12",
+    "C15",
+    "C16",
+    "C2",
+    "C3",
+    "C5",
+    "C7",
+    "R1",
+    "R11",
+    "R12",
+    "R13",
+    "R15",
+    "R16",
+    "R2",
+    "R5",
+    "R9",
+    "U1",
+    "U2",
+    "U4"
+  ],
+  "smd_count": 19,
+  "unchanged_outline_mm": [
+    136,
+    65
+  ],
+  "erc": 0,
+  "drc": 0,
+  "opens": 0,
+  "schematic_parity": 0,
+  "qualification": "Static design checks only. Test first-article rail, isolation, interlock timing, audio, host and enclosure fit."
+}

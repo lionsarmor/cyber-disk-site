@@ -1,9 +1,279 @@
 {
   "project": "Cyber Disk",
   "domain": "disk.roddy.world",
-  "intro": "Drive audio update: through-hole LM386 amplifier, J6 speaker output, replaceable 20 mm speaker, plus numbered contact terminals. Five routed prototype boards; physical qualification and audio firmware still required.",
-  "sourceCommit": "6aa8da5d3b4f68ce047f3269cee6ab1ada03a126",
+  "intro": "Current prototypes for the reversible Cyber Disk and internal drive. Select a board for fabrication files, component lists and first-article checks.",
+  "sourceCommit": "f6c144fdd94d4893ea3c7970d77b4069aa3f0b44",
   "boards": [
+    {
+      "id": "ab-r5",
+      "title": "Reversible A/B disk \u00b7 R5",
+      "model": "pcb/ab-r5",
+      "status": "Five-board prototype release",
+      "note": "87 \u00d7 91 mm, two layers, 1.6 mm FR-4, 1 oz copper and ENIG. Two independent 4 MiB banks. Populate the ten parts on top. The existing R12 shell needs revised pockets and locating features before fit testing.",
+      "fabrication": "prototype",
+      "separateDrills": true,
+      "previews": [
+        {
+          "label": "Schematic",
+          "url": "boards/ab-r5/schematic/cyber-disk-ab-r5.svg"
+        },
+        {
+          "label": "PCB front",
+          "url": "boards/ab-r5/front.svg"
+        },
+        {
+          "label": "PCB back",
+          "url": "boards/ab-r5/back.svg"
+        }
+      ],
+      "files": [
+        {
+          "label": "Complete KiCad project + local libraries",
+          "url": "boards/ab-r5/ab-r5-KICAD.zip",
+          "type": "source"
+        },
+        {
+          "label": "KiCad PCB",
+          "url": "boards/ab-r5/kicad/cyber-disk-ab-r5.kicad_pcb",
+          "type": "source"
+        },
+        {
+          "label": "KiCad schematic",
+          "url": "boards/ab-r5/kicad/cyber-disk-ab-r5.kicad_sch",
+          "type": "source"
+        },
+        {
+          "label": "Schematic PDF",
+          "url": "boards/ab-r5/schematic.pdf",
+          "type": "preview"
+        },
+        {
+          "label": "Gerbers + drills \u00b7 PCBWay upload",
+          "url": "boards/ab-r5/ab-r5-PCBWAY-GERBERS.zip",
+          "type": "fabrication"
+        },
+        {
+          "label": "BOM for one disk",
+          "url": "boards/ab-r5/documents/BOM.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Top-side placement",
+          "url": "boards/ab-r5/documents/placement.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Build and first-disk procedure",
+          "url": "boards/ab-r5/documents/README.md",
+          "type": "reference"
+        },
+        {
+          "label": "Fabrication release and audit",
+          "url": "boards/ab-r5/documents/release.json",
+          "type": "reference"
+        },
+        {
+          "label": "Electrical rules",
+          "url": "boards/ab-r5/documents/erc.json",
+          "type": "reference"
+        },
+        {
+          "label": "PCB rules and schematic parity",
+          "url": "boards/ab-r5/documents/drc.json",
+          "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "boards/ab-r5/READ_BEFORE_ORDER.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "boards/ab-r5/SHA256SUMS.txt",
+          "type": "reference"
+        }
+      ],
+      "sourceCommit": "487545dc6908dc3f556e37746d3c22559016254a",
+      "sourceSha256": "84077ed8bf6ec91f2f7a10442fa8f727f9ffa5a20fd56bdb9b98fa8331b881c0"
+    },
+    {
+      "id": "contact-r1",
+      "title": "Leaf-spring contact board \u00b7 R1",
+      "status": "R1 spring reader prototype",
+      "fabrication": "prototype",
+      "note": "Seven top-side springs and an underside J1 screw terminal. Trim each lead and its solder joint to 0.5 mm maximum above the reader board. Check clearance and contact pressure on both disk faces with power disconnected.",
+      "model": "pcb/contact",
+      "previews": [
+        {
+          "label": "Schematic",
+          "url": "boards/contact-r1/schematic/cyber-drive-contact-r1.svg"
+        },
+        {
+          "label": "PCB front",
+          "url": "boards/contact-r1/front.svg"
+        },
+        {
+          "label": "PCB back",
+          "url": "boards/contact-r1/back.svg"
+        }
+      ],
+      "files": [
+        {
+          "label": "Complete KiCad project + local libraries",
+          "url": "boards/contact-r1/contact-r1-KICAD.zip",
+          "type": "source"
+        },
+        {
+          "label": "KiCad PCB",
+          "url": "boards/contact-r1/kicad/cyber-drive-contact-r1.kicad_pcb",
+          "type": "source"
+        },
+        {
+          "label": "KiCad schematic",
+          "url": "boards/contact-r1/kicad/cyber-drive-contact-r1.kicad_sch",
+          "type": "source"
+        },
+        {
+          "label": "Schematic PDF",
+          "url": "boards/contact-r1/schematic.pdf",
+          "type": "preview"
+        },
+        {
+          "label": "Gerbers + drills \u00b7 PCBWay upload",
+          "url": "boards/contact-r1/contact-r1-PCBWAY-GERBERS.zip",
+          "type": "fabrication"
+        },
+        {
+          "label": "Board BOM",
+          "url": "boards/contact-r1/documents/BOM.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Hardware engineering review",
+          "url": "boards/contact-r1/documents/ELECTRICAL-REVIEW-R3.md",
+          "type": "reference"
+        },
+        {
+          "label": "Saved DRC report",
+          "url": "boards/contact-r1/documents/drc.json",
+          "type": "reference"
+        },
+        {
+          "label": "Saved ERC report",
+          "url": "boards/contact-r1/documents/erc.json",
+          "type": "reference"
+        },
+        {
+          "label": "Five-board verification",
+          "url": "boards/contact-r1/documents/verification.json",
+          "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "boards/contact-r1/READ_BEFORE_ORDER.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "boards/contact-r1/SHA256SUMS.txt",
+          "type": "reference"
+        }
+      ],
+      "sourceCommit": "42ca2a1b88865adcc549f72e056ff30bacce19d4",
+      "sourceSha256": "5fe75f71e387e4f566aa72694145f2ccf35e675c4108753827b92e7822bc299f"
+    },
+    {
+      "id": "controller-r2",
+      "title": "Internal drive controller \u00b7 R2",
+      "model": "pcb/controller-r2",
+      "status": "Hand-solder SMD prototype",
+      "note": "Three wide SOIC-20 transceivers, nine 1206 resistors and seven 1206 capacitors. Fit the socketed Pico and through-hole connectors by hand. Build one unit and verify switched power, signal isolation and eject timing before a larger run.",
+      "fabrication": "prototype",
+      "separateDrills": true,
+      "previews": [
+        {
+          "label": "Schematic",
+          "url": "boards/controller-r2/schematic/cyber-drive-controller-r2.svg"
+        },
+        {
+          "label": "PCB front",
+          "url": "boards/controller-r2/front.svg"
+        },
+        {
+          "label": "PCB back",
+          "url": "boards/controller-r2/back.svg"
+        }
+      ],
+      "files": [
+        {
+          "label": "Complete KiCad project + local libraries",
+          "url": "boards/controller-r2/controller-r2-KICAD.zip",
+          "type": "source"
+        },
+        {
+          "label": "KiCad PCB",
+          "url": "boards/controller-r2/kicad/cyber-drive-controller-r2.kicad_pcb",
+          "type": "source"
+        },
+        {
+          "label": "KiCad schematic",
+          "url": "boards/controller-r2/kicad/cyber-drive-controller-r2.kicad_sch",
+          "type": "source"
+        },
+        {
+          "label": "Schematic PDF",
+          "url": "boards/controller-r2/schematic.pdf",
+          "type": "preview"
+        },
+        {
+          "label": "Gerbers + drills \u00b7 PCBWay upload",
+          "url": "boards/controller-r2/controller-r2-PCBWAY-GERBERS.zip",
+          "type": "fabrication"
+        },
+        {
+          "label": "Full controller BOM",
+          "url": "boards/controller-r2/documents/BOM.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Placement",
+          "url": "boards/controller-r2/documents/placement.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Assembly and bring-up",
+          "url": "boards/controller-r2/documents/README.md",
+          "type": "reference"
+        },
+        {
+          "label": "Electrical rules",
+          "url": "boards/controller-r2/documents/erc.json",
+          "type": "reference"
+        },
+        {
+          "label": "PCB rules and schematic parity",
+          "url": "boards/controller-r2/documents/drc.json",
+          "type": "reference"
+        },
+        {
+          "label": "R1 to R2 connectivity comparison",
+          "url": "boards/controller-r2/documents/release.json",
+          "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "boards/controller-r2/READ_BEFORE_ORDER.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "boards/controller-r2/SHA256SUMS.txt",
+          "type": "reference"
+        }
+      ],
+      "sourceCommit": "f6c144fdd94d4893ea3c7970d77b4069aa3f0b44",
+      "sourceSha256": "3427c162379a6b4df188fc342e605978f5cd32077102e656c0d4b2bbdb15c594"
+    },
     {
       "id": "single-r4",
       "title": "Single-sided disk \u00b7 R4",
@@ -93,184 +363,8 @@
         }
       ],
       "sourceCommit": "8545c317815bf29be1d4f8e1ede1812b0f4bdafb",
-      "sourceSha256": "7b64b26f0e18a21e3b641d0c803cda5410be29029b0e54233a852260f890ea8f"
-    },
-    {
-      "id": "ab-r4",
-      "title": "Reversible A/B disk \u00b7 R4",
-      "status": "Hardware R3 \u00b7 routed prototype",
-      "fabrication": "prototype",
-      "note": "Current hardware layout and assembly silkscreen. Static checks pass with zero unrouted connections. Gerbers are for prototype fabrication; powered and printed sample qualification is not yet complete. Firmware is unchanged and experimental.",
-      "model": "pcb/ab",
-      "previews": [
-        {
-          "label": "Schematic",
-          "url": "boards/ab-r4/schematic/cyber-disk-ab-r4.svg"
-        },
-        {
-          "label": "PCB front",
-          "url": "boards/ab-r4/front.svg"
-        },
-        {
-          "label": "PCB back",
-          "url": "boards/ab-r4/back.svg"
-        }
-      ],
-      "files": [
-        {
-          "label": "Complete KiCad project + local libraries",
-          "url": "boards/ab-r4/ab-r4-KICAD.zip",
-          "type": "source"
-        },
-        {
-          "label": "KiCad PCB",
-          "url": "boards/ab-r4/kicad/cyber-disk-ab-r4.kicad_pcb",
-          "type": "source"
-        },
-        {
-          "label": "KiCad schematic",
-          "url": "boards/ab-r4/kicad/cyber-disk-ab-r4.kicad_sch",
-          "type": "source"
-        },
-        {
-          "label": "Schematic PDF",
-          "url": "boards/ab-r4/schematic.pdf",
-          "type": "preview"
-        },
-        {
-          "label": "Gerbers + drills \u00b7 PCBWay upload",
-          "url": "boards/ab-r4/ab-r4-PCBWAY-GERBERS.zip",
-          "type": "fabrication"
-        },
-        {
-          "label": "Board BOM",
-          "url": "boards/ab-r4/documents/cyber-disk-ab-r4-bom.csv",
-          "type": "reference"
-        },
-        {
-          "label": "Placement CSV",
-          "url": "boards/ab-r4/documents/cyber-disk-ab-r4-placement.csv",
-          "type": "reference"
-        },
-        {
-          "label": "Hardware engineering review",
-          "url": "boards/ab-r4/documents/ELECTRICAL-REVIEW-R3.md",
-          "type": "reference"
-        },
-        {
-          "label": "Saved DRC report",
-          "url": "boards/ab-r4/documents/drc.json",
-          "type": "reference"
-        },
-        {
-          "label": "Saved ERC report",
-          "url": "boards/ab-r4/documents/erc.json",
-          "type": "reference"
-        },
-        {
-          "label": "Five-board verification",
-          "url": "boards/ab-r4/documents/verification.json",
-          "type": "reference"
-        },
-        {
-          "label": "Read before ordering",
-          "url": "boards/ab-r4/READ_BEFORE_ORDER.txt",
-          "type": "reference"
-        },
-        {
-          "label": "File checksums",
-          "url": "boards/ab-r4/SHA256SUMS.txt",
-          "type": "reference"
-        }
-      ],
-      "sourceCommit": "8545c317815bf29be1d4f8e1ede1812b0f4bdafb",
-      "sourceSha256": "c89d61bafaa77b9a68e65b46279907db848f5a930bc4a2a33d5790efa2ddab83"
-    },
-    {
-      "id": "contact-r1",
-      "title": "Leaf-spring contact board \u00b7 R1",
-      "status": "Hardware R3 \u00b7 routed prototype",
-      "fabrication": "prototype",
-      "note": "Current hardware layout and assembly silkscreen. Static checks pass with zero unrouted connections. Gerbers are for prototype fabrication; powered and printed sample qualification is not yet complete. Firmware is unchanged and experimental.",
-      "model": "pcb/contact",
-      "previews": [
-        {
-          "label": "Schematic",
-          "url": "boards/contact-r1/schematic/cyber-drive-contact-r1.svg"
-        },
-        {
-          "label": "PCB front",
-          "url": "boards/contact-r1/front.svg"
-        },
-        {
-          "label": "PCB back",
-          "url": "boards/contact-r1/back.svg"
-        }
-      ],
-      "files": [
-        {
-          "label": "Complete KiCad project + local libraries",
-          "url": "boards/contact-r1/contact-r1-KICAD.zip",
-          "type": "source"
-        },
-        {
-          "label": "KiCad PCB",
-          "url": "boards/contact-r1/kicad/cyber-drive-contact-r1.kicad_pcb",
-          "type": "source"
-        },
-        {
-          "label": "KiCad schematic",
-          "url": "boards/contact-r1/kicad/cyber-drive-contact-r1.kicad_sch",
-          "type": "source"
-        },
-        {
-          "label": "Schematic PDF",
-          "url": "boards/contact-r1/schematic.pdf",
-          "type": "preview"
-        },
-        {
-          "label": "Gerbers + drills \u00b7 PCBWay upload",
-          "url": "boards/contact-r1/contact-r1-PCBWAY-GERBERS.zip",
-          "type": "fabrication"
-        },
-        {
-          "label": "Board BOM",
-          "url": "boards/contact-r1/documents/BOM.csv",
-          "type": "reference"
-        },
-        {
-          "label": "Hardware engineering review",
-          "url": "boards/contact-r1/documents/ELECTRICAL-REVIEW-R3.md",
-          "type": "reference"
-        },
-        {
-          "label": "Saved DRC report",
-          "url": "boards/contact-r1/documents/drc.json",
-          "type": "reference"
-        },
-        {
-          "label": "Saved ERC report",
-          "url": "boards/contact-r1/documents/erc.json",
-          "type": "reference"
-        },
-        {
-          "label": "Five-board verification",
-          "url": "boards/contact-r1/documents/verification.json",
-          "type": "reference"
-        },
-        {
-          "label": "Read before ordering",
-          "url": "boards/contact-r1/READ_BEFORE_ORDER.txt",
-          "type": "reference"
-        },
-        {
-          "label": "File checksums",
-          "url": "boards/contact-r1/SHA256SUMS.txt",
-          "type": "reference"
-        }
-      ],
-      "sourceCommit": "42ca2a1b88865adcc549f72e056ff30bacce19d4",
-      "sourceSha256": "5fe75f71e387e4f566aa72694145f2ccf35e675c4108753827b92e7822bc299f"
+      "sourceSha256": "7b64b26f0e18a21e3b641d0c803cda5410be29029b0e54233a852260f890ea8f",
+      "group": "Other current boards"
     },
     {
       "id": "external-r3",
@@ -356,14 +450,107 @@
         }
       ],
       "sourceCommit": "8545c317815bf29be1d4f8e1ede1812b0f4bdafb",
-      "sourceSha256": "dd68e8a3e8a30052e0479f01c1f07012a16b14aaa1d79037cd4f0195b5e78409"
+      "sourceSha256": "dd68e8a3e8a30052e0479f01c1f07012a16b14aaa1d79037cd4f0195b5e78409",
+      "group": "Other current boards"
+    },
+    {
+      "id": "ab-r4",
+      "title": "Reversible A/B disk \u00b7 R4",
+      "status": "Archived prototype",
+      "fabrication": "prototype",
+      "note": "Previous 0805 reversible disk. Use R5 for the new prototype run.",
+      "model": "pcb/ab",
+      "previews": [
+        {
+          "label": "Schematic",
+          "url": "boards/ab-r4/schematic/cyber-disk-ab-r4.svg"
+        },
+        {
+          "label": "PCB front",
+          "url": "boards/ab-r4/front.svg"
+        },
+        {
+          "label": "PCB back",
+          "url": "boards/ab-r4/back.svg"
+        }
+      ],
+      "files": [
+        {
+          "label": "Complete KiCad project + local libraries",
+          "url": "boards/ab-r4/ab-r4-KICAD.zip",
+          "type": "source"
+        },
+        {
+          "label": "KiCad PCB",
+          "url": "boards/ab-r4/kicad/cyber-disk-ab-r4.kicad_pcb",
+          "type": "source"
+        },
+        {
+          "label": "KiCad schematic",
+          "url": "boards/ab-r4/kicad/cyber-disk-ab-r4.kicad_sch",
+          "type": "source"
+        },
+        {
+          "label": "Schematic PDF",
+          "url": "boards/ab-r4/schematic.pdf",
+          "type": "preview"
+        },
+        {
+          "label": "Gerbers + drills \u00b7 PCBWay upload",
+          "url": "boards/ab-r4/ab-r4-PCBWAY-GERBERS.zip",
+          "type": "fabrication"
+        },
+        {
+          "label": "Board BOM",
+          "url": "boards/ab-r4/documents/cyber-disk-ab-r4-bom.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Placement CSV",
+          "url": "boards/ab-r4/documents/cyber-disk-ab-r4-placement.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Hardware engineering review",
+          "url": "boards/ab-r4/documents/ELECTRICAL-REVIEW-R3.md",
+          "type": "reference"
+        },
+        {
+          "label": "Saved DRC report",
+          "url": "boards/ab-r4/documents/drc.json",
+          "type": "reference"
+        },
+        {
+          "label": "Saved ERC report",
+          "url": "boards/ab-r4/documents/erc.json",
+          "type": "reference"
+        },
+        {
+          "label": "Five-board verification",
+          "url": "boards/ab-r4/documents/verification.json",
+          "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "boards/ab-r4/READ_BEFORE_ORDER.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "boards/ab-r4/SHA256SUMS.txt",
+          "type": "reference"
+        }
+      ],
+      "sourceCommit": "8545c317815bf29be1d4f8e1ede1812b0f4bdafb",
+      "sourceSha256": "c89d61bafaa77b9a68e65b46279907db848f5a930bc4a2a33d5790efa2ddab83",
+      "archived": true
     },
     {
       "id": "controller-r1",
       "title": "Drive controller \u00b7 R1",
-      "status": "Audio R1 \u00b7 routed prototype",
+      "status": "Archived prototype",
       "fabrication": "prototype",
-      "note": "Main board includes GP27 filtered PWM audio, LM386 and J6 speaker output. J4 pin6 reserved. Playback firmware and powered tests remain outstanding. Current hardware layout and assembly silkscreen. Static checks pass with zero unrouted connections. Gerbers are for prototype fabrication; powered and printed sample qualification is not yet complete. Firmware is unchanged and experimental.",
+      "note": "Previous through-hole drive controller. Its original KiCad, BOM and Gerbers are retained here.",
       "model": "pcb/controller",
       "previews": [
         {
@@ -447,14 +634,15 @@
         }
       ],
       "sourceCommit": "6aa8da5d3b4f68ce047f3269cee6ab1ada03a126",
-      "sourceSha256": "d241955f942fde7b65e0d3dcb7b5b6f4355cdfbe41e1222cc3d9f77006061fe5"
+      "sourceSha256": "d241955f942fde7b65e0d3dcb7b5b6f4355cdfbe41e1222cc3d9f77006061fe5",
+      "archived": true
     },
     {
       "id": "single-r0",
       "title": "Single-sided disk \u00b7 R0 archive",
-      "status": "Superseded archive",
+      "status": "Archived prototype",
       "fabrication": "archive",
-      "note": "Historical disk mounting geometry; use R4 for current design work. Archive exports are reference-only.",
+      "note": "Historical disk layout retained for reference.",
       "model": "pcb/single-r0",
       "previews": [
         {
@@ -528,14 +716,15 @@
         }
       ],
       "sourceCommit": "93d772dcdf9dfdc306812d42f95f2caf6b549db0",
-      "sourceSha256": "a56ea890791f17862a9c14b7a521bf4e7632efa6bdb5d67a2c0356150888af2e"
+      "sourceSha256": "a56ea890791f17862a9c14b7a521bf4e7632efa6bdb5d67a2c0356150888af2e",
+      "archived": true
     },
     {
       "id": "ab-r0",
       "title": "A/B disk \u00b7 R0 archive",
-      "status": "Superseded archive",
+      "status": "Archived prototype",
       "fabrication": "archive",
-      "note": "Historical disk mounting geometry; use R4 for current design work. Archive exports are reference-only.",
+      "note": "Historical disk layout retained for reference.",
       "model": "pcb/ab-r0",
       "previews": [
         {
@@ -609,7 +798,8 @@
         }
       ],
       "sourceCommit": "93d772dcdf9dfdc306812d42f95f2caf6b549db0",
-      "sourceSha256": "c1eaa4d622709ea8545144b08b0dd740f838aa6b62ae0e513da503620f90971f"
+      "sourceSha256": "c1eaa4d622709ea8545144b08b0dd740f838aa6b62ae0e513da503620f90971f",
+      "archived": true
     }
   ]
 }
