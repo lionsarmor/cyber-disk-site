@@ -505,12 +505,12 @@
       "title": "Twin Koi \u00b7 reversible A/B \u00b7 K3 Wave",
       "model": "pcb/koi-ab",
       "status": "Limited-edition prototype \u00b7 first article pending",
-      "note": "The flat Basic shell frames RODDY on Face A and the full PCB koi on Face B. The three-color, face-down print carries curling woodblock-style breakers and a scalloped wave border across the spine. Two independent 4 MiB banks and ten top-side parts.",
+      "note": "The flat Basic shell frames RODDY on Face A and the full PCB koi on Face B. The three-color, face-down print carries curling woodblock-style breakers and a scalloped border on each face. The entire outer edge follows the main shell color. Two independent 4 MiB banks and ten top-side parts.",
       "fabrication": "prototype",
       "separateDrills": true,
       "edition": "Limited editions",
       "cartridgeModel": "god-cart/ab",
-      "cartridgeSha256": "7ab059b3dbff523b0ea26ffe9587c90452db150e6622590f74c9338a179d0bc9",
+      "cartridgeSha256": "953ba1951a4830d2a9481d68fada12218dade10a479edc34e52cfdfed71d7aaf",
       "previews": [
         {
           "label": "Face A \u00b7 ascending gold koi",

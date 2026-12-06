@@ -1,6 +1,6 @@
 Twin Koi · reversible A/B · K3 Wave
 Limited-edition prototype · first article pending
-The flat Basic shell frames RODDY on Face A and the full PCB koi on Face B. The three-color, face-down print carries curling woodblock-style breakers and a scalloped wave border across the spine. Two independent 4 MiB banks and ten top-side parts.
+The flat Basic shell frames RODDY on Face A and the full PCB koi on Face B. The three-color, face-down print carries curling woodblock-style breakers and a scalloped border on each face. The entire outer edge follows the main shell color. Two independent 4 MiB banks and ten top-side parts.
 
 KiCad 10 required. Stock KiCad libraries are needed in addition to bundled local libraries. ZIP contains this board only. No order is placed by downloading.
 Source commit 436e80fb69478cd532a310b37172ba37169d6a8e
