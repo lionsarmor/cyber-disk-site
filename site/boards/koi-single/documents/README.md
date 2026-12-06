@@ -1,6 +1,6 @@
 # Twin Koi · single-sided
 
-Twin Koi K2 is a prize edition based on the [standard SINGLE R5 disk](../media-single-r5/README.md). One koi on each face. One 4 MiB bank and five parts on Face A. Black silkscreen koi on the closed reverse face. The PCB is fabricated on two copper layers. The gold fish use electrically isolated copper islands exposed through white solder mask. The black RODDY mark and face markings identify the disk. The opaque standard shell covers much of the artwork.
+Twin Koi K3 is a prize edition based on the [standard SINGLE R5 disk](../media-single-r5/README.md). One koi on each face. One 4 MiB bank and five parts on Face A. Black silkscreen koi on the closed reverse face. The PCB is fabricated on two copper layers. The gold fish use electrically isolated copper islands exposed through white solder mask. The lengthwise RODDY wordmark is gold on Face A and black on the closed reverse. The [K3 God Cart shell](../../mechanical/twin-koi-k3/README.md) fits the populated board and allows a clear finish over the artwork.
 
 ## Fabrication
 

@@ -3,5 +3,5 @@ Limited-edition prototype · first article pending
 One sweeping koi per face. Two independent 4 MiB banks. A gold koi and a lengthwise gold RODDY wordmark on each face. All ten parts are on Face A. White solder mask, black legend and ENIG. Qualify a populated sample in the reader before prize distribution.
 
 KiCad 10 required. Stock KiCad libraries are needed in addition to bundled local libraries. ZIP contains this board only. No order is placed by downloading.
-Source commit 49dacec0136ce55ab4680605551b29d50b2d59dd
+Source commit b0af358fa58fdaf928975d2affa14eade2a98570
 PCB SHA256 5a9ad3b51815ed63b9b1e2e813888d5ae3ad787f72a4df70b8100f016ff9bfd8

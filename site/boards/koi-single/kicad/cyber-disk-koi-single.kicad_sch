@@ -1,4 +1,4 @@
-(kicad_sch (version 20230121) (generator eeschema) (uuid d7ffa588-3295-4be4-a01b-9cb0b23af7db) (paper "A4") (title_block (title "Cyber Disk Twin Koi - SINGLE prize disk") (rev "K2") (comment 1 "NOT FOR PRODUCTION: contact geometry / interlock unqualified")) (lib_symbols (symbol "Roddy:MX25L3233FM2I_08G"
+(kicad_sch (version 20230121) (generator eeschema) (uuid d7ffa588-3295-4be4-a01b-9cb0b23af7db) (paper "A4") (title_block (title "Cyber Disk Twin Koi - SINGLE prize disk") (rev "K3") (comment 1 "NOT FOR PRODUCTION: contact geometry / interlock unqualified")) (lib_symbols (symbol "Roddy:MX25L3233FM2I_08G"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)

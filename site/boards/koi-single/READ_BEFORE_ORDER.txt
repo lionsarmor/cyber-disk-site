@@ -1,7 +1,7 @@
-Twin Koi · single-sided · K2
+Twin Koi · single-sided · K3
 Limited-edition prototype · first article pending
 One sweeping koi per face. One 4 MiB bank and five parts on Face A. Black silkscreen koi on the closed reverse face. White solder mask, black legend and ENIG. Qualify a populated sample in the reader before prize distribution.
 
 KiCad 10 required. Stock KiCad libraries are needed in addition to bundled local libraries. ZIP contains this board only. No order is placed by downloading.
-Source commit c2b10e5f98c17d0a865ad3dd103bad33086c8f33
-PCB SHA256 3d5ddebe1815d8403ea401e01b37d2cccecc511ccfbca54cd8e2b3c65c7739a6
+Source commit b0af358fa58fdaf928975d2affa14eade2a98570
+PCB SHA256 72f9d259ff29396088a119e104529925cd6f74fee0384efbfa0281cf7e34dc91
