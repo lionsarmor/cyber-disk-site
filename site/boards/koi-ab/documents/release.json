@@ -1,7 +1,7 @@
 {
   "status": "Limited-edition prototype, first article pending",
-  "source_board_sha256": "5a9ad3b51815ed63b9b1e2e813888d5ae3ad787f72a4df70b8100f016ff9bfd8",
-  "fabrication_zip_sha256": "fc60505b2d230972e27bd91b9fde551fc89356084cac9f38137ae93ad4243769",
+  "source_board_sha256": "96f52f8881a4d50e54ea5ca4ac01c62706babe55feed062e4f60977d28b73b9a",
+  "fabrication_zip_sha256": "24a1ba3087cdad6b563649b0f3fd411269595dfcc4d905e465c960a754737319",
   "baseline_fabrication_sha256": "0171687ad8cf37e64f4196c3a476e6ac9c005eab578cc6387a07393e6c5c4d9d",
   "erc": 0,
   "drc": 0,
@@ -31,16 +31,16 @@
       "mask_overlap_on_art_copper_mm": 0.0667
     },
     "B": {
-      "isolated_copper_islands": 11,
-      "art_mask_openings": 11,
-      "exposed_art_mm2": 458.48,
+      "isolated_copper_islands": 13,
+      "art_mask_openings": 13,
+      "exposed_art_mm2": 334.32,
       "functional_copper_gap_mm": 1.1746,
-      "spring_window_gap_mm": 11.58,
-      "support_seat_gap_mm": 5.58,
+      "spring_window_gap_mm": 15.0033,
+      "support_seat_gap_mm": 9.0033,
       "drilled_hole_gap_mm": 2.4517,
-      "separate_art_copper_gap_mm": 0.3934,
-      "separate_art_mask_gap_mm": 0.5421,
-      "mask_overlap_on_art_copper_mm": 0.0666
+      "separate_art_copper_gap_mm": 0.4034,
+      "separate_art_mask_gap_mm": 0.5642,
+      "mask_overlap_on_art_copper_mm": 0.0769
     }
   },
   "unchanged_outline_drills_paste": true,

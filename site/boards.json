@@ -2,7 +2,7 @@
   "project": "Cyber Disk",
   "domain": "disk.roddy.world",
   "intro": "Current prototype files for the single-sided and reversible disks, spring reader and internal controller. Select a board for fabrication files, component lists and first-article checks.",
-  "sourceCommit": "c442a7b0f5a9c75af1e818990c4922866bd4a625",
+  "sourceCommit": "436e80fb69478cd532a310b37172ba37169d6a8e",
   "boards": [
     {
       "id": "ab-r5",
@@ -502,15 +502,15 @@
     },
     {
       "id": "koi-ab",
-      "title": "Twin Koi \u00b7 reversible A/B \u00b7 K3",
+      "title": "Twin Koi \u00b7 reversible A/B \u00b7 K3 Wave",
       "model": "pcb/koi-ab",
       "status": "Limited-edition prototype \u00b7 first article pending",
-      "note": "One sweeping koi per face. Two independent 4 MiB banks. A gold koi and a lengthwise gold RODDY wordmark on each face. All ten parts are on Face A. White solder mask, black legend and ENIG. Qualify a populated sample in the reader before prize distribution.",
+      "note": "The flat Basic wave shell frames RODDY on Face A and the complete gold koi on Face B. A printed koi on the front and a breaking wave on the back share a three-color AMS project. Two independent 4 MiB banks and ten top-side parts.",
       "fabrication": "prototype",
       "separateDrills": true,
       "edition": "Limited editions",
       "cartridgeModel": "god-cart/ab",
-      "cartridgeSha256": "44082cfc95fc23bd0f1ae94685e458f8213b5de5a92cef630ec16d0c6271c3c9",
+      "cartridgeSha256": "c6189a28743392f791979f3e774b0e75725e2101273c48add75c98374482ba95",
       "previews": [
         {
           "label": "Face A \u00b7 ascending gold koi",
@@ -519,10 +519,6 @@
         {
           "label": "Face B \u00b7 gold koi",
           "url": "boards/koi-ab/face-b.png"
-        },
-        {
-          "label": "Premium God Cart \u00b7 finish concept",
-          "url": "boards/koi-ab/God-Cart-concept.png"
         },
         {
           "label": "Schematic",
@@ -605,23 +601,18 @@
           "type": "reference"
         },
         {
-          "label": "God Cart \u00b7 populated STEP and print STLs",
-          "url": "boards/koi-ab/documents/God-Cart-K3-ab.zip",
+          "label": "Basic wave shell and populated cartridge \u00b7 STEP ZIP",
+          "url": "boards/koi-ab/documents/Twin-Koi-Basic-Wave-CAD.zip",
           "type": "reference"
         },
         {
-          "label": "God Cart \u00b7 upper shell STL",
-          "url": "boards/koi-ab/documents/upper-print.stl",
+          "label": "Face-down three-color AMS print project",
+          "url": "boards/koi-ab/documents/Twin-Koi-Wave-AMS.3mf",
           "type": "reference"
         },
         {
-          "label": "God Cart \u00b7 lower shell STL",
-          "url": "boards/koi-ab/documents/lower-print.stl",
-          "type": "reference"
-        },
-        {
-          "label": "God Cart \u00b7 component and shell clearances",
-          "url": "boards/koi-ab/documents/fit.json",
+          "label": "Flush windows \u00b7 cut two in 1 mm clear sheet",
+          "url": "boards/koi-ab/documents/Twin-Koi-lens-1mm-cut-2.dxf",
           "type": "reference"
         },
         {
@@ -635,8 +626,8 @@
           "type": "reference"
         }
       ],
-      "sourceCommit": "c442a7b0f5a9c75af1e818990c4922866bd4a625",
-      "sourceSha256": "5a9ad3b51815ed63b9b1e2e813888d5ae3ad787f72a4df70b8100f016ff9bfd8"
+      "sourceCommit": "436e80fb69478cd532a310b37172ba37169d6a8e",
+      "sourceSha256": "96f52f8881a4d50e54ea5ca4ac01c62706babe55feed062e4f60977d28b73b9a"
     },
     {
       "id": "prize-le1",
