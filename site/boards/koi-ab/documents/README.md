@@ -1,6 +1,6 @@
 # Twin Koi · reversible A/B
 
-Twin Koi K2 is a prize edition based on the [standard AB R5 disk](../media-ab-r5/README.md). One koi on each face. Two independent 4 MiB banks. Gold koi on both reader faces and all ten parts on Face A. The PCB is fabricated on two copper layers. The gold fish use electrically isolated copper islands exposed through white solder mask. The black RODDY mark and face markings identify the disk. The opaque standard shell covers much of the artwork.
+Twin Koi K3 is a prize edition based on the [standard AB R5 disk](../media-ab-r5/README.md). One koi on each face. Two independent 4 MiB banks. Gold koi on both reader faces and all ten parts on Face A. The PCB is fabricated on two copper layers. The gold fish use electrically isolated copper islands exposed through white solder mask. RODDY runs bottom to top in exposed ENIG along the left edge of each face. The visible wordmark measures 46.74 × 10.84 mm. The small black captions identify Face A and Face B. The opaque standard shell covers much of the artwork.
 
 ## Fabrication
 

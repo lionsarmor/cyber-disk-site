@@ -2,7 +2,7 @@
   "project": "Cyber Disk",
   "domain": "disk.roddy.world",
   "intro": "Current prototype files for the single-sided and reversible disks, spring reader and internal controller. Select a board for fabrication files, component lists and first-article checks.",
-  "sourceCommit": "e6caa1703c9ea97c29640180c0a27f2390f53f10",
+  "sourceCommit": "49dacec0136ce55ab4680605551b29d50b2d59dd",
   "boards": [
     {
       "id": "ab-r5",
@@ -480,10 +480,10 @@
     },
     {
       "id": "koi-ab",
-      "title": "Twin Koi \u00b7 reversible A/B \u00b7 K2",
+      "title": "Twin Koi \u00b7 reversible A/B \u00b7 K3",
       "model": "pcb/koi-ab",
       "status": "Limited-edition prototype \u00b7 first article pending",
-      "note": "One sweeping koi per face. Two independent 4 MiB banks. Gold koi on both reader faces and all ten parts on Face A. White solder mask, black legend and ENIG. Qualify a populated sample in the reader before prize distribution.",
+      "note": "One sweeping koi per face. Two independent 4 MiB banks. A gold koi and a lengthwise gold RODDY wordmark on each face. All ten parts are on Face A. White solder mask, black legend and ENIG. Qualify a populated sample in the reader before prize distribution.",
       "fabrication": "prototype",
       "separateDrills": true,
       "edition": "Limited editions",
@@ -587,15 +587,15 @@
           "type": "reference"
         }
       ],
-      "sourceCommit": "c2b10e5f98c17d0a865ad3dd103bad33086c8f33",
-      "sourceSha256": "f30a30896af8253a371bb80d878dd9939805825ae8e2614bc25ae98e59accc63"
+      "sourceCommit": "49dacec0136ce55ab4680605551b29d50b2d59dd",
+      "sourceSha256": "5a9ad3b51815ed63b9b1e2e813888d5ae3ad787f72a4df70b8100f016ff9bfd8"
     },
     {
       "id": "prize-le1",
       "title": "Cyber Disk Prize Edition \u00b7 LE1",
       "model": "pcb/prize-le1",
       "status": "Archived prize design",
-      "note": "Archived wing-and-halo prototype. The active special editions are the single-sided and reversible Twin Koi K2 disks.",
+      "note": "Archived wing-and-halo prototype. The active special editions are the single-sided and reversible Twin Koi disks.",
       "fabrication": "reference",
       "separateDrills": true,
       "archived": true,

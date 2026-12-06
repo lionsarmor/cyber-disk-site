@@ -1,7 +1,7 @@
-Twin Koi · reversible A/B · K2
+Twin Koi · reversible A/B · K3
 Limited-edition prototype · first article pending
-One sweeping koi per face. Two independent 4 MiB banks. Gold koi on both reader faces and all ten parts on Face A. White solder mask, black legend and ENIG. Qualify a populated sample in the reader before prize distribution.
+One sweeping koi per face. Two independent 4 MiB banks. A gold koi and a lengthwise gold RODDY wordmark on each face. All ten parts are on Face A. White solder mask, black legend and ENIG. Qualify a populated sample in the reader before prize distribution.
 
 KiCad 10 required. Stock KiCad libraries are needed in addition to bundled local libraries. ZIP contains this board only. No order is placed by downloading.
-Source commit c2b10e5f98c17d0a865ad3dd103bad33086c8f33
-PCB SHA256 f30a30896af8253a371bb80d878dd9939805825ae8e2614bc25ae98e59accc63
+Source commit 49dacec0136ce55ab4680605551b29d50b2d59dd
+PCB SHA256 5a9ad3b51815ed63b9b1e2e813888d5ae3ad787f72a4df70b8100f016ff9bfd8
