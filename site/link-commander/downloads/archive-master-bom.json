@@ -1,0 +1,1525 @@
+{
+  "project": "Link Commander",
+  "revision": "December H/I prototype PCBs",
+  "checked": "H/I: November 2026; archived D\u2013G: October 2026 (project evidence)",
+  "rows": [
+    {
+      "id": "LC-H-PCB",
+      "supplier": "PCBWay",
+      "part": "Rev H bare PCB",
+      "mpn": "Custom PCB \u00b7 rev-h",
+      "quantity": {
+        "h": 1
+      },
+      "unit": "each",
+      "assembly": "Rev H board",
+      "status": "Prototype only",
+      "url": "archive-boards.html#rev-h",
+      "notes": "Use this revision\u2019s separate Gerber and drill package. No physical first article is qualified.",
+      "alternative": "",
+      "evidence": "Saved routed KiCad board and exported manufacturing files."
+    },
+    {
+      "id": "LC-H-PS2",
+      "supplier": "Supplier selection pending",
+      "part": "Captive PS/2 male leads",
+      "mpn": "Exact purchased part unresolved",
+      "quantity": {
+        "h": 2
+      },
+      "unit": "each",
+      "assembly": "Rev H external connection",
+      "status": "Unselected",
+      "url": "archive-guides.html#current",
+      "notes": "Use the connections and enclosure guide. Independent port power rails; grounds only common. Verify cable pinout and strain relief.",
+      "alternative": "",
+      "evidence": "H/I project explicitly leaves purchased cable/insert fit and physical qualification unresolved."
+    },
+    {
+      "id": "LC-I-PCB",
+      "supplier": "PCBWay",
+      "part": "Rev I bare PCB",
+      "mpn": "Custom PCB \u00b7 rev-i",
+      "quantity": {
+        "i": 1
+      },
+      "unit": "each",
+      "assembly": "Rev I board",
+      "status": "Prototype only",
+      "url": "archive-boards.html#rev-i",
+      "notes": "Use this revision\u2019s separate Gerber and drill package. No physical first article is qualified.",
+      "alternative": "",
+      "evidence": "Saved routed KiCad board and exported manufacturing files."
+    },
+    {
+      "id": "LC-I-PS2",
+      "supplier": "Supplier selection pending",
+      "part": "PS/2 captured male insert OR short cable",
+      "mpn": "Exact purchased part unresolved",
+      "quantity": {
+        "i": 1
+      },
+      "unit": "each",
+      "assembly": "Rev I external connection",
+      "status": "Unselected",
+      "url": "archive-guides.html#current",
+      "notes": "Use the connections and enclosure guide. Choose the matching direct-plug or cable enclosure; do not fit both. Nominal insert body is not a qualified supplier part.",
+      "alternative": "",
+      "evidence": "H/I project explicitly leaves purchased cable/insert fit and physical qualification unresolved."
+    },
+    {
+      "id": "LC-H-01",
+      "supplier": "Mouser",
+      "part": "PIC32MX270F256B-I/SP",
+      "mpn": "PIC32MX270F256B-I/SP",
+      "quantity": {
+        "h": 2
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=PIC32MX270F256B-I%2FSP",
+      "notes": "U1 U101. Socketed SPDIP-28; native USB host. No SMD module. Mouser 579-32MX270F256BI/SP",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-H-02",
+      "supplier": "Mouser",
+      "part": "MCP1700-3302E/TO",
+      "mpn": "MCP1700-3302E/TO",
+      "quantity": {
+        "h": 2
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=MCP1700-3302E%2FTO",
+      "notes": "U2 U102. MCP1700 TO-92 per datasheet Table3-1:1GND2VIN3VOUT. SOT23 version is1GND2VOUT3VIN; do not reuse package mapping. Mouser 579-MCP1700-3302E/TO",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-H-03",
+      "supplier": "Mouser",
+      "part": "TPS2041P",
+      "mpn": "TPS2041P",
+      "quantity": {
+        "h": 2
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=TPS2041P",
+      "notes": "U3 U103. Active LOW DIP switch; separate TN0702 inverter and10k pullup provide power-up-safe active-HIGH MCU control. Mouser 595-TPS2041P",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-H-04",
+      "supplier": "Mouser",
+      "part": "TN0702N3-G",
+      "mpn": "TN0702N3-G",
+      "quantity": {
+        "h": 4
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=TN0702N3-G",
+      "notes": "Q1 Q2 Q101 Q102. Bidirectional level shifter: 1 source LOW side; 2 gate 3V3; 3 drain PS/2. Rds guaranteed at 3V. Mouser 689-TN0702N3-G",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-H-05",
+      "supplier": "Mouser",
+      "part": "USB RECEIVER",
+      "mpn": "67643-0910",
+      "quantity": {
+        "h": 2
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=67643-0910",
+      "notes": "J1 J101. All contacts and retention tabs through-hole. Mouser 538-67643-0910",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-H-06",
+      "supplier": "Mouser",
+      "part": "250mA FAST",
+      "mpn": "0251.250MXL",
+      "quantity": {
+        "h": 2
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=0251.250MXL",
+      "notes": "F1 F101. Axial leaded fuse. Not instantaneous current limiting; host protection/current budget still required. Mouser 576-0251.250MXL",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-H-07",
+      "supplier": "Mouser",
+      "part": "10k",
+      "mpn": "MFR-12FRF52-10K",
+      "quantity": {
+        "h": 10
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=MFR-12FRF52-10K",
+      "notes": "R1 R2 R4 R5 R101 R102 R104 R105 R8 R108. Axial 1/6W metal film, body 3.4mm; formed 7.62mm pitch. Mouser 603-MFR-12FRF5210K",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-H-08",
+      "supplier": "Mouser",
+      "part": "1uF 25V X7R",
+      "mpn": "C315C105K3R5TA",
+      "quantity": {
+        "h": 4
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=C315C105K3R5TA",
+      "notes": "C1 C2 C101 C102. Leaded X7R; required LDO input/output bypass. Mouser 80-C315C105K3R",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-H-09",
+      "supplier": "Mouser",
+      "part": "100nF 50V X7R",
+      "mpn": "C315C104K5R5TA",
+      "quantity": {
+        "h": 10
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=C315C104K5R5TA",
+      "notes": "C3 C4 C5 C10 C103 C104 C105 C110 C13 C113. Local VDD/AVDD/VUSB3V3 or switch bypass. Mouser 80-C315C104K5R5TA",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-H-10",
+      "supplier": "Mouser",
+      "part": "10uF 25V X7R",
+      "mpn": "FG16X7R1E106KRT06",
+      "quantity": {
+        "h": 2
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=FG16X7R1E106KRT06",
+      "notes": "C6 C106. Nonpolar radial MLCC, 2.5 mm pitch. Check effective VCAP capacitance and core-rail startup on first article. Mouser 810-FG16X7R1E106KRT6",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-H-11",
+      "supplier": "Mouser",
+      "part": "150uF 25V",
+      "mpn": "EEU-FR1E151",
+      "quantity": {
+        "h": 2
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=EEU-FR1E151",
+      "notes": "C7 C107. Minimum120uF at -20% tolerance. Behind soft-start switch. Startup still requires measurement. Mouser 667-EEU-FR1E151",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-H-12",
+      "supplier": "Mouser",
+      "part": "8MHz / CL18pF",
+      "mpn": "ECS-80-18-4X",
+      "quantity": {
+        "h": 2
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=ECS-80-18-4X",
+      "notes": "Y1 Y101. Crystal required for accurate USB host clock; USB PLL input8MHz /2, enable PLL48MHz. Mouser 520-HCU800-18X",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-H-13",
+      "supplier": "Mouser",
+      "part": "27pF C0G",
+      "mpn": "C315C270J5G5TA",
+      "quantity": {
+        "h": 4
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=C315C270J5G5TA",
+      "notes": "C11 C12 C111 C112. CL approx27/2+4.5=18pF; tune from measured stray capacitance and crystal startup. Mouser 80-C315C270J5G",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-H-14",
+      "supplier": "Mouser",
+      "part": "28pin socket",
+      "mpn": "1-2199298-9",
+      "quantity": {
+        "h": 2
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=1-2199298-9",
+      "notes": "U1/U101 socket. Optional serviceability; IC may be soldered directly for absolute minimum part count. Omit socket3D body if omitted. Mouser 571-1-2199298-9",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-I-01",
+      "supplier": "Mouser",
+      "part": "PIC32MX270F256B-I/ML",
+      "mpn": "PIC32MX270F256B-I/ML",
+      "quantity": {
+        "i": 1
+      },
+      "unit": "each",
+      "assembly": "Rev I \u00b7 SMT",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=PIC32MX270F256B-I%2FML",
+      "notes": "U1. QFN-28 plus exposed pad29 GND; pad numbering differs from DIP. Native USB host. Mouser 579-32MX270F256BI/ML",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-I-02",
+      "supplier": "Mouser",
+      "part": "MCP1700T-3302E/TT",
+      "mpn": "MCP1700T-3302E/TT",
+      "quantity": {
+        "i": 1
+      },
+      "unit": "each",
+      "assembly": "Rev I \u00b7 SMT",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=MCP1700T-3302E%2FTT",
+      "notes": "U2. SOT23: pin1 GND pin2 VOUT pin3 VIN. Verify exact package ordering. Mouser 579-MCP1700T3302E/TT",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-I-03",
+      "supplier": "Mouser",
+      "part": "TPS2051BDBVR",
+      "mpn": "TPS2051BDBVR",
+      "quantity": {
+        "i": 1
+      },
+      "unit": "each",
+      "assembly": "Rev I \u00b7 SMT",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=TPS2051BDBVR",
+      "notes": "U3. TPS2051B DBV per TI Table5-1:1OUT2GND3OC4EN5IN. Active HIGH enable. Not DIP pinout. Mouser 595-TPS2051BDBVR",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-I-04",
+      "supplier": "Mouser",
+      "part": "BSS138",
+      "mpn": "BSS138",
+      "quantity": {
+        "i": 2
+      },
+      "unit": "each",
+      "assembly": "Rev I \u00b7 SMT",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=BSS138",
+      "notes": "Q1 Q2. SOT23:1gate2source3drain. Source to low-voltage MCU; drain to PS/2. Not TN0702 pin numbering. Mouser 512-BSS138",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-I-05",
+      "supplier": "Mouser",
+      "part": "USB RECEIVER",
+      "mpn": "67643-0910",
+      "quantity": {
+        "i": 1
+      },
+      "unit": "each",
+      "assembly": "Rev I \u00b7 Through-hole connector",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=67643-0910",
+      "notes": "J1. All contacts and retention tabs through-hole. Mouser 538-67643-0910",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-I-06",
+      "supplier": "Mouser",
+      "part": "250mA FAST",
+      "mpn": "0451.250MRL",
+      "quantity": {
+        "i": 1
+      },
+      "unit": "each",
+      "assembly": "Rev I \u00b7 SMT",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=0451.250MRL",
+      "notes": "F1. 250mA fast SMD fuse; does not replace source current qualification. Mouser 576-0451.250MRL",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-I-07",
+      "supplier": "Mouser",
+      "part": "10k",
+      "mpn": "RC0603FR-0710KL",
+      "quantity": {
+        "i": 4
+      },
+      "unit": "each",
+      "assembly": "Rev I \u00b7 SMT",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=RC0603FR-0710KL",
+      "notes": "R1 R2 R4 R5. 10k 1%0603; only required reset/enable/PS2 pullups. Mouser 603-RC0603FR-0710KL",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-I-08",
+      "supplier": "Mouser",
+      "part": "1uF 25V X7R",
+      "mpn": "C0603C105K3RACTU",
+      "quantity": {
+        "i": 2
+      },
+      "unit": "each",
+      "assembly": "Rev I \u00b7 SMT",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=C0603C105K3RACTU",
+      "notes": "C1 C2. 1uF25V X7R0603; validate effective output capacitance versus LDO minimum. Mouser 80-C0603C105K3R",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-I-09",
+      "supplier": "Mouser",
+      "part": "100nF 50V X7R",
+      "mpn": "C0603C104K5RACTU",
+      "quantity": {
+        "i": 5
+      },
+      "unit": "each",
+      "assembly": "Rev I \u00b7 SMT",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=C0603C104K5RACTU",
+      "notes": "C3 C4 C5 C10 C13. Local VDD/AVDD/VUSB3V3 or switch bypass. Mouser 80-C0603C104K5R",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-I-10",
+      "supplier": "Mouser",
+      "part": "10uF25V X7R VCAP",
+      "mpn": "C1206C106K3RACTU",
+      "quantity": {
+        "i": 1
+      },
+      "unit": "each",
+      "assembly": "Rev I \u00b7 SMT",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=C1206C106K3RACTU",
+      "notes": "C6. 1206 low-ESR MLCC; VCAP~1.8V. Validate effective capacitance incl.bias/temp/tolerance meets8-15uF. Mouser 80-C1206C106K3R",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-I-11",
+      "supplier": "Mouser",
+      "part": "150uF10V",
+      "mpn": "EEE-FK1A151P",
+      "quantity": {
+        "i": 1
+      },
+      "unit": "each",
+      "assembly": "Rev I \u00b7 SMT",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=EEE-FK1A151P",
+      "notes": "C7. 150uF10V SMD6.3diameter5.8height, USB switch output. Minimum120uF at -20%. Mouser 667-EEE-FK1A151P",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-I-12",
+      "supplier": "Mouser",
+      "part": "8MHz CL10pF",
+      "mpn": "ECS-80-10-33-CHN-TR",
+      "quantity": {
+        "i": 1
+      },
+      "unit": "each",
+      "assembly": "Rev I \u00b7 SMT",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=ECS-80-10-33-CHN-TR",
+      "notes": "Y1. 8MHz CL10pF; ground case pads2/4. Load capacitors12pF assuming4pF stray. Verify drive/startup. Mouser 520-ECS-80-1033CHNTR",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-I-13",
+      "supplier": "Mouser",
+      "part": "12pF C0G",
+      "mpn": "C0603C120J5GACTU",
+      "quantity": {
+        "i": 2
+      },
+      "unit": "each",
+      "assembly": "Rev I \u00b7 SMT",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=C0603C120J5GACTU",
+      "notes": "C11 C12. 12pF +12pF gives6pF plus estimated4pF stray. Tune on prototype. Mouser 80-C0603C120J5G",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    },
+    {
+      "id": "LC-H-CASE",
+      "supplier": "Print at home",
+      "part": "Sliding snap-lid enclosure \u00b7 base + lid",
+      "mpn": "FDM through-hole-dual-cable",
+      "quantity": {
+        "h": 1
+      },
+      "unit": "set",
+      "assembly": "Rev H enclosure",
+      "status": "Fit pending",
+      "url": "archive-index.html?model=enclosure%2Fh",
+      "notes": "First-fit PETG enclosure. Print the fit coupons first. Cable/plug insert and strain relief need physical qualification.",
+      "alternative": "",
+      "evidence": "Saved enclosure CAD and assembly instructions; no physical first article."
+    },
+    {
+      "id": "LC-I-CASE",
+      "supplier": "Print at home",
+      "part": "Sliding snap-lid enclosure \u00b7 base + lid",
+      "mpn": "FDM dongle-direct-concept",
+      "quantity": {
+        "i": 1
+      },
+      "unit": "set",
+      "assembly": "Rev I enclosure",
+      "status": "Fit pending",
+      "url": "archive-index.html?model=enclosure%2Fi",
+      "notes": "First-fit PETG enclosure. Print the fit coupons first. Cable/plug insert and strain relief need physical qualification.",
+      "alternative": "",
+      "evidence": "Saved enclosure CAD and assembly instructions; no physical first article."
+    },
+    {
+      "supplier": "Mouser",
+      "part": "USB-C 5V POWER",
+      "mpn": "UJ20-C-R-G-TH-1-P14-TR",
+      "quantity": {
+        "e": 1,
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Same-Sky/UJ20-C-R-G-TH-1-P14-TR?qs=IKkN%2F947nfC0CruXxS%252BMQw%3D%3D",
+      "notes": "Rev E: J1. ALL contacts and shell tabs through-hole. DigiKey2223-UJ20-C-R-G-TH-1-P14-TRCT-ND. Power only; no SMT-contact substitute. Rev F: J1. ALL contacts and shell tabs through-hole. DigiKey2223-UJ20-C-R-G-TH-1-P14-TRCT-ND. Power only; no SMT-contact substitute. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC001"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "1.5A fast 5x20",
+      "mpn": "BK1/GMA-1.5-R",
+      "quantity": {
+        "e": 1,
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Eaton-Electronics/BK1-GMA-1.5-R?qs=9GX7soZQXxHHwQMtPHv6gQ%3D%3D",
+      "notes": "Rev E: F1. 1.5A fast 5x20mm fuse; two clips separate Rev F: F1. 1.5A fast 5x20mm fuse; two clips separate ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC002"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "REMOVE FOR PC USB",
+      "mpn": "TSW-102-07-T-S",
+      "quantity": {
+        "e": 1,
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Samtec/TSW-102-07-T-S?qs=hzq9O0YpnZuE%252BS9CaLPVlQ%3D%3D",
+      "notes": "Rev E: JP1. 2-position 2.54mm vertical male header; shunt separate Rev F: JP1. 2-position 2.54mm vertical male header; shunt separate ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC003"
+    },
+    {
+      "supplier": "User-supplied module",
+      "part": "RP2040-Zero SOCKETS",
+      "mpn": "ASIN B0DXL12W59",
+      "quantity": {
+        "e": 1,
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev E: M1. CONSIGNED removable RP2040-Zero; sample dimensions required; module fitted AFTER reflow; no substitute without approval Rev F: M1. CONSIGNED removable RP2040-Zero; sample dimensions required; module fitted AFTER reflow; no substitute without approval ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC004"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "4.7uF",
+      "mpn": "50YXJ4.7M5X11",
+      "quantity": {
+        "e": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev E: C1. 4.7uF 50V radial,5mm body,2mm pitch,12.5mm max seated height; pad1 positive; USB-C input bypass ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC005"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "10uF 10V",
+      "mpn": "EEU-FR1H100",
+      "quantity": {
+        "e": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Panasonic-Industry/EEU-FR1H100?qs=tfZGHB2PWd1NAbdNSgjToQ%3D%3D",
+      "notes": "Rev E: C2. 10uF 50V radial,max5mm body,2mm pitch; pad1 positive ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC006"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "100nF",
+      "mpn": "K104K15X7RF5TH5",
+      "quantity": {
+        "e": 4
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Vishay-BC-Components/K104K15X7RF5TH5?qs=CuWZN%2F5Vbiofhf%252BuZNGw%2Fg%3D%3D",
+      "notes": "Rev E: C3. 100nF X7R 50V radial,5mm pitch Rev E: C4. 100nF X7R 50V radial,5mm pitch Rev E: C6. 100nF X7R 50V radial,5mm pitch Rev E: C8. 100nF X7R 50V radial,5mm pitch ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC007"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "USB 1",
+      "mpn": "67643-3910",
+      "quantity": {
+        "e": 1,
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Molex/67643-3910?qs=x6EjVpvqMVPR04zsu4B0aw%3D%3D",
+      "notes": "Rev E: J2. USB-A through-hole horizontal Rev F: J2. USB-A through-hole horizontal ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC008"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "TPS2042P",
+      "mpn": "TPS2042P",
+      "quantity": {
+        "e": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPS2042P?qs=FM6NhYOeeBUOrB0lZIkGfg%3D%3D",
+      "notes": "Rev E: U1. DIP-8; socketed, active-low enables ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC009"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "22R",
+      "mpn": "MFR-25FRF52-22R",
+      "quantity": {
+        "e": 4
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/YAGEO/MFR-25FRF52-22R?qs=oAGoVhmvjhwUlsp%2F3bYXqg%3D%3D",
+      "notes": "Rev E: R1. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R2. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R6. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R7. Axial metal film 0.25W 1%; form to 10.16mm pitch ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC010"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "15k",
+      "mpn": "MFR-25FBF52-15K",
+      "quantity": {
+        "e": 4
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/YAGEO/MFR-25FBF52-15K?qs=oAGoVhmvjhzZTLCD9uq%2F7w%3D%3D",
+      "notes": "Rev E: R3. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R4. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R8. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R9. Axial metal film 0.25W 1%; form to 10.16mm pitch ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC011"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "2.2k",
+      "mpn": "MFR-25FBF52-2K2",
+      "quantity": {
+        "e": 6
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/YAGEO/MFR-25FBF52-2K2?qs=oAGoVhmvjhwVT9mopfAMPA%3D%3D",
+      "notes": "Rev E: R5. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R10. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R11. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R15. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R19. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R23. Axial metal film 0.25W 1%; form to 10.16mm pitch ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC012"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "220uF 10V",
+      "mpn": "EEU-FR1C221",
+      "quantity": {
+        "e": 2
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Panasonic-Industry/EEU-FR1C221?qs=ob%252BdNz2%252BYEiH70BYz7q5oQ%3D%3D",
+      "notes": "Rev E: C5. 220uF 16V radial,max6.3mm body,2.5mm pitch; pad1 positive Rev E: C7. 220uF 16V radial,max6.3mm body,2.5mm pitch; pad1 positive ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC013"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "RED FAULT",
+      "mpn": "WP710A10ID",
+      "quantity": {
+        "e": 2
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Kingbright/WP710A10ID?qs=wRBQ8ZgBZ98VyHeNIlWGkQ%3D%3D",
+      "notes": "Rev E: D1. 3mm red LED; pad1 cathode Rev E: D2. 3mm red LED; pad1 cathode ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC014"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "USB 2",
+      "mpn": "67643-3910",
+      "quantity": {
+        "e": 1,
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Molex/67643-3910?qs=x6EjVpvqMVPR04zsu4B0aw%3D%3D",
+      "notes": "Rev E: J3. USB-A through-hole horizontal Rev F: J3. USB-A through-hole horizontal ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC015"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "KBD PS/2 MD-60S",
+      "mpn": "MD-60S",
+      "quantity": {
+        "e": 1,
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Same-Sky/MD-60S?qs=WyjlAZoYn539F2eKrstORQ%3D%3D",
+      "notes": "Rev E: J4. MD-60S post-2022 only. Straight-through PS/2 male/male cable: 1 DATA, 3 GND, 4 target +5V, 5 CLOCK; 2/6 unused. Shield grounded. Target power is pull-up reference only. Rev F: J4. MD-60S post-2022 only. Straight-through PS/2 male/male cable: 1 DATA, 3 GND, 4 target +5V, 5 CLOCK; 2/6 unused. Shield grounded. Target power is pull-up reference only. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC016"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "MOUSE PS/2 MD-60S",
+      "mpn": "MD-60S",
+      "quantity": {
+        "e": 1,
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Same-Sky/MD-60S?qs=WyjlAZoYn539F2eKrstORQ%3D%3D",
+      "notes": "Rev E: J5. MD-60S post-2022 only. Straight-through PS/2 male/male cable: 1 DATA, 3 GND, 4 target +5V, 5 CLOCK; 2/6 unused. Shield grounded. Target power is pull-up reference only. Rev F: J5. MD-60S post-2022 only. Straight-through PS/2 male/male cable: 1 DATA, 3 GND, 4 target +5V, 5 CLOCK; 2/6 unused. Shield grounded. Target power is pull-up reference only. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC017"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "2N3904",
+      "mpn": "2N3904BU",
+      "quantity": {
+        "e": 4
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/onsemi/2N3904BU?qs=or4AE2qAS%252Bd0Jdpn%2F8ktKg%3D%3D",
+      "notes": "Rev E: Q1. TO-92: 1 E, 2 B, 3 C. Spread leads to 2.54mm pitch without stressing seal Rev E: Q2. TO-92: 1 E, 2 B, 3 C. Spread leads to 2.54mm pitch without stressing seal Rev E: Q3. TO-92: 1 E, 2 B, 3 C. Spread leads to 2.54mm pitch without stressing seal Rev E: Q4. TO-92: 1 E, 2 B, 3 C. Spread leads to 2.54mm pitch without stressing seal ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC018"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "47k",
+      "mpn": "MFR-25FBF52-47K",
+      "quantity": {
+        "e": 4
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/YAGEO/MFR-25FBF52-47K?qs=oAGoVhmvjhwOchl34Oamzw%3D%3D",
+      "notes": "Rev E: R12. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R16. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R20. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R24. Axial metal film 0.25W 1%; form to 10.16mm pitch ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC019"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "4.7k",
+      "mpn": "MFR-25FBF52-4K7",
+      "quantity": {
+        "e": 4
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/YAGEO/MFR-25FBF52-4K7?qs=oAGoVhmvjhyEuU2iU0uA4w%3D%3D",
+      "notes": "Rev E: R13. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R17. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R21. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R25. Axial metal film 0.25W 1%; form to 10.16mm pitch ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC020"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "100k",
+      "mpn": "MFR-25FBF52-100K",
+      "quantity": {
+        "e": 4
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/YAGEO/MFR-25FBF52-100K?qs=oAGoVhmvjhxAqZbyE%2Fs9bg%3D%3D",
+      "notes": "Rev E: R14. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R18. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R22. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R26. Axial metal film 0.25W 1%; form to 10.16mm pitch ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC021"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "CD4050BE",
+      "mpn": "CD4050BE",
+      "quantity": {
+        "e": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Texas-Instruments/CD4050BE?qs=j%2FZo4ajzVJLKLpJvKsajlg%3D%3D",
+      "notes": "Rev E: U2. DIP-16; socketed; NOT inverting ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC022"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "5.1k",
+      "mpn": "MFR-25FBF52-5K1",
+      "quantity": {
+        "e": 2
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/YAGEO/MFR-25FBF52-5K1?qs=oAGoVhmvjhxSFmIFo3hmQQ%3D%3D",
+      "notes": "Rev E: R27. Axial metal film 0.25W 1%; form to 10.16mm pitch Rev E: R28. Axial metal film 0.25W 1%; form to 10.16mm pitch ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC023"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "GREEN POWER",
+      "mpn": "WP934CB/GD",
+      "quantity": {
+        "e": 1,
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Kingbright/WP934CB-GD?qs=9aYSU%252BV%2FLSvfU2AL8NTW3Q%3D%3D",
+      "notes": "Rev E: D3. Green right-angle THT indicator; pad1 cathode; fit AFTER reflow; DigiKey754-1297-ND Rev F: D3. Green right-angle THT indicator; pad1 cathode; fit AFTER reflow; DigiKey754-1297-ND ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC024"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "680R",
+      "mpn": "MFR-25FBF52-680R",
+      "quantity": {
+        "e": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/YAGEO/MFR-25FBF52-680R?qs=oAGoVhmvjhwORlF89toPGA%3D%3D",
+      "notes": "Rev E: R29. Axial metal film 0.25W 1%; form to 10.16mm pitch ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC025"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "5x20mm fuse clip",
+      "mpn": "01110501Z",
+      "quantity": {
+        "e": 2,
+        "f": 2
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Littelfuse/01110501Z?qs=Ql%252B1sS8nYriZVK%2FyEjYMGg%3D%3D",
+      "notes": "Rev E: F1.CLIPS. Install two clips before inserting fuse; not two complete holders Rev F: F1.CLIPS. Install two clips before inserting fuse; not two complete holders ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC026"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "9-way socket",
+      "mpn": "SSW-109-01-T-S",
+      "quantity": {
+        "e": 2,
+        "f": 2
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Samtec/SSW-109-01-T-S?qs=rU5fayqh%252BE3xTV8be5%252BI6g%3D%3D",
+      "notes": "Rev E: M1.SIDE_L M1.SIDE_R. 9-way side strips; 8.51mm housing height; see module fit sheet Rev F: M1.SIDE_L M1.SIDE_R. 9-way side strips; 8.51mm housing height; see module fit sheet ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC027"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "Single socket",
+      "mpn": "SSW-101-01-T-S",
+      "quantity": {
+        "e": 5,
+        "f": 5
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Samtec/SSW-101-01-T-S?qs=rU5fayqh%252BE2KqcuVZzybJQ%3D%3D",
+      "notes": "Rev E: M1.END1 M1.END2 M1.END3 M1.END4 M1.END5. Five individual bodies; 2.41mm dimension along end row and 3.05mm along side rows; do NOT use one 5-way strip Rev F: M1.END1 M1.END2 M1.END3 M1.END4 M1.END5. Five individual bodies; 2.41mm dimension along end row and 3.05mm along side rows; do NOT use one 5-way strip ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC028"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "Module male header stock",
+      "mpn": "392",
+      "quantity": {
+        "e": 1,
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Adafruit/392?qs=GURawfaeGuBPkJS%252B96amuQ%3D%3D",
+      "notes": "Rev E: M1.MALE_HEADERS. Cut 9+9+5 contacts from one strip; align using carrier sockets before soldering; carrier JP1 is a separate part Rev F: M1.MALE_HEADERS. Cut 9+9+5 contacts from one strip; align using carrier sockets before soldering; carrier JP1 is a separate part ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC029"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "2.54mm shunt",
+      "mpn": "881545-2",
+      "quantity": {
+        "e": 1,
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/TE-Connectivity/881545-2?qs=ZDXmSm13592mTLRC39Ye%2Fw%3D%3D",
+      "notes": "Rev E: JP1.SHUNT. FACTORY FIT for normal RUN before closing case; not a customer setting. Disconnect all cables and REMOVE shunt before module USB service; refit after service with power off Rev F: JP1.SHUNT. FACTORY FIT for normal RUN before closing case; not a customer setting. Disconnect all cables and REMOVE shunt before module USB service; refit after service with power off ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC030"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "8-pin DIP socket",
+      "mpn": "1-2199298-2",
+      "quantity": {
+        "e": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/TE-Connectivity/1-2199298-2?qs=fK8dlpkaUMtEKa4wabwOXQ%3D%3D",
+      "notes": "Rev E: U1.SOCKET. Install socket, then TPS2042P; notch agrees with assembly drawing ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC031"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "16-pin DIP socket",
+      "mpn": "1-2199298-4",
+      "quantity": {
+        "e": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/TE-Connectivity/1-2199298-4?qs=fK8dlpkaUMvpL10rY9Abiw%3D%3D",
+      "notes": "Rev E: U2.SOCKET. Install socket, then CD4050BE; notch agrees with assembly drawing ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC032"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "4.7uF",
+      "mpn": "CL31B475KAHNNWE",
+      "quantity": {
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: C1. 4.7uF 25V X7R 1206; nonpolarized ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC033"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "10uF 10V",
+      "mpn": "GRM31CR71E106KA12L",
+      "quantity": {
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: C2. 10uF, 25V, X7R, 1206, 10%; non-polarized. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC034"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "100nF",
+      "mpn": "GRM21BR71H104KA01L",
+      "quantity": {
+        "f": 4
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: C3. 100nF, 50V, X7R, 0805, 10%. Rev F: C4. 100nF, 50V, X7R, 0805, 10%. Rev F: C6. 100nF, 50V, X7R, 0805, 10%. Rev F: C8. 100nF, 50V, X7R, 0805, 10%. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC035"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "TPS2042DR",
+      "mpn": "TPS2042DR",
+      "quantity": {
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: U1. SOIC-8. Active LOW enables pins3/4 grounded; NOT TPS2042B or TPS2052. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC036"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "22R",
+      "mpn": "RC0805FR-0722RL",
+      "quantity": {
+        "f": 4
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: R1. 0805, 1%, 0.125W. No resistor arrays. Rev F: R2. 0805, 1%, 0.125W. No resistor arrays. Rev F: R6. 0805, 1%, 0.125W. No resistor arrays. Rev F: R7. 0805, 1%, 0.125W. No resistor arrays. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC037"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "15k",
+      "mpn": "RC0805FR-0715KL",
+      "quantity": {
+        "f": 4
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: R3. 0805, 1%, 0.125W. No resistor arrays. Rev F: R4. 0805, 1%, 0.125W. No resistor arrays. Rev F: R8. 0805, 1%, 0.125W. No resistor arrays. Rev F: R9. 0805, 1%, 0.125W. No resistor arrays. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC038"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "2.2k",
+      "mpn": "RC0805FR-072K2L",
+      "quantity": {
+        "f": 6
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: R5. 0805, 1%, 0.125W. No resistor arrays. Rev F: R10. 0805, 1%, 0.125W. No resistor arrays. Rev F: R11. 0805, 1%, 0.125W. No resistor arrays. Rev F: R15. 0805, 1%, 0.125W. No resistor arrays. Rev F: R19. 0805, 1%, 0.125W. No resistor arrays. Rev F: R23. 0805, 1%, 0.125W. No resistor arrays. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC039"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "220uF 10V",
+      "mpn": "EEE-FK1A221P",
+      "quantity": {
+        "f": 2
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: C5. 8mm diameter SMD electrolytic. Pad1 positive; stripe marks negative. 10V, 20%. Rev F: C7. 8mm diameter SMD electrolytic. Pad1 positive; stripe marks negative. 10V, 20%. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC040"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "RED FAULT",
+      "mpn": "APT2012EC",
+      "quantity": {
+        "f": 2
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: D1. Red 0805 LED; pad1 cathode, pad2 anode. Rev F: D2. Red 0805 LED; pad1 cathode, pad2 anode. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC041"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "MMBT3904LT1G",
+      "mpn": "MMBT3904LT1G",
+      "quantity": {
+        "f": 4
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: Q1. SOT-23 pin1 BASE, pin2 EMITTER, pin3 COLLECTOR; differs from baseline TO-92 E/B/C. Rev F: Q2. SOT-23 pin1 BASE, pin2 EMITTER, pin3 COLLECTOR; differs from baseline TO-92 E/B/C. Rev F: Q3. SOT-23 pin1 BASE, pin2 EMITTER, pin3 COLLECTOR; differs from baseline TO-92 E/B/C. Rev F: Q4. SOT-23 pin1 BASE, pin2 EMITTER, pin3 COLLECTOR; differs from baseline TO-92 E/B/C. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC042"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "47k",
+      "mpn": "RC0805FR-0747KL",
+      "quantity": {
+        "f": 4
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: R12. 0805, 1%, 0.125W. No resistor arrays. Rev F: R16. 0805, 1%, 0.125W. No resistor arrays. Rev F: R20. 0805, 1%, 0.125W. No resistor arrays. Rev F: R24. 0805, 1%, 0.125W. No resistor arrays. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC043"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "4.7k",
+      "mpn": "RC0805FR-074K7L",
+      "quantity": {
+        "f": 4
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: R13. 0805, 1%, 0.125W. No resistor arrays. Rev F: R17. 0805, 1%, 0.125W. No resistor arrays. Rev F: R21. 0805, 1%, 0.125W. No resistor arrays. Rev F: R25. 0805, 1%, 0.125W. No resistor arrays. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC044"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "100k",
+      "mpn": "RC0805FR-07100KL",
+      "quantity": {
+        "f": 4
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: R14. 0805, 1%, 0.125W. No resistor arrays. Rev F: R18. 0805, 1%, 0.125W. No resistor arrays. Rev F: R22. 0805, 1%, 0.125W. No resistor arrays. Rev F: R26. 0805, 1%, 0.125W. No resistor arrays. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC045"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "CD4050BDR",
+      "mpn": "CD4050BDR",
+      "quantity": {
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: U2. Narrow SOIC-16 D package, NOT wide DW. VCC pin1=3V3; GND pin8; non-inverting. ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC046"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "5.1k",
+      "mpn": "RC0805FR-075K1L",
+      "quantity": {
+        "f": 2
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: R27. 5.1k 1% 0805 Rev F: R28. 5.1k 1% 0805 ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC047"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "680R",
+      "mpn": "RC0805FR-07680RL",
+      "quantity": {
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev F: R29. 680ohm1%0805 ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC048"
+    },
+    {
+      "supplier": "Mouser",
+      "part": "Six-pin mini-DIN receptacle post2022-03-03 footprint only",
+      "mpn": "MD-60S",
+      "quantity": {
+        "g": 1
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/en/ProductDetail/Same-Sky/MD-60S?qs=WyjlAZoYn539F2eKrstORQ%3D%3D",
+      "notes": "Rev G: J1. Top side opening toward short edge ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC049"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "1x4 2.54mm male header",
+      "mpn": "TSW-104-07-T-S",
+      "quantity": {
+        "g": 2
+      },
+      "unit": "each",
+      "assembly": "Carrier / breakout components",
+      "status": "Prototype only",
+      "url": "",
+      "notes": "Rev G: J2 J3. UNDERSIDE long pins point down into breadboard ",
+      "alternative": "",
+      "evidence": "Existing project BOM; sourcing evidence is from October 2026 and has not been refreshed. Supplier stock and exact fit require confirmation.",
+      "id": "LC050"
+    },
+    {
+      "supplier": "PCBWay",
+      "part": "Rev E carrier bare PCB",
+      "mpn": "Custom PCB",
+      "quantity": {
+        "e": 1
+      },
+      "unit": "each",
+      "assembly": "PCB fabrication",
+      "status": "Prototype only",
+      "url": "archive-boards.html#rev-e",
+      "notes": "Download this board\u2019s separate Gerber/drill ZIP. Review prototype qualification notes first; no manufacturing order has been placed.",
+      "alternative": "",
+      "evidence": "Saved project CAD export",
+      "id": "LC051"
+    },
+    {
+      "supplier": "PCBWay",
+      "part": "Rev F carrier bare PCB",
+      "mpn": "Custom PCB",
+      "quantity": {
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "PCB fabrication",
+      "status": "Prototype only",
+      "url": "archive-boards.html#rev-f",
+      "notes": "Download this board\u2019s separate Gerber/drill ZIP. Review prototype qualification notes first; no manufacturing order has been placed.",
+      "alternative": "",
+      "evidence": "Saved project CAD export",
+      "id": "LC052"
+    },
+    {
+      "supplier": "PCBWay",
+      "part": "Rev G passive PS/2 breakout bare PCB",
+      "mpn": "Custom PCB",
+      "quantity": {
+        "g": 1
+      },
+      "unit": "each",
+      "assembly": "PCB fabrication",
+      "status": "Prototype only",
+      "url": "archive-boards.html#rev-g",
+      "notes": "Download this board\u2019s separate Gerber/drill ZIP. Review prototype qualification notes first; no manufacturing order has been placed.",
+      "alternative": "",
+      "evidence": "Saved project CAD export",
+      "id": "LC053"
+    },
+    {
+      "supplier": "Print at home",
+      "part": "Lower enclosure",
+      "mpn": "Enclosure A.1",
+      "quantity": {
+        "enclosure": 1
+      },
+      "unit": "each",
+      "assembly": "Shared E/F ABS enclosure",
+      "status": "Prototype only",
+      "url": "downloads/enclosure-print/BASE_print.stl",
+      "notes": "Unfilled ABS, 0.4mm nozzle, 0.16mm nominal layer height. Print and fit-test the coupons before the enclosure.",
+      "alternative": "",
+      "evidence": "Project enclosure print instructions",
+      "id": "LC054"
+    },
+    {
+      "supplier": "Print at home",
+      "part": "Upper enclosure",
+      "mpn": "Enclosure A.1",
+      "quantity": {
+        "enclosure": 1
+      },
+      "unit": "each",
+      "assembly": "Shared E/F ABS enclosure",
+      "status": "Prototype only",
+      "url": "downloads/enclosure-print/LID_print.stl",
+      "notes": "Unfilled ABS, 0.4mm nozzle, 0.16mm nominal layer height. Print and fit-test the coupons before the enclosure.",
+      "alternative": "",
+      "evidence": "Project enclosure print instructions",
+      "id": "LC055"
+    },
+    {
+      "supplier": "Print at home",
+      "part": "Snap coupon base",
+      "mpn": "Enclosure A.1",
+      "quantity": {
+        "enclosure": 1
+      },
+      "unit": "each",
+      "assembly": "Shared E/F ABS enclosure",
+      "status": "Prototype only",
+      "url": "downloads/enclosure-print/SNAP_COUPON_BASE.stl",
+      "notes": "Unfilled ABS, 0.4mm nozzle, 0.16mm nominal layer height. Print and fit-test the coupons before the enclosure.",
+      "alternative": "",
+      "evidence": "Project enclosure print instructions",
+      "id": "LC056"
+    },
+    {
+      "supplier": "Print at home",
+      "part": "Snap coupon lid",
+      "mpn": "Enclosure A.1",
+      "quantity": {
+        "enclosure": 1
+      },
+      "unit": "each",
+      "assembly": "Shared E/F ABS enclosure",
+      "status": "Prototype only",
+      "url": "downloads/enclosure-print/SNAP_COUPON_LID.stl",
+      "notes": "Unfilled ABS, 0.4mm nozzle, 0.16mm nominal layer height. Print and fit-test the coupons before the enclosure.",
+      "alternative": "",
+      "evidence": "Project enclosure print instructions",
+      "id": "LC057"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "Straight-through PS/2 male-to-male cable",
+      "mpn": "Select exact part",
+      "quantity": {
+        "e": 2,
+        "f": 2
+      },
+      "unit": "each",
+      "assembly": "External accessories",
+      "status": "Unselected",
+      "url": "",
+      "notes": "Six-pin mini-DIN; verify continuity and plug clearance.",
+      "alternative": "",
+      "evidence": "Existing project power and cable requirements",
+      "id": "LC058"
+    },
+    {
+      "supplier": "Supplier selection pending",
+      "part": "Dedicated regulated 5 V USB-C source and cable",
+      "mpn": "Select exact part",
+      "quantity": {
+        "e": 1,
+        "f": 1
+      },
+      "unit": "each",
+      "assembly": "External accessories",
+      "status": "Unselected",
+      "url": "",
+      "notes": "Project requires a qualified source advertising 5 V / 3 A; no 9 V or 12 V. Module power behavior still needs bench validation.",
+      "alternative": "",
+      "evidence": "Existing project power and cable requirements",
+      "id": "LC059"
+    },
+    {
+      "supplier": "Home electronics supplies",
+      "part": "Rev G breadboard and wiring supplies",
+      "mpn": "See staged parts list",
+      "quantity": {},
+      "unit": "See home-build guide",
+      "assembly": "Home breadboard",
+      "status": "Prototype only",
+      "url": "archive-guides.html#home",
+      "notes": "Keyboard-first and full builds have different stage quantities. Use the linked parts/wiring tables; this summary does not add a second carrier board.",
+      "alternative": "",
+      "evidence": "Rev G staged home-build documents",
+      "id": "LC060"
+    },
+    {
+      "id": "LC-H-INV",
+      "supplier": "Mouser",
+      "part": "TN0702N3-G",
+      "mpn": "TN0702N3-G",
+      "quantity": {
+        "h": 2
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=TN0702N3-G",
+      "notes": "Q3 Q103. Enable inverter: source GND, gate MCU_USB_EN with10k pulldown, drain /EN with10k5V_FUSED pullup. No5V MCU backfeed. Mouser 689-TN0702N3-G",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
+    }
+  ]
+}

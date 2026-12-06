@@ -1,0 +1,580 @@
+{
+  "project": "Link Commander",
+  "domain": "link.roddy.world",
+  "intro": "Historical Link Commander prototypes, revisions D\u2013I. Select a board to inspect its archived drawings and downloads.",
+  "sourceCommit": "acaffa59ced709a2c3e67e30161821e2651de80b",
+  "boards": [
+    {
+      "id": "rev-h",
+      "title": "Rev H \u00b7 Dual through-hole \u00b7 ARCHIVE",
+      "status": "Archived prototype",
+      "fabrication": "archive",
+      "note": "Historical files for this revision. Four R2 mm corners, 14 dedicated test pads and seven cut links. Functional and physical qualification is pending.",
+      "model": "pcb/rev-h",
+      "previews": [
+        {
+          "label": "Assembled board",
+          "url": "review/rev-h/board.webp"
+        },
+        {
+          "label": "Schematic",
+          "url": "boards/rev-h/schematic/link-commander.svg"
+        },
+        {
+          "label": "PCB front",
+          "url": "boards/rev-h/front.svg"
+        },
+        {
+          "label": "PCB back",
+          "url": "boards/rev-h/back.svg"
+        },
+        {
+          "label": "Plastic shell",
+          "url": "review/rev-h/shell.webp"
+        }
+      ],
+      "files": [
+        {
+          "label": "Complete KiCad project + local libraries",
+          "url": "review/rev-h/rev-h-KICAD.zip",
+          "type": "source"
+        },
+        {
+          "label": "KiCad PCB",
+          "url": "review/rev-h/link-commander.kicad_pcb",
+          "type": "source"
+        },
+        {
+          "label": "KiCad schematic",
+          "url": "review/rev-h/link-commander.kicad_sch",
+          "type": "source"
+        },
+        {
+          "label": "Schematic PDF",
+          "url": "review/rev-h/schematic.pdf",
+          "type": "preview"
+        },
+        {
+          "label": "Bare-PCB first-article Gerbers and drills",
+          "url": "review/rev-h/rev-h-bare-pcb-review.zip",
+          "type": "fabrication"
+        },
+        {
+          "label": "Mouser component BOM",
+          "url": "review/rev-h/BOM-MOUSER.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Pin map",
+          "url": "review/rev-h/PIN-MAP.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Board instructions",
+          "url": "review/rev-h/README.md",
+          "type": "reference"
+        },
+        {
+          "label": "DRC report",
+          "url": "review/rev-h/drc.txt",
+          "type": "reference"
+        },
+        {
+          "label": "ERC report",
+          "url": "review/rev-h/erc.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Canonical/netlist audit",
+          "url": "review/rev-h/netlist-audit.json",
+          "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "review/rev-h/READ_BEFORE_ORDERING.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "review/rev-h/SHA256SUMS.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Rework and probe guide",
+          "type": "reference",
+          "url": "review/rev-h/rework.html"
+        },
+        {
+          "label": "Test access by net",
+          "type": "reference",
+          "url": "review/rev-h/TEST-ACCESS.csv"
+        }
+      ],
+      "sourceCommit": "1a7b10b8ed283a454dd5e53a549ecd4b06dbe838",
+      "sourceSha256": "caa2011ac6b09fe5255a4633b2859b2a6363acdc05a4d408fb6d84a951881612"
+    },
+    {
+      "id": "rev-i",
+      "title": "Rev I \u00b7 Compact dongle \u00b7 ARCHIVE",
+      "status": "Archived prototype",
+      "fabrication": "archive",
+      "note": "Historical files for this revision. Four R1 mm corners. C13 and J3 are underneath. Functional and physical qualification is pending.",
+      "model": "pcb/rev-i",
+      "previews": [
+        {
+          "label": "Assembled board",
+          "url": "review/rev-i/board.webp"
+        },
+        {
+          "label": "Schematic",
+          "url": "boards/rev-i/schematic/link-commander.svg"
+        },
+        {
+          "label": "PCB front",
+          "url": "boards/rev-i/front.svg"
+        },
+        {
+          "label": "PCB back",
+          "url": "boards/rev-i/back.svg"
+        },
+        {
+          "label": "Plastic shell",
+          "url": "review/rev-i/shell.webp"
+        }
+      ],
+      "files": [
+        {
+          "label": "Complete KiCad project + local libraries",
+          "url": "review/rev-i/rev-i-KICAD.zip",
+          "type": "source"
+        },
+        {
+          "label": "KiCad PCB",
+          "url": "review/rev-i/link-commander.kicad_pcb",
+          "type": "source"
+        },
+        {
+          "label": "KiCad schematic",
+          "url": "review/rev-i/link-commander.kicad_sch",
+          "type": "source"
+        },
+        {
+          "label": "Schematic PDF",
+          "url": "review/rev-i/schematic.pdf",
+          "type": "preview"
+        },
+        {
+          "label": "Bare-PCB first-article Gerbers and drills",
+          "url": "review/rev-i/rev-i-bare-pcb-review.zip",
+          "type": "fabrication"
+        },
+        {
+          "label": "Mouser component BOM",
+          "url": "review/rev-i/BOM-MOUSER.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Pin map",
+          "url": "review/rev-i/PIN-MAP.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Board instructions",
+          "url": "review/rev-i/README.md",
+          "type": "reference"
+        },
+        {
+          "label": "DRC report",
+          "url": "review/rev-i/drc.txt",
+          "type": "reference"
+        },
+        {
+          "label": "ERC report",
+          "url": "review/rev-i/erc.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Canonical/netlist audit",
+          "url": "review/rev-i/netlist-audit.json",
+          "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "review/rev-i/READ_BEFORE_ORDERING.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "review/rev-i/SHA256SUMS.txt",
+          "type": "reference"
+        }
+      ],
+      "sourceCommit": "1a7b10b8ed283a454dd5e53a549ecd4b06dbe838",
+      "sourceSha256": "e5bca0ae5c697e866383b5739597b6d6ce5c5702955eee704cf7cb0ebb7c3258"
+    },
+    {
+      "id": "rev-e",
+      "title": "Rev E \u00b7 PS/2 Through-Hole \u00b7 ARCHIVE",
+      "status": "Archived prototype",
+      "fabrication": "archive",
+      "note": "Historical files for this revision. Archived for reference. The DIN socket footprint has mirrored pin numbering. Do not order this revision or connect it to an X16 as drawn. Earlier design, superseded by H/I. Routed hardware prototype. Working USB-to-PS/2 bridge firmware and physical validation remain outstanding. Check exact RP2040 module, connector fit and power requirements before fabrication.",
+      "model": "pcb/rev-e",
+      "previews": [
+        {
+          "label": "Schematic",
+          "url": "boards/rev-e/schematic/link-commander.svg"
+        },
+        {
+          "label": "PCB front",
+          "url": "boards/rev-e/front.svg"
+        },
+        {
+          "label": "PCB back",
+          "url": "boards/rev-e/back.svg"
+        }
+      ],
+      "files": [
+        {
+          "label": "Complete KiCad project + local libraries",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/rev-e-KICAD.zip",
+          "type": "source"
+        },
+        {
+          "label": "KiCad PCB",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/kicad/link-commander.kicad_pcb",
+          "type": "source"
+        },
+        {
+          "label": "KiCad schematic",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/kicad/link-commander.kicad_sch",
+          "type": "source"
+        },
+        {
+          "label": "Schematic PDF",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/schematic.pdf",
+          "type": "preview"
+        },
+        {
+          "label": "Archived Gerbers and drills \u00b7 reference only",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/rev-e-PCBWAY-GERBERS.zip",
+          "type": "fabrication"
+        },
+        {
+          "label": "Board BOM",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/documents/BOM_PER_BOARD.csv",
+          "type": "reference"
+        },
+        {
+          "label": "PCBWay assembly BOM",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/documents/BOM_PCBWAY.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Assembly drawing \u00b7 1:1",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/documents/ASSEMBLY_1_TO_1.pdf",
+          "type": "reference"
+        },
+        {
+          "label": "Physical fit worksheet",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/documents/FIT_CHECK_1_TO_1.pdf",
+          "type": "reference"
+        },
+        {
+          "label": "DRC report",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/documents/pcb-drc-current.txt",
+          "type": "reference"
+        },
+        {
+          "label": "ERC report",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/documents/schematic-erc.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Design checks",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/documents/design-checks.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/READ_BEFORE_ORDER.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/SHA256SUMS.txt",
+          "type": "reference"
+        }
+      ],
+      "sourceCommit": "acaffa59ced709a2c3e67e30161821e2651de80b",
+      "sourceSha256": "2817e7b2ddb2f9eae00a6d007b79d2daeccdd91bd1a383b49303ddf837f0198d"
+    },
+    {
+      "id": "rev-f",
+      "title": "Rev F \u00b7 PS/2 SMT \u00b7 ARCHIVE",
+      "status": "Archived prototype",
+      "fabrication": "archive",
+      "note": "Historical files for this revision. Archived for reference. The DIN socket footprint has mirrored pin numbering. Do not order this revision or connect it to an X16 as drawn. Earlier design, superseded by H/I. Routed hardware prototype. Working USB-to-PS/2 bridge firmware and physical validation remain outstanding. Check exact RP2040 module, connector fit and power requirements before fabrication.",
+      "model": "pcb/rev-f",
+      "previews": [
+        {
+          "label": "Schematic",
+          "url": "boards/rev-f/schematic/link-commander.svg"
+        },
+        {
+          "label": "PCB front",
+          "url": "boards/rev-f/front.svg"
+        },
+        {
+          "label": "PCB back",
+          "url": "boards/rev-f/back.svg"
+        }
+      ],
+      "files": [
+        {
+          "label": "Complete KiCad project + local libraries",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/rev-f-KICAD.zip",
+          "type": "source"
+        },
+        {
+          "label": "KiCad PCB",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/kicad/link-commander.kicad_pcb",
+          "type": "source"
+        },
+        {
+          "label": "KiCad schematic",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/kicad/link-commander.kicad_sch",
+          "type": "source"
+        },
+        {
+          "label": "Schematic PDF",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/schematic.pdf",
+          "type": "preview"
+        },
+        {
+          "label": "Archived Gerbers and drills \u00b7 reference only",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/rev-f-PCBWAY-GERBERS.zip",
+          "type": "fabrication"
+        },
+        {
+          "label": "Board BOM",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/documents/BOM_PER_BOARD.csv",
+          "type": "reference"
+        },
+        {
+          "label": "PCBWay assembly BOM",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/documents/BOM_PCBWAY.csv",
+          "type": "reference"
+        },
+        {
+          "label": "SMT placement CSV",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/documents/CPL_TOP.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Assembly drawing \u00b7 1:1",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/documents/ASSEMBLY_1_TO_1.pdf",
+          "type": "reference"
+        },
+        {
+          "label": "Physical fit worksheet",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/documents/FIT_CHECK_1_TO_1.pdf",
+          "type": "reference"
+        },
+        {
+          "label": "DRC report",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/documents/pcb-drc-current.txt",
+          "type": "reference"
+        },
+        {
+          "label": "ERC report",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/documents/schematic-erc.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Design checks",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/documents/design-checks.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/READ_BEFORE_ORDER.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/SHA256SUMS.txt",
+          "type": "reference"
+        }
+      ],
+      "sourceCommit": "acaffa59ced709a2c3e67e30161821e2651de80b",
+      "sourceSha256": "6a75a3b899bd50989e0f3a1c0eaa53742cffd5a1e426c767a4eea88a482f98ae"
+    },
+    {
+      "id": "rev-g",
+      "title": "Rev G \u00b7 PS/2 breakout \u00b7 ARCHIVE",
+      "status": "Archived prototype",
+      "fabrication": "archive",
+      "note": "Historical files for this revision. Archived for reference. The DIN socket footprint has mirrored pin numbering. Do not order this revision or connect it to an X16 as drawn. Earlier design, superseded by H/I. This 20 \u00d7 30 mm board is the passive PS/2 breakout only. The home breadboard wiring uses the Rev E circuit; no separate full-size G carrier is implied. Verify actual breadboard fit.",
+      "model": "pcb/rev-g",
+      "previews": [
+        {
+          "label": "Schematic",
+          "url": "boards/rev-g/schematic/ps2-breakout.svg"
+        },
+        {
+          "label": "PCB front",
+          "url": "boards/rev-g/front.svg"
+        },
+        {
+          "label": "PCB back",
+          "url": "boards/rev-g/back.svg"
+        }
+      ],
+      "files": [
+        {
+          "label": "Complete KiCad project + local libraries",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-g/rev-g-KICAD.zip",
+          "type": "source"
+        },
+        {
+          "label": "KiCad PCB",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-g/kicad/ps2-breakout.kicad_pcb",
+          "type": "source"
+        },
+        {
+          "label": "KiCad schematic",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-g/kicad/ps2-breakout.kicad_sch",
+          "type": "source"
+        },
+        {
+          "label": "Schematic PDF",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-g/schematic.pdf",
+          "type": "preview"
+        },
+        {
+          "label": "Archived Gerbers and drills \u00b7 reference only",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-g/rev-g-PCBWAY-GERBERS.zip",
+          "type": "fabrication"
+        },
+        {
+          "label": "Board BOM",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-g/documents/BOM.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Assembly drawing \u00b7 1:1",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-g/documents/ASSEMBLY_1_TO_1.pdf",
+          "type": "reference"
+        },
+        {
+          "label": "DRC report",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-g/documents/pcb-drc-current.txt",
+          "type": "reference"
+        },
+        {
+          "label": "ERC report",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-g/documents/schematic-erc.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Design checks",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-g/documents/design-checks.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-g/READ_BEFORE_ORDER.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-g/SHA256SUMS.txt",
+          "type": "reference"
+        }
+      ],
+      "sourceCommit": "acaffa59ced709a2c3e67e30161821e2651de80b",
+      "sourceSha256": "9301647ec7f272add0496fcc34503fe249ee14a720fc1da0b5d421521e661302"
+    },
+    {
+      "id": "rev-d",
+      "title": "Rev D \u00b7 DIN baseline \u00b7 ARCHIVE",
+      "status": "Archived prototype",
+      "fabrication": "archive",
+      "note": "Historical files for this revision. Archived for reference. The DIN socket footprint has mirrored pin numbering. Do not order this revision or connect it to an X16 as drawn. Earlier design, superseded by H/I. Preserved historical seven-pin DIN baseline. Its cable pinout and enclosure differ from E/F. Reference exports only; not a current product release.",
+      "model": "pcb/rev-d",
+      "previews": [
+        {
+          "label": "Schematic",
+          "url": "boards/rev-d/schematic/link-commander.svg"
+        },
+        {
+          "label": "PCB front",
+          "url": "boards/rev-d/front.svg"
+        },
+        {
+          "label": "PCB back",
+          "url": "boards/rev-d/back.svg"
+        }
+      ],
+      "files": [
+        {
+          "label": "Complete KiCad project + local libraries",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-d/rev-d-KICAD.zip",
+          "type": "source"
+        },
+        {
+          "label": "KiCad PCB",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-d/kicad/link-commander.kicad_pcb",
+          "type": "source"
+        },
+        {
+          "label": "KiCad schematic",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-d/kicad/link-commander.kicad_sch",
+          "type": "source"
+        },
+        {
+          "label": "Schematic PDF",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-d/schematic.pdf",
+          "type": "preview"
+        },
+        {
+          "label": "Archived Gerbers and drills \u00b7 reference only",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-d/rev-d-REFERENCE-NOT-FOR-ORDER.zip",
+          "type": "fabrication"
+        },
+        {
+          "label": "Board BOM",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-d/documents/bom.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Assembly drawing \u00b7 1:1",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-d/documents/ASSEMBLY_1_TO_1.pdf",
+          "type": "reference"
+        },
+        {
+          "label": "DRC report",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-d/documents/pcb-drc-current.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Design checks",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-d/documents/design-checks.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-d/READ_BEFORE_ORDER.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-d/SHA256SUMS.txt",
+          "type": "reference"
+        }
+      ],
+      "sourceCommit": "acaffa59ced709a2c3e67e30161821e2651de80b",
+      "sourceSha256": "ee625e02938ebf3fed45e2623ad0703d83069b7ff99910ccdc86131816c78676"
+    }
+  ]
+}

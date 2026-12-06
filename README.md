@@ -4,7 +4,7 @@ Website: https://disk.roddy.world/
 
 The home page links to Classic TV, Cyber Disk, Kestrel Pocket, Commander X16 Wedge, Link Commander and Keychain Kreatures. Existing Cyber Disk inspector query links still resolve to their models.
 
-The Link Commander preview uses the public engineering inspector and assets from `lionsarmor/link-commander-site` at commit `3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d`. The model data and board drawings are served locally. The [final order checks](site/link-commander/final-checks.html) cover Rev H and Rev I. Each review directory serves the checked KiCad project, purchasing BOM, pin map, and a bare-board ZIP whose contents match the engineering fabrication manifest. The two current boards are on hold pending the electrical revisions in the audit. D–G are archived references.
+Link Commander opens on the hand-solderable Rev J SMT dongle. The 3D inspector, board drawings, CAD reports, BOM and assembly RFQ all derive from the Rev J project. Revisions D–I are preserved in the [revision archive](site/link-commander/archive-boards.html).
 
 Keychain Kreatures uses the Shell B assembly meshes and print package. The Kestrel Carrier A3 inspector includes isolated reader, hub and Mars adapter views and links to the separate Management A2 board study.
 

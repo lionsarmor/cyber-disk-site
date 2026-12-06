@@ -1,0 +1,14 @@
+References,Quantity,Value,Manufacturer,Manufacturer part number,Mouser number,Mouser search,Assembly,Notes
+U1,1,PIC32MX270F256B-50I/SO,Microchip,PIC32MX270F256B-50I/SO,579-32MX270F256B5ISO,https://www.mouser.com/c/?q=PIC32MX270F256B-50I%2FSO,SMT,SOIC-W 28 leads. Clock initially at 40 MHz. Program via J3.
+U2,1,MCP1700T-3302E/TT,Microchip,MCP1700T-3302E/TT,579-MCP1700T3302E/TT,https://www.mouser.com/c/?q=MCP1700T-3302E%2FTT,SMT,SOT23: pin1 GND pin2 VOUT pin3 VIN. Verify exact package ordering.
+U3,1,TPS2051BDBVR,Texas Instruments,TPS2051BDBVR,595-TPS2051BDBVR,https://www.mouser.com/c/?q=TPS2051BDBVR,SMT,TPS2051B DBV per TI Table5-1:1OUT2GND3OC4EN5IN. Active HIGH enable. Not DIP pinout.
+Q1 Q2,2,BSS138,onsemi,BSS138,512-BSS138,https://www.mouser.com/c/?q=BSS138,SMT,SOT23:1gate2source3drain. Source to low-voltage MCU; drain to PS/2. Not TN0702 pin numbering.
+J1,1,USB RECEIVER,Molex,67643-0910,538-67643-0910,https://www.mouser.com/c/?q=67643-0910,Through-hole connector,All contacts and retention tabs through-hole.
+F1,1,250mA fast,Littelfuse,0466.250NR,576-0466.250NR,https://www.mouser.com/c/?q=0466.250NR,SMT,1206 one-time fuse. Verify loaded voltage drop and inrush withstand.
+R1 R2 R4 R5,4,10k,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,https://www.mouser.com/c/?q=RC0805FR-0710KL,SMT,"0805, 1%."
+C1 C2,2,2.2uF 25V X7R,KEMET,C0805C225K3RACTU,80-C0805C225K3R,https://www.mouser.com/c/?q=C0805C225K3RACTU,SMT,Top-side 0805.
+C3 C4 C5 C10 C13,5,100nF 50V X7R,KEMET,C0805C104K5RACTU,80-C0805C104K5R,https://www.mouser.com/c/?q=C0805C104K5RACTU,SMT,Top-side 0805.
+C6,1,10uF 25V X7R VCAP,Murata,GRM31CR71E106KA12K,81-GRM31CR71E106KA2K,https://www.mouser.com/c/?q=GRM31CR71E106KA12K,SMT,Verify effective capacitance at VCAP including bias and tolerance.
+C7,1,150uF10V,Panasonic,EEE-FK1A151P,667-EEE-FK1A151P,https://www.mouser.com/c/?q=EEE-FK1A151P,SMT,"150uF10V SMD6.3diameter5.8height, USB switch output. Minimum120uF at -20%."
+Y1,1,8MHz CL18pF,Abracon,ABLS-8.000MHZ-B4-T,815-ABLS-8.0M-T,https://www.mouser.com/c/?q=ABLS-8.000MHZ-B4-T,SMT,"Two leads, parallel resonant 8 MHz. Confirm startup and load on first article."
+C11 C12,2,27pF C0G,KEMET,C0805C270J5GACTU,80-C0805C270J5G,https://www.mouser.com/c/?q=C0805C270J5GACTU,SMT,Top-side 0805. C11/C12 assume 4.5 pF parasitics.

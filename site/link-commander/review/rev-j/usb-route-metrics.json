@@ -1,0 +1,19 @@
+{
+  "routes": {
+    "USB_DM": {
+      "length_mm": 10.72,
+      "vias": 0,
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "USB_DP": {
+      "length_mm": 14.773,
+      "vias": 0,
+      "layers": [
+        "F.Cu"
+      ]
+    }
+  },
+  "limitation": "Inventory only; uncontrolled2-layer geometry. Verify USB return paths and actual low/full-speed waveforms on prototypes."
+}
