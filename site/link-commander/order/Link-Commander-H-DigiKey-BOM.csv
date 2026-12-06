@@ -1,0 +1,15 @@
+DigiKey Part Number,Manufacturer Part Number,Manufacturer,Value or description,Reference designators,Quantity per board,Quantity for 5 boards,Fit,Assembly,Supplier URL,Purchasing notes
+PIC32MX270F256B-I/SP-ND,PIC32MX270F256B-I/SP,Microchip,PIC32MX270F256B-I/SP,U1 U101,2,10,Required,Through-hole,https://www.digikey.com/en/products/detail/microchip-technology/PIC32MX270F256B-I-SP/4902630,
+MCP1700-3302E/TO-ND,MCP1700-3302E/TO,Microchip,MCP1700-3302E/TO,U2 U102,2,10,Required,Through-hole,https://www.digikey.com/en/products/detail/microchip-technology/MCP1700-3302E-TO/652680,
+296-2570-5-ND,TPS2041P,Texas Instruments,TPS2041P,U3 U103,2,10,Required,Through-hole,https://www.digikey.com/en/products/detail/texas-instruments/TPS2041P/306443,10 required. Confirm availability in tens before ordering. Direct DigiKey pricing starts at 300. Check Mouser for the identical DIP part.
+TN0702N3-G-ND,TN0702N3-G,Microchip,TN0702N3-G,Q1 Q2 Q101 Q102 Q3 Q103,6,30,Required,Through-hole,https://www.digikey.com/en/products/detail/microchip-technology/TN0702N3-G/4902376,
+WM4993-ND,67643-0910,Molex,USB RECEIVER,J1 J101,2,10,Required,Through-hole,https://www.digikey.com/en/products/detail/molex/0676430910/917619,
+F2309-ND,0251.250MXL,Littelfuse,250mA FAST,F1 F101,2,10,Required,Through-hole,https://www.digikey.com/en/products/detail/littelfuse-inc/0251-250MXL/700699,
+13-MFR-12FRF52-10KCT-ND,MFR-12FRF52-10K,Yageo,10k,R1 R2 R4 R5 R101 R102 R104 R105 R8 R108,10,50,Required,Through-hole,https://www.digikey.com/en/products/detail/yageo/MFR-12FRF52-10K/9133128,
+399-9714-ND,C315C105K3R5TA,KEMET,1uF 25V X7R,C1 C2 C101 C102,4,20,Required,Through-hole,https://www.digikey.com/en/products/detail/kemet/C315C105K3R5TA/3726118,
+399-C315C104K5R5TA-ND,C315C104K5R5TA,KEMET,100nF 50V X7R,C3 C4 C5 C10 C103 C104 C105 C110 C13 C113,10,50,Required,Through-hole,https://www.digikey.com/en/products/detail/kemet/C315C104K5R5TA/12701330,
+445-173156-1-ND,FG16X7R1E106KRT06,TDK,10uF 25V X7R,C6 C106,2,10,Required,Through-hole,https://www.digikey.com/en/products/detail/tdk/FG16X7R1E106KRT06/5802770,
+P14414-ND,EEU-FR1E151,Panasonic,150uF 25V,C7 C107,2,10,Required,Through-hole,https://www.digikey.com/en/products/detail/panasonic-industry/EEU-FR1E151/2433548,
+X1093-ND,ECS-80-18-4X,ECS,8MHz / CL18pF,Y1 Y101,2,10,Required,Through-hole,https://www.digikey.com/en/products/detail/ecs-inc/ECS-80-18-4X/827584,
+399-14074-ND,C315C270J5G5TA,KEMET,27pF C0G,C11 C12 C111 C112,4,20,Required,Through-hole,https://www.digikey.com/en/products/detail/kemet/C315C270J5G5TA/6562485,
+A120353-ND,1-2199298-9,TE Connectivity,28pin socket,U1/U101 socket,2,10,Optional socket,Through-hole,https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-9/5022045,Order 10 if socketing both controllers on five boards. Omit this row for direct soldering.

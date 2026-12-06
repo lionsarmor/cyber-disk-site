@@ -1,0 +1,38 @@
+LINK COMMANDER   |   H / I PROTOTYPE ORDER   |   6 DECEMBER 2026
+
+Extract the download pack. Create two PCBWay jobs. Upload one named PCBWay ZIP per job.
+
+Rev H through-hole dual
+  Upload Link-Commander-H-PCBWay.zip. Five 72 x 70 mm single boards.
+  6/6 mil capability, 0.30 mm minimum drill. Preserve seven exposed cut links.
+  Bare PCB only.
+
+Rev I SMT dongle
+  Upload Link-Commander-I-PCBWay-PCB-and-stencil.zip. Five 20 x 40 mm single boards.
+  5/5 mil capability, 0.25 mm minimum drill. Add ONE frameless manual stencil,
+  0.10 mm thick, Top + Bottom on single stencil. Use F.Paste and B.Paste with
+  their common outline. Arrange both faces side by side, each oriented for printing.
+  Top U1 has 28 peripheral apertures and 9 thermal-pad windows. Bottom has only
+  the two C13 apertures. If asked for a separate stencil file, use
+  Link-Commander-I-stencil.zip for this same stencil.
+
+Both jobs use 2-layer FR-4, 1.6 mm finished thickness, 1 oz copper, green mask,
+white legend and lead-free HASL. Supply bare boards for hand assembly.
+Shipping, taxes and vendor engineering review are separate.
+
+Purchasing
+  Pick ONE supplier CSV for each revision. Map the supplier part number and
+  Quantity for 5 boards into the distributor import. Quantities are exact usage
+  without spares. For H, remove the optional socket row if soldering U1 and U101
+  directly. Five H boards use 250 fitted components plus 10 optional sockets.
+  Five I boards use 115 components. DigiKey direct pricing for H U3/U103 begins
+  at 300. Confirm a source for the ten exact TPS2041P DIP switches before purchase.
+  The kit-hardware CSV lists the leads and printed shells separately. Select one
+  enclosure per dongle. The captured-plug insert still needs a physical fit check.
+
+Source verification
+  Fabrication copper, mask, silk, profile and drill files match the released
+  H/I SHA-256 manifest. The paste layers come from the same Rev I KiCad PCB.
+  The fitted designators and MPNs in each supplier export match the KiCad BOM.
+  CAD checks passed. Assemble and test one board of each design before building
+  the rest. Firmware, host current budget and physical fit need bench validation.

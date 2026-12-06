@@ -1,0 +1,14 @@
+DigiKey Part Number,Manufacturer Part Number,Manufacturer,Value or description,Reference designators,Quantity per board,Quantity for 5 boards,Fit,Assembly,Supplier URL,Purchasing notes
+PIC32MX270F256B-I/ML-ND,PIC32MX270F256B-I/ML,Microchip,PIC32MX270F256B-I/ML,U1,1,5,Required,SMT,https://www.digikey.com/en/products/detail/microchip-technology/PIC32MX270F256B-I-ML/4902628,
+MCP1700T3302ETTCT-ND,MCP1700T-3302E/TT,Microchip,MCP1700T-3302E/TT,U2,1,5,Required,SMT,https://www.digikey.com/en/products/detail/microchip-technology/MCP1700T-3302E-TT/652677,
+296-21265-1-ND,TPS2051BDBVR,Texas Instruments,TPS2051BDBVR,U3,1,5,Required,SMT,https://www.digikey.com/en/products/detail/texas-instruments/TPS2051BDBVR/1219922,
+BSS138CT-ND,BSS138,onsemi,BSS138,Q1 Q2,2,10,Required,SMT,https://www.digikey.com/en/products/detail/BSS138/BSS138CT-ND/244294,
+WM4993-ND,67643-0910,Molex,USB RECEIVER,J1,1,5,Required,Through-hole connector,https://www.digikey.com/en/products/detail/molex/0676430910/917619,
+F2572CT-ND,0451.250MRL,Littelfuse,250mA FAST,F1,1,5,Required,SMT,https://www.digikey.com/en/products/detail/littelfuse-inc/0451-250MRL/700810,
+311-10.0KHRCT-ND,RC0603FR-0710KL,Yageo,10k,R1 R2 R4 R5,4,20,Required,SMT,https://www.digikey.com/en/products/detail/yageo/RC0603FR-0710KL/726880,
+399-C0603C105K3RACTUCT-ND,C0603C105K3RACTU,KEMET,1uF 25V X7R,C1 C2,2,10,Required,SMT,https://www.digikey.com/en/products/detail/kemet/C0603C105K3RACTU/3317410,
+399-C0603C104K5RACTUCT-ND,C0603C104K5RACTU,KEMET,100nF 50V X7R,C3 C4 C5 C10 C13,5,25,Required,SMT,https://www.digikey.com/en/products/detail/kemet/C0603C104K5RACTU/1465623,C13 is on the bottom. The other four are on the top.
+399-C1206C106K3RACTUCT-ND,C1206C106K3RACTU,KEMET,10uF25V X7R VCAP,C6,1,5,Required,SMT,https://www.digikey.com/en/products/detail/kemet/C1206C106K3RACTU/3317648,
+PCE3773CT-ND,EEE-FK1A151P,Panasonic,150uF10V,C7,1,5,Required,SMT,https://www.digikey.com/en/products/detail/panasonic-industry/EEE-FK1A151P/765943,
+50-ECS-80-10-33-CHN-CT-ND,ECS-80-10-33-CHN-TR,ECS,8MHz CL10pF,Y1,1,5,Required,SMT,https://www.digikey.com/en/products/detail/ecs-inc/ECS-80-10-33-CHN-TR/12759418,
+399-C0603C120J5GACTUCT-ND,C0603C120J5GACTU,KEMET,12pF C0G,C11 C12,2,10,Required,SMT,https://www.digikey.com/en/products/detail/kemet/C0603C120J5GACTU/411052,

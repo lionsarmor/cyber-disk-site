@@ -17,7 +17,7 @@
 <main>
 <div class="intro">
 <div><h1>Prototype order checks<span>.</span></h1><p>Link Commander connects USB keyboards and mice to the Commander X16’s PS/2 ports. Both December boards have rounded corners and matched fabrication files.</p></div>
-<div class="decision"><strong>Ready for a bare-board prototype quote</strong><p>Use a separate 2-layer, 1.6 mm FR-4, 1 oz order for each design. Assemble one of each before committing to a batch.</p><a href="first-article.html">First-article test plan →</a></div>
+<div class="decision"><strong>Prototype order pack</strong><p>Five dual boards, five dongles and one two-sided dongle stencil. Unzip the pack and upload each board’s PCBWay ZIP as a separate job.</p><a href="order/Link-Commander-prototype-order-pack.zip" download>Download the complete order pack ↓</a></div>
 </div>
 <div class="revisions">
 <article id="rev-h">
@@ -27,7 +27,7 @@
 <p>One 72 × 70 mm board hosts a keyboard and mouse together. Each controller draws power from its own PS/2 lead. The two channels share ground.</p>
 <h3>Layout and bench access</h3>
 <ul><li>Four 2 mm corner radii. Each channel has local switch-input bypassing and a 10 µF radial ceramic on VCAP.</li><li>Seven normally closed cut links and 14 dedicated test pads. The probe map covers all 46 named nets. Both PS/2 cables have separate DATA and CLOCK links.</li><li>50 fitted through-hole parts. Program through J3 and J103. Two optional DIP sockets ease controller replacement.</li></ul>
-<div class="files"><a href="boards.html#rev-h">Inspect H drawings and board</a><a href="review/rev-h/rev-h-KICAD.zip">KiCad project</a><a href="review/rev-h/rev-h-bare-pcb-review.zip">Bare-board fabrication ZIP</a><a href="review/rev-h/BOM-MOUSER.csv">Purchasing BOM</a><a href="review/rev-h/PIN-MAP.csv">Pin map</a><a href="review/rev-h/SHA256SUMS.txt">File checksums</a><a href="index.html?model=pcb%2Frev-h">Rotate the full-color PCB</a><a href="review/rev-h/underside.webp">Underside detail</a><a href="index.html?model=enclosure%2Fh">Inspect the shell</a><a href="review/rev-h/rework.html">Cut-link guide and probe map</a></div>
+<div class="files"><a href="boards.html#rev-h">Inspect H drawings and board</a><a href="review/rev-h/rev-h-KICAD.zip">KiCad project</a><a href="review/rev-h/rev-h-bare-pcb-review.zip">Bare-board fabrication ZIP</a><a href="order/Link-Commander-H-PCBWay.zip" download>PCBWay upload · five boards</a><a href="order/Link-Commander-H-DigiKey-BOM.csv" download>DigiKey BOM · five boards</a><a href="order/Link-Commander-H-Mouser-BOM.csv" download>Mouser BOM · five boards</a><a href="review/rev-h/PIN-MAP.csv">Pin map</a><a href="review/rev-h/SHA256SUMS.txt">File checksums</a><a href="index.html?model=pcb%2Frev-h">Rotate the full-color PCB</a><a href="review/rev-h/underside.webp">Underside detail</a><a href="index.html?model=enclosure%2Fh">Inspect the shell</a><a href="review/rev-h/rework.html">Cut-link guide and probe map</a></div>
 </section>
 </article>
 <article id="rev-i">
@@ -37,7 +37,7 @@
 <p>One 20 × 40 mm board hosts a keyboard or a mouse. Firmware sets its role. Two devices require two dongles. The shell can use a short lead or a captured plug.</p>
 <h3>Layout and bench access</h3>
 <ul><li>Four 1 mm corner radii. C13 is a 100 nF underside ceramic directly behind the USB power switch.</li><li>23 fitted components. Check underside C13 and the six J3 programming contacts before seating the board in its tray.</li><li>Choose the short-cable shell or inspect the captured-plug concept. Confirm plug and adjacent-port fit with physical samples.</li></ul>
-<div class="files"><a href="boards.html#rev-i">Inspect I drawings and board</a><a href="review/rev-i/rev-i-KICAD.zip">KiCad project</a><a href="review/rev-i/rev-i-bare-pcb-review.zip">Bare-board fabrication ZIP</a><a href="review/rev-i/BOM-MOUSER.csv">Purchasing BOM</a><a href="review/rev-i/PIN-MAP.csv">Pin map</a><a href="review/rev-i/SHA256SUMS.txt">File checksums</a><a href="index.html?model=pcb%2Frev-i">Rotate the full-color PCB</a><a href="review/rev-i/underside.webp">Underside detail</a><a href="index.html?model=enclosure%2Fi">Inspect the shell</a></div>
+<div class="files"><a href="boards.html#rev-i">Inspect I drawings and board</a><a href="review/rev-i/rev-i-KICAD.zip">KiCad project</a><a href="review/rev-i/rev-i-bare-pcb-review.zip">Bare-board fabrication ZIP</a><a href="order/Link-Commander-I-PCBWay-PCB-and-stencil.zip" download>PCBWay upload · five boards + stencil</a><a href="order/Link-Commander-I-stencil.zip" download>Stencil artwork only</a><a href="order/Link-Commander-I-DigiKey-BOM.csv" download>DigiKey BOM · five boards</a><a href="order/Link-Commander-I-Mouser-BOM.csv" download>Mouser BOM · five boards</a><a href="review/rev-i/PIN-MAP.csv">Pin map</a><a href="review/rev-i/SHA256SUMS.txt">File checksums</a><a href="index.html?model=pcb%2Frev-i">Rotate the full-color PCB</a><a href="review/rev-i/underside.webp">Underside detail</a><a href="index.html?model=enclosure%2Fi">Inspect the shell</a></div>
 </section>
 </article>
 </div>

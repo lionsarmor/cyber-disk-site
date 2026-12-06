@@ -1,0 +1,15 @@
+Build option,Item,Per unit,For 5 units,Source or specification
+H dual cable,Rev H bare PCB,1,5,PCBWay Rev H job
+H dual cable,6-pin male mini-DIN cable plug,2,10,Kycon KMDLAX-6P candidate. DigiKey 2092-KMDLAX-6P-ND or Mouser 806-KMDLAX-6P. Verify fit with sample.
+H dual cable,Four-conductor jacketed cable length,2,10,Cut to chosen lead length. Nominal 4 mm jacket OD.
+H dual cable,Internal cable tie,2,10,Size to printed anchor slots and cable jacket.
+H dual cable,Through-hole tray and sliding lid set,1,5,Print one tray and one lid per set.
+I short cable,Rev I bare PCB,1,5,PCBWay Rev I job. Choose ONE enclosure option for each dongle.
+I short cable,6-pin male mini-DIN cable plug,1,5,Kycon KMDLAX-6P candidate. DigiKey 2092-KMDLAX-6P-ND or Mouser 806-KMDLAX-6P. Verify fit with sample.
+I short cable,Four-conductor jacketed cable length,1,5,Cut to chosen lead length. Nominal 4 mm jacket OD.
+I short cable,Internal cable tie,1,5,Size to printed anchor slots and cable jacket.
+I short cable,Dongle cable tray and sliding lid set,1,5,Print one tray and one lid per set.
+I captured plug alternative,Rev I bare PCB,1,5,Same PCB as I short cable.
+I captured plug alternative,6-pin male mini-DIN insert,1,5,Captured-plug concept. Exact fitting insert SKU pending physical fit test.
+I captured plug alternative,Insulated hookup wire length,4,20,"One each for power, ground, data and clock."
+I captured plug alternative,Dongle captured-plug tray and sliding lid set,1,5,Print one matching tray and lid per set.

@@ -1,0 +1,15 @@
+Mouser Part Number,Manufacturer Part Number,Manufacturer,Value or description,Reference designators,Quantity per board,Quantity for 5 boards,Fit,Assembly,Supplier URL,Purchasing notes
+579-32MX270F256BI/SP,PIC32MX270F256B-I/SP,Microchip,PIC32MX270F256B-I/SP,U1 U101,2,10,Required,Through-hole,https://www.mouser.com/c/?q=PIC32MX270F256B-I%2FSP,
+579-MCP1700-3302E/TO,MCP1700-3302E/TO,Microchip,MCP1700-3302E/TO,U2 U102,2,10,Required,Through-hole,https://www.mouser.com/c/?q=MCP1700-3302E%2FTO,
+595-TPS2041P,TPS2041P,Texas Instruments,TPS2041P,U3 U103,2,10,Required,Through-hole,https://www.mouser.com/c/?q=TPS2041P,
+689-TN0702N3-G,TN0702N3-G,Microchip,TN0702N3-G,Q1 Q2 Q101 Q102 Q3 Q103,6,30,Required,Through-hole,https://www.mouser.com/c/?q=TN0702N3-G,
+538-67643-0910,67643-0910,Molex,USB RECEIVER,J1 J101,2,10,Required,Through-hole,https://www.mouser.com/c/?q=67643-0910,
+576-0251.250MXL,0251.250MXL,Littelfuse,250mA FAST,F1 F101,2,10,Required,Through-hole,https://www.mouser.com/c/?q=0251.250MXL,
+603-MFR-12FRF5210K,MFR-12FRF52-10K,Yageo,10k,R1 R2 R4 R5 R101 R102 R104 R105 R8 R108,10,50,Required,Through-hole,https://www.mouser.com/c/?q=MFR-12FRF52-10K,
+80-C315C105K3R,C315C105K3R5TA,KEMET,1uF 25V X7R,C1 C2 C101 C102,4,20,Required,Through-hole,https://www.mouser.com/c/?q=C315C105K3R5TA,
+80-C315C104K5R5TA,C315C104K5R5TA,KEMET,100nF 50V X7R,C3 C4 C5 C10 C103 C104 C105 C110 C13 C113,10,50,Required,Through-hole,https://www.mouser.com/c/?q=C315C104K5R5TA,
+810-FG16X7R1E106KRT6,FG16X7R1E106KRT06,TDK,10uF 25V X7R,C6 C106,2,10,Required,Through-hole,https://www.mouser.com/c/?q=FG16X7R1E106KRT06,
+667-EEU-FR1E151,EEU-FR1E151,Panasonic,150uF 25V,C7 C107,2,10,Required,Through-hole,https://www.mouser.com/c/?q=EEU-FR1E151,
+520-HCU800-18X,ECS-80-18-4X,ECS,8MHz / CL18pF,Y1 Y101,2,10,Required,Through-hole,https://www.mouser.com/c/?q=ECS-80-18-4X,
+80-C315C270J5G,C315C270J5G5TA,KEMET,27pF C0G,C11 C12 C111 C112,4,20,Required,Through-hole,https://www.mouser.com/c/?q=C315C270J5G5TA,
+571-1-2199298-9,1-2199298-9,TE Connectivity,28pin socket,U1/U101 socket,2,10,Optional socket,Through-hole,https://www.mouser.com/c/?q=1-2199298-9,Order 10 if socketing both controllers on five boards. Omit this row for direct soldering.
