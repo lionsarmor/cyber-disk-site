@@ -94,7 +94,8 @@
         }
       ],
       "sourceCommit": "487545dc6908dc3f556e37746d3c22559016254a",
-      "sourceSha256": "84077ed8bf6ec91f2f7a10442fa8f727f9ffa5a20fd56bdb9b98fa8331b881c0"
+      "sourceSha256": "84077ed8bf6ec91f2f7a10442fa8f727f9ffa5a20fd56bdb9b98fa8331b881c0",
+      "finishPreview": "pcb/ab-r5-white-gold"
     },
     {
       "id": "single-r5",
