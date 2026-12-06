@@ -2,7 +2,7 @@
   "project": "Cyber Disk",
   "domain": "disk.roddy.world",
   "intro": "Current prototype files for the single-sided and reversible disks, spring reader and internal controller. Select a board for fabrication files, component lists and first-article checks.",
-  "sourceCommit": "7c4cfc7932392e4a10b556d2b6f884dca3622536",
+  "sourceCommit": "613aee1111a74b185e57334f3b49f9ee9cb8c2c1",
   "boards": [
     {
       "id": "ab-r5",
@@ -367,6 +367,230 @@
       ],
       "sourceCommit": "f6c144fdd94d4893ea3c7970d77b4069aa3f0b44",
       "sourceSha256": "3427c162379a6b4df188fc342e605978f5cd32077102e656c0d4b2bbdb15c594"
+    },
+    {
+      "id": "koi-single",
+      "title": "Twin Koi \u00b7 single-sided",
+      "model": "pcb/koi-single",
+      "status": "Limited-edition prototype \u00b7 first article pending",
+      "note": "One 4 MiB bank and five parts on Face A. Black silkscreen koi on the closed reverse face. White solder mask, black legend and ENIG. Qualify a populated sample in the reader before prize distribution.",
+      "fabrication": "prototype",
+      "separateDrills": true,
+      "edition": "Limited editions",
+      "previews": [
+        {
+          "label": "Face A \u00b7 paired gold koi",
+          "url": "boards/koi-single/face-a.png"
+        },
+        {
+          "label": "Reverse \u00b7 black koi silkscreen",
+          "url": "boards/koi-single/face-b.png"
+        },
+        {
+          "label": "Schematic",
+          "url": "boards/koi-single/schematic/cyber-disk-koi-single.svg"
+        },
+        {
+          "label": "PCB front",
+          "url": "boards/koi-single/front.svg"
+        },
+        {
+          "label": "PCB back",
+          "url": "boards/koi-single/back.svg"
+        }
+      ],
+      "thumbnail": "boards/koi-single/face-a.png",
+      "files": [
+        {
+          "label": "Complete KiCad project + local libraries",
+          "url": "boards/koi-single/koi-single-KICAD.zip",
+          "type": "source"
+        },
+        {
+          "label": "KiCad PCB",
+          "url": "boards/koi-single/kicad/cyber-disk-koi-single.kicad_pcb",
+          "type": "source"
+        },
+        {
+          "label": "KiCad schematic",
+          "url": "boards/koi-single/kicad/cyber-disk-koi-single.kicad_sch",
+          "type": "source"
+        },
+        {
+          "label": "Schematic PDF",
+          "url": "boards/koi-single/schematic.pdf",
+          "type": "preview"
+        },
+        {
+          "label": "Gerbers + drills \u00b7 PCBWay upload",
+          "url": "boards/koi-single/koi-single-PCBWAY-GERBERS.zip",
+          "type": "fabrication"
+        },
+        {
+          "label": "BOM for one disk",
+          "url": "boards/koi-single/documents/BOM.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Top-side placement",
+          "url": "boards/koi-single/documents/placement.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Build and first-disk procedure",
+          "url": "boards/koi-single/documents/README.md",
+          "type": "reference"
+        },
+        {
+          "label": "Fabrication release and audit",
+          "url": "boards/koi-single/documents/release.json",
+          "type": "reference"
+        },
+        {
+          "label": "Electrical rules",
+          "url": "boards/koi-single/documents/erc.json",
+          "type": "reference"
+        },
+        {
+          "label": "PCB rules and schematic parity",
+          "url": "boards/koi-single/documents/drc.json",
+          "type": "reference"
+        },
+        {
+          "label": "Twin Koi fabricator instructions",
+          "url": "boards/koi-single/documents/FABRICATION.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Standard R5 circuit equivalence",
+          "url": "boards/koi-single/documents/electrical-equivalence.json",
+          "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "boards/koi-single/READ_BEFORE_ORDER.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "boards/koi-single/SHA256SUMS.txt",
+          "type": "reference"
+        }
+      ],
+      "sourceCommit": "613aee1111a74b185e57334f3b49f9ee9cb8c2c1",
+      "sourceSha256": "7fe24aaeeecfba2f0f49197d21b413bde39b60fcbbd12d2df5d4aeda5fdf428e"
+    },
+    {
+      "id": "koi-ab",
+      "title": "Twin Koi \u00b7 reversible A/B",
+      "model": "pcb/koi-ab",
+      "status": "Limited-edition prototype \u00b7 first article pending",
+      "note": "Two independent 4 MiB banks. Gold koi on both reader faces and all ten parts on Face A. White solder mask, black legend and ENIG. Qualify a populated sample in the reader before prize distribution.",
+      "fabrication": "prototype",
+      "separateDrills": true,
+      "edition": "Limited editions",
+      "previews": [
+        {
+          "label": "Face A \u00b7 paired gold koi",
+          "url": "boards/koi-ab/face-a.png"
+        },
+        {
+          "label": "Face B \u00b7 gold koi and waves",
+          "url": "boards/koi-ab/face-b.png"
+        },
+        {
+          "label": "Schematic",
+          "url": "boards/koi-ab/schematic/cyber-disk-koi-ab.svg"
+        },
+        {
+          "label": "PCB front",
+          "url": "boards/koi-ab/front.svg"
+        },
+        {
+          "label": "PCB back",
+          "url": "boards/koi-ab/back.svg"
+        }
+      ],
+      "thumbnail": "boards/koi-ab/face-a.png",
+      "files": [
+        {
+          "label": "Complete KiCad project + local libraries",
+          "url": "boards/koi-ab/koi-ab-KICAD.zip",
+          "type": "source"
+        },
+        {
+          "label": "KiCad PCB",
+          "url": "boards/koi-ab/kicad/cyber-disk-koi-ab.kicad_pcb",
+          "type": "source"
+        },
+        {
+          "label": "KiCad schematic",
+          "url": "boards/koi-ab/kicad/cyber-disk-koi-ab.kicad_sch",
+          "type": "source"
+        },
+        {
+          "label": "Schematic PDF",
+          "url": "boards/koi-ab/schematic.pdf",
+          "type": "preview"
+        },
+        {
+          "label": "Gerbers + drills \u00b7 PCBWay upload",
+          "url": "boards/koi-ab/koi-ab-PCBWAY-GERBERS.zip",
+          "type": "fabrication"
+        },
+        {
+          "label": "BOM for one disk",
+          "url": "boards/koi-ab/documents/BOM.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Top-side placement",
+          "url": "boards/koi-ab/documents/placement.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Build and first-disk procedure",
+          "url": "boards/koi-ab/documents/README.md",
+          "type": "reference"
+        },
+        {
+          "label": "Fabrication release and audit",
+          "url": "boards/koi-ab/documents/release.json",
+          "type": "reference"
+        },
+        {
+          "label": "Electrical rules",
+          "url": "boards/koi-ab/documents/erc.json",
+          "type": "reference"
+        },
+        {
+          "label": "PCB rules and schematic parity",
+          "url": "boards/koi-ab/documents/drc.json",
+          "type": "reference"
+        },
+        {
+          "label": "Twin Koi fabricator instructions",
+          "url": "boards/koi-ab/documents/FABRICATION.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Standard R5 circuit equivalence",
+          "url": "boards/koi-ab/documents/electrical-equivalence.json",
+          "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "boards/koi-ab/READ_BEFORE_ORDER.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "boards/koi-ab/SHA256SUMS.txt",
+          "type": "reference"
+        }
+      ],
+      "sourceCommit": "613aee1111a74b185e57334f3b49f9ee9cb8c2c1",
+      "sourceSha256": "cd696f3e9c8ce41ead298624bf9db9ad765b557389097ebf985a107cbe5e6605"
     },
     {
       "id": "prize-le1",

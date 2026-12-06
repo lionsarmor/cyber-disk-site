@@ -1,0 +1,10 @@
+{
+  "compared_to": "Standard single R5",
+  "connected_schematic_pins": 22,
+  "reserved_lands": 1,
+  "verified_spring_positions": 7,
+  "matching_tracks_and_vias": 124,
+  "exact_pad_and_component_matches": true,
+  "identical_design_rules": true,
+  "exclusions": 0
+}
