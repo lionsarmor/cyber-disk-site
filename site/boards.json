@@ -505,12 +505,12 @@
       "title": "Twin Koi \u00b7 reversible A/B \u00b7 K3 Wave",
       "model": "pcb/koi-ab",
       "status": "Limited-edition prototype \u00b7 first article pending",
-      "note": "The flat Basic shell frames RODDY on Face A and the full PCB koi on Face B. The three-color, face-down print carries curling woodblock-style breakers and a scalloped border on each face. The entire outer edge follows the main shell color. Two independent 4 MiB banks and ten top-side parts.",
+      "note": "The reversible disk has a plain, single-color Basic shell. Its flush windows show the gold PCB wordmark on Face A and the koi on Face B. Both halves print face-down. Two independent 4 MiB banks and ten top-side parts.",
       "fabrication": "prototype",
       "separateDrills": true,
       "edition": "Limited editions",
       "cartridgeModel": "god-cart/ab",
-      "cartridgeSha256": "953ba1951a4830d2a9481d68fada12218dade10a479edc34e52cfdfed71d7aaf",
+      "cartridgeSha256": "cdee377a11e8f8ca5c5997551939ab0b61a33d8edc02e700af4a457981379fc2",
       "previews": [
         {
           "label": "Face A \u00b7 ascending gold koi",
@@ -601,13 +601,13 @@
           "type": "reference"
         },
         {
-          "label": "Basic wave shell and populated cartridge \u00b7 STEP ZIP",
-          "url": "boards/koi-ab/documents/Twin-Koi-Basic-Wave-CAD.zip",
+          "label": "Plain shell and populated cartridge \u00b7 STEP ZIP",
+          "url": "boards/koi-ab/documents/Twin-Koi-Plain-CAD.zip",
           "type": "reference"
         },
         {
-          "label": "Face-down three-color AMS print project",
-          "url": "boards/koi-ab/documents/Twin-Koi-Wave-AMS.3mf",
+          "label": "Face-down single-color print project",
+          "url": "boards/koi-ab/documents/Twin-Koi-Plain.3mf",
           "type": "reference"
         },
         {
