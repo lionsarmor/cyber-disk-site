@@ -1,0 +1,17 @@
+{
+  "status": "Five-board prototype release",
+  "board_sha256": "a0fefd5e74b4ffccab5b1e51030c6c287c27030f02bde2ef63778d075afba6f5",
+  "fabrication_zip_sha256": "ca3837c8bae34bc07ce8199e2cb6e21942dbd05f3c61ddb8ed6ad2ea309d57af",
+  "connected_pins": 22,
+  "reserved_contacts": 1,
+  "capacity_MiB": 4,
+  "contact_faces": 1,
+  "placed_top_components": 5,
+  "spring_positions_verified": 7,
+  "mounting_holes": "4 x 6.4 mm NPTH",
+  "erc": 0,
+  "drc": 0,
+  "opens": 0,
+  "schematic_discrepancies": 0,
+  "qualification": "First article needs shell fit, insertion and wear, powered identification and read/write retention tests."
+}

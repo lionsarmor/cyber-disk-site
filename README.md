@@ -12,7 +12,7 @@ The Classic TV page at `classic-tv/` opens on the A3 direct HDMI build with a to
 
 GitHub Pages: https://lionsarmor.github.io/cyber-disk-site/ (redirects to the custom domain).
 
-The current reversible-disk prototype uses the [R5 disk](https://disk.roddy.world/boards.html#ab-r5), [R1 spring reader](https://disk.roddy.world/boards.html#contact-r1) and [R2 internal controller](https://disk.roddy.world/boards.html#controller-r2). Earlier disk and controller downloads are available in the board library archive.
+The [R5 single-sided disk](https://disk.roddy.world/boards.html#single-r5) and [R5 reversible disk](https://disk.roddy.world/boards.html#ab-r5) use the [R1 spring reader](https://disk.roddy.world/boards.html#contact-r1) and [R2 internal controller](https://disk.roddy.world/boards.html#controller-r2). Earlier disk and controller downloads are available in the board library archive.
 
 Original hardware R3 publication: five routed PCBs with actual RODDY silkscreen, separate KiCad/schematic/Gerber downloads, supplier-grouped BOM, Drive R5 mechanism and External Case R4 with Daughterboard R3. The development repository remains private.
 
