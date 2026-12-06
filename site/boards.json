@@ -2,7 +2,7 @@
   "project": "Cyber Disk",
   "domain": "disk.roddy.world",
   "intro": "Current prototype files for the single-sided and reversible disks, spring reader and internal controller. Select a board for fabrication files, component lists and first-article checks.",
-  "sourceCommit": "613aee1111a74b185e57334f3b49f9ee9cb8c2c1",
+  "sourceCommit": "c2b10e5f98c17d0a865ad3dd103bad33086c8f33",
   "boards": [
     {
       "id": "ab-r5",
@@ -370,20 +370,20 @@
     },
     {
       "id": "koi-single",
-      "title": "Twin Koi \u00b7 single-sided",
+      "title": "Twin Koi \u00b7 single-sided \u00b7 K2",
       "model": "pcb/koi-single",
       "status": "Limited-edition prototype \u00b7 first article pending",
-      "note": "One 4 MiB bank and five parts on Face A. Black silkscreen koi on the closed reverse face. White solder mask, black legend and ENIG. Qualify a populated sample in the reader before prize distribution.",
+      "note": "One sweeping koi per face. One 4 MiB bank and five parts on Face A. Black silkscreen koi on the closed reverse face. White solder mask, black legend and ENIG. Qualify a populated sample in the reader before prize distribution.",
       "fabrication": "prototype",
       "separateDrills": true,
       "edition": "Limited editions",
       "previews": [
         {
-          "label": "Face A \u00b7 paired gold koi",
+          "label": "Face A \u00b7 ascending gold koi",
           "url": "boards/koi-single/face-a.png"
         },
         {
-          "label": "Reverse \u00b7 black koi silkscreen",
+          "label": "Printed back \u00b7 black koi",
           "url": "boards/koi-single/face-b.png"
         },
         {
@@ -477,25 +477,25 @@
           "type": "reference"
         }
       ],
-      "sourceCommit": "613aee1111a74b185e57334f3b49f9ee9cb8c2c1",
-      "sourceSha256": "7fe24aaeeecfba2f0f49197d21b413bde39b60fcbbd12d2df5d4aeda5fdf428e"
+      "sourceCommit": "c2b10e5f98c17d0a865ad3dd103bad33086c8f33",
+      "sourceSha256": "3d5ddebe1815d8403ea401e01b37d2cccecc511ccfbca54cd8e2b3c65c7739a6"
     },
     {
       "id": "koi-ab",
-      "title": "Twin Koi \u00b7 reversible A/B",
+      "title": "Twin Koi \u00b7 reversible A/B \u00b7 K2",
       "model": "pcb/koi-ab",
       "status": "Limited-edition prototype \u00b7 first article pending",
-      "note": "Two independent 4 MiB banks. Gold koi on both reader faces and all ten parts on Face A. White solder mask, black legend and ENIG. Qualify a populated sample in the reader before prize distribution.",
+      "note": "One sweeping koi per face. Two independent 4 MiB banks. Gold koi on both reader faces and all ten parts on Face A. White solder mask, black legend and ENIG. Qualify a populated sample in the reader before prize distribution.",
       "fabrication": "prototype",
       "separateDrills": true,
       "edition": "Limited editions",
       "previews": [
         {
-          "label": "Face A \u00b7 paired gold koi",
+          "label": "Face A \u00b7 ascending gold koi",
           "url": "boards/koi-ab/face-a.png"
         },
         {
-          "label": "Face B \u00b7 gold koi and waves",
+          "label": "Face B \u00b7 gold koi",
           "url": "boards/koi-ab/face-b.png"
         },
         {
@@ -589,8 +589,8 @@
           "type": "reference"
         }
       ],
-      "sourceCommit": "613aee1111a74b185e57334f3b49f9ee9cb8c2c1",
-      "sourceSha256": "cd696f3e9c8ce41ead298624bf9db9ad765b557389097ebf985a107cbe5e6605"
+      "sourceCommit": "c2b10e5f98c17d0a865ad3dd103bad33086c8f33",
+      "sourceSha256": "f30a30896af8253a371bb80d878dd9939805825ae8e2614bc25ae98e59accc63"
     },
     {
       "id": "prize-le1",
