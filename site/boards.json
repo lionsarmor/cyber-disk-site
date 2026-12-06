@@ -2,7 +2,7 @@
   "project": "Cyber Disk",
   "domain": "disk.roddy.world",
   "intro": "Current prototype files for the single-sided and reversible disks, spring reader and internal controller. Select a board for fabrication files, component lists and first-article checks.",
-  "sourceCommit": "c2b10e5f98c17d0a865ad3dd103bad33086c8f33",
+  "sourceCommit": "e6caa1703c9ea97c29640180c0a27f2390f53f10",
   "boards": [
     {
       "id": "ab-r5",
@@ -94,8 +94,7 @@
         }
       ],
       "sourceCommit": "487545dc6908dc3f556e37746d3c22559016254a",
-      "sourceSha256": "84077ed8bf6ec91f2f7a10442fa8f727f9ffa5a20fd56bdb9b98fa8331b881c0",
-      "finishPreview": "pcb/ab-r5-white-gold"
+      "sourceSha256": "84077ed8bf6ec91f2f7a10442fa8f727f9ffa5a20fd56bdb9b98fa8331b881c0"
     },
     {
       "id": "single-r5",
@@ -105,7 +104,6 @@
       "note": "4 MiB on side A. Five top-side parts and seven exposed reader lands. Order a two-layer, 1.6 mm FR-4 board with 1 oz copper and ENIG. Check the single-disk shell and reader clearance on the first article.",
       "fabrication": "prototype",
       "separateDrills": true,
-      "finishPreview": "pcb/single-r5-white-gold",
       "previews": [
         {
           "label": "Schematic",
@@ -596,11 +594,11 @@
       "id": "prize-le1",
       "title": "Cyber Disk Prize Edition \u00b7 LE1",
       "model": "pcb/prize-le1",
-      "status": "Limited-edition prototype \u00b7 first article pending",
-      "note": "Reversible 4 MiB per face. Real ENIG wings on Face A and a halo on Face B. Select white solder mask and black silkscreen. Send the LE1 fabrication note with the dedicated order ZIP and qualify one assembled disk before prize distribution.",
-      "fabrication": "prototype",
+      "status": "Archived prize design",
+      "note": "Archived wing-and-halo prototype. The active special editions are the single-sided and reversible Twin Koi K2 disks.",
+      "fabrication": "reference",
       "separateDrills": true,
-      "edition": "Limited editions",
+      "archived": true,
       "previews": [
         {
           "label": "Face A \u00b7 gold wings",
@@ -646,8 +644,8 @@
           "type": "preview"
         },
         {
-          "label": "Gerbers + drills \u00b7 PCBWay upload",
-          "url": "boards/prize-le1/prize-le1-PCBWAY-GERBERS.zip",
+          "label": "Gerbers + drills \u00b7 REFERENCE ONLY",
+          "url": "boards/prize-le1/prize-le1-REFERENCE-NOT-FOR-ORDER.zip",
           "type": "fabrication"
         },
         {
@@ -701,7 +699,7 @@
           "type": "reference"
         }
       ],
-      "sourceCommit": "7c4cfc7932392e4a10b556d2b6f884dca3622536",
+      "sourceCommit": "e6caa1703c9ea97c29640180c0a27f2390f53f10",
       "sourceSha256": "b9b5d43e95dc0cbbcaaf5e97b3765fd9e3f6a32dabb73d7c6f0900fe0c9454f4"
     },
     {

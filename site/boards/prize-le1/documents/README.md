@@ -1,6 +1,6 @@
 # Cyber Disk Prize Edition LE1
 
-LE1 is a separately orderable prototype of the reversible Cyber Disk. Each face selects its own 4 MiB flash bank. Face A carries the gold wings and all ten components. Face B carries the gold halo. Black silkscreen continues the illustration across intact solder mask where the gold ends. Both faces have black RODDY marks. The artwork follows the prize concept and is trimmed where the electrical circuit or drive mechanism needs clearance.
+Archived wing-and-halo prototype. The active special editions are the single-sided and reversible Twin Koi K2 disks. Each face selects its own 4 MiB flash bank. Face A carries the gold wings and all ten components. Face B carries the gold halo. Black silkscreen continues the illustration across intact solder mask where the gold ends. Both faces have black RODDY marks. The artwork follows the prize concept and is trimmed where the electrical circuit or drive mechanism needs clearance.
 
 ## Order and assemble
 
