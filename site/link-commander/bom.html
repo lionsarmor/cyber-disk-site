@@ -1,7 +1,40 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Roddy Link Commander master bill of materials, grouped by supplier. Electronics, mechanical hardware, PCBs and printed parts."><title>Master BOM · Roddy Link Commander</title><link rel="canonical" href="https://link.roddy.world/bom.html"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="bom.css?v=purchasing-1"><script defer src="bom.js?v=rounded-3?v=link-library-r1"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Roddy Link Commander master bill of materials, grouped by supplier. Electronics, mechanical hardware, PCBs and printed parts."><title>Master BOM · Roddy Link Commander</title><link rel="canonical" href="https://link.roddy.world/bom.html"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="bom.css?v=combined-1"><script defer src="bom.js?v=rounded-3?v=link-library-r1"></script></head>
 <body class="bom-page"><header><a class="brand" href="index.html"><img src="branding/roddy.svg" alt="RODDY" class="brand-logo"><span class="divider">/</span> LINK COMMANDER</a><nav aria-label="Main navigation"><a href="index.html">3D inspector</a><a href="boards.html">Boards &amp; files</a><a href="bom.html" aria-current="page">Master BOM</a><a href="guides.html">Build guides</a><a href="final-checks.html">Final checks</a></nav></header>
-<main class="bom-main"><div class="bom-intro"><div><span class="eyebrow">BUILD / REPAIR / SOURCE</span><h1>Every part.<br>One place.</h1><p>Electronics, hardware and printed parts for the Link Commander prototype. Grouped by where to get them.</p></div><div class="bom-downloads"><a class="primary" href="downloads/master-bom.csv" download>Download complete BOM ↓</a><button id="export-filtered">Export this view ↓</button><span id="checked">Loading sourcing notes…</span></div></div>
+<main class="bom-main"><div class="bom-intro"><div><span class="eyebrow">BUILD / REPAIR / SOURCE</span><h1>Every part.<br>One place.</h1><p>Electronics, hardware and printed parts for the Link Commander prototype. Grouped by where to get them.</p></div><div class="bom-downloads"><a class="primary" href="order/Link-Commander-combined-20H-20I-shopping-list.csv" download>Download combined shopping list ↓</a><a href="downloads/master-bom.csv" download>All revision BOM data ↓</a><button id="export-filtered">Export this view ↓</button><span id="checked">Loading sourcing notes…</span></div></div>
+<section class="supplier-section order-boms" id="combined" aria-labelledby="combined-title">
+<h2 id="combined-title">Shopping list for 20 dual boards and 20 dongles</h2>
+<p>Buy 1,600 individual components across 25 part numbers. The boards use 1,460 pieces, with 140 extra for assembly and repairs. Quantities assume an empty parts bin. Subtract what you already have.</p>
+<p><a download href="order/Link-Commander-combined-20H-20I-shopping-list.csv">Download combined shopping list ↓</a> &nbsp;·&nbsp; <a download href="order/Link-Commander-combined-20H-20I-Mouser.csv">Mouser import</a> &nbsp;·&nbsp; <a download href="order/Link-Commander-combined-20H-20I-DigiKey.csv">DigiKey import</a></p>
+<p>Both distributor imports cover the same list. Choose individual pieces or cut tape. For the 41 TPS2041P DIP switches, use Mouser if DigiKey requires a larger order.</p>
+<details><summary>View all 25 parts and quantities</summary><table class="stock-table"><thead><tr><th scope="col">Part</th><th scope="col">Needed</th><th scope="col">Spare</th><th scope="col">Buy</th></tr></thead><tbody><tr><td>USB-A socket, through-hole<small>67643-0910</small></td><td>60</td><td>2</td><td><strong>62</strong></td></tr>
+<tr><td>PIC32 microcontroller, 28-pin through-hole<small>PIC32MX270F256B-I/SP</small></td><td>40</td><td>1</td><td><strong>41</strong></td></tr>
+<tr><td>PIC32 microcontroller, QFN-28<small>PIC32MX270F256B-I/ML</small></td><td>20</td><td>1</td><td><strong>21</strong></td></tr>
+<tr><td>3.3 V regulator, TO-92<small>MCP1700-3302E/TO</small></td><td>40</td><td>2</td><td><strong>42</strong></td></tr>
+<tr><td>3.3 V regulator, SOT-23<small>MCP1700T-3302E/TT</small></td><td>20</td><td>2</td><td><strong>22</strong></td></tr>
+<tr><td>USB power switch, DIP-8<small>TPS2041P</small></td><td>40</td><td>1</td><td><strong>41</strong></td></tr>
+<tr><td>USB power switch, SOT-23-5<small>TPS2051BDBVR</small></td><td>20</td><td>2</td><td><strong>22</strong></td></tr>
+<tr><td>N-channel MOSFET, TO-92<small>TN0702N3-G</small></td><td>120</td><td>5</td><td><strong>125</strong></td></tr>
+<tr><td>N-channel MOSFET, SOT-23<small>BSS138</small></td><td>40</td><td>5</td><td><strong>45</strong></td></tr>
+<tr><td>250 mA fuse, axial<small>0251.250MXL</small></td><td>40</td><td>2</td><td><strong>42</strong></td></tr>
+<tr><td>250 mA fuse, surface-mount<small>0451.250MRL</small></td><td>20</td><td>2</td><td><strong>22</strong></td></tr>
+<tr><td>8 MHz crystal, 18 pF, through-hole<small>ECS-80-18-4X</small></td><td>40</td><td>2</td><td><strong>42</strong></td></tr>
+<tr><td>8 MHz crystal, 10 pF, surface-mount<small>ECS-80-10-33-CHN-TR</small></td><td>20</td><td>2</td><td><strong>22</strong></td></tr>
+<tr><td>10 kΩ resistor, axial<small>MFR-12FRF52-10K</small></td><td>200</td><td>20</td><td><strong>220</strong></td></tr>
+<tr><td>10 kΩ resistor, 0603<small>RC0603FR-0710KL</small></td><td>80</td><td>20</td><td><strong>100</strong></td></tr>
+<tr><td>1 µF 25 V ceramic, radial<small>C315C105K3R5TA</small></td><td>80</td><td>5</td><td><strong>85</strong></td></tr>
+<tr><td>1 µF 25 V ceramic, 0603<small>C0603C105K3RACTU</small></td><td>40</td><td>10</td><td><strong>50</strong></td></tr>
+<tr><td>100 nF 50 V ceramic, radial<small>C315C104K5R5TA</small></td><td>200</td><td>20</td><td><strong>220</strong></td></tr>
+<tr><td>100 nF 50 V ceramic, 0603<small>C0603C104K5RACTU</small></td><td>100</td><td>10</td><td><strong>110</strong></td></tr>
+<tr><td>10 µF 25 V ceramic, radial<small>FG16X7R1E106KRT06</small></td><td>40</td><td>2</td><td><strong>42</strong></td></tr>
+<tr><td>10 µF 25 V ceramic, 1206<small>C1206C106K3RACTU</small></td><td>20</td><td>5</td><td><strong>25</strong></td></tr>
+<tr><td>150 µF 25 V electrolytic, radial<small>EEU-FR1E151</small></td><td>40</td><td>2</td><td><strong>42</strong></td></tr>
+<tr><td>150 µF 10 V electrolytic, surface-mount<small>EEE-FK1A151P</small></td><td>20</td><td>2</td><td><strong>22</strong></td></tr>
+<tr><td>27 pF ceramic, radial<small>C315C270J5G5TA</small></td><td>80</td><td>5</td><td><strong>85</strong></td></tr>
+<tr><td>12 pF ceramic, 0603<small>C0603C120J5GACTU</small></td><td>40</td><td>10</td><td><strong>50</strong></td></tr></tbody></table></details>
+<h3>Optional sockets and cable hardware</h3>
+<p>For socketed dual boards, add 40 TE 1-2199298-9 sockets. The cable-shell version of the full run needs 60 six-pin male PS/2 plugs, 60 four-conductor leads and 60 strain-relief ties. For bulk cable, multiply your chosen lead length by 60 and add a cutting allowance. Print 20 matching tray-and-lid sets per revision. Confirm plug and cable fit with a sample before buying the full quantity.</p>
+</section>
 <section class="supplier-section order-boms" aria-labelledby="order-bom-title"><h2 id="order-bom-title">Purchasing BOMs for five boards</h2><p>Choose one distributor per board. Each CSV includes exact manufacturer and supplier part numbers, designators and quantities for five builds.</p>
 <h3>Rev H · dual through-hole</h3><p>250 fitted components plus 10 optional sockets. &nbsp;<a download href="order/Link-Commander-H-DigiKey-BOM.csv">DigiKey CSV</a> · <a download href="order/Link-Commander-H-Mouser-BOM.csv">Mouser CSV</a></p>
 <h3>Rev I · small SMT dongle</h3><p>115 fitted components. &nbsp;<a download href="order/Link-Commander-I-DigiKey-BOM.csv">DigiKey CSV</a> · <a download href="order/Link-Commander-I-Mouser-BOM.csv">Mouser CSV</a></p>

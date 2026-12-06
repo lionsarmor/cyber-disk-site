@@ -4,3 +4,5 @@
 @media print{header nav,.bom-tools,.bom-downloads button,.bom-downloads a{display:none}.bom-main{padding:0}.supplier-section{break-inside:auto}.bom-table tr{break-inside:avoid}.bom-table details p{display:block}.bom-intro h1{font-size:28px}}
 
 .order-boms{padding:1.2rem 1.5rem;margin-bottom:1rem}.order-boms h2{margin:0 0 .6rem}.order-boms h3{font-size:1rem;margin:1rem 0 .3rem}.order-boms p{line-height:1.5;margin:.5rem 0}.order-boms a{font-weight:650;text-underline-offset:.16em}
+
+#combined summary{cursor:pointer;font-weight:650;padding:.6rem 0}.stock-table{width:100%;max-width:54rem;border-collapse:collapse}.stock-table th,.stock-table td{padding:.45rem .35rem;text-align:right;border-bottom:1px solid #d7dee0}.stock-table th:first-child,.stock-table td:first-child{text-align:left}.stock-table small{display:block;color:var(--muted);overflow-wrap:anywhere}
