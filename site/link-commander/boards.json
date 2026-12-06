@@ -1,15 +1,15 @@
 {
   "project": "Link Commander",
   "domain": "link.roddy.world",
-  "intro": "Current projects: Rev H dual through-hole and Rev I compact dongle. Earlier D\u2013G designs remain available as archives. Each board has its own schematic, KiCad and fabrication downloads.",
+  "intro": "Rev H is the through-hole dual board. Rev I is the small SMT dongle. Both are on hold for pre-order review.",
   "sourceCommit": "acaffa59ced709a2c3e67e30161821e2651de80b",
   "boards": [
     {
       "id": "rev-h",
       "title": "Rev H \u00b7 Dual through-hole \u00b7 CURRENT",
-      "status": "Current hardware prototype \u00b7 firmware pending",
+      "status": "Current prototype \u00b7 order on hold",
       "fabrication": "prototype",
-      "note": "72 \u00d7 70 mm PCB. Two independent PIC32MX270 channels, keyboard AND mouse, 48 fitted through-hole PCB parts. No working firmware or physical qualification. Verify port current budget, PS/2 cable or captured insert fit and first-article measurements before a product release.",
+      "note": "Review the open electrical items before ordering this board. 72 \u00d7 70 mm PCB. Two independent PIC32MX270 channels, keyboard AND mouse, 48 fitted through-hole PCB parts. No working firmware or physical qualification. Verify port current budget, PS/2 cable or captured insert fit and first-article measurements before a product release.",
       "model": "pcb/rev-h",
       "previews": [
         {
@@ -28,7 +28,7 @@
       "files": [
         {
           "label": "Complete KiCad project + local libraries",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-h/rev-h-KICAD.zip",
+          "url": "review/rev-h/rev-h-KICAD.zip",
           "type": "source"
         },
         {
@@ -47,18 +47,18 @@
           "type": "preview"
         },
         {
-          "label": "Gerbers + drills \u00b7 PCBWay upload",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-h/rev-h-PCBWAY-GERBERS.zip",
+          "label": "Audited bare-PCB Gerbers and drills \u00b7 review only",
+          "url": "review/rev-h/rev-h-bare-pcb-review.zip",
           "type": "fabrication"
         },
         {
           "label": "Mouser component BOM",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-h/documents/BOM-MOUSER.csv",
+          "url": "review/rev-h/BOM-MOUSER.csv",
           "type": "reference"
         },
         {
           "label": "Pin map",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-h/documents/PIN-MAP.csv",
+          "url": "review/rev-h/PIN-MAP.csv",
           "type": "reference"
         },
         {
@@ -98,9 +98,9 @@
     {
       "id": "rev-i",
       "title": "Rev I \u00b7 Compact dongle \u00b7 CURRENT",
-      "status": "Current hardware prototype \u00b7 firmware pending",
+      "status": "Current prototype \u00b7 order on hold",
       "fabrication": "prototype",
-      "note": "20 \u00d7 40 mm PCB. One keyboard OR mouse per dongle, 22 fitted PCB parts. SMT electronics; through-hole USB socket. No working firmware or physical qualification. Verify port current budget, PS/2 cable or captured insert fit and first-article measurements before a product release.",
+      "note": "Review the open electrical items before ordering this board. 20 \u00d7 40 mm PCB. One keyboard OR mouse per dongle, 22 fitted PCB parts. SMT electronics; through-hole USB socket. No working firmware or physical qualification. Verify port current budget, PS/2 cable or captured insert fit and first-article measurements before a product release.",
       "model": "pcb/rev-i",
       "previews": [
         {
@@ -119,7 +119,7 @@
       "files": [
         {
           "label": "Complete KiCad project + local libraries",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-i/rev-i-KICAD.zip",
+          "url": "review/rev-i/rev-i-KICAD.zip",
           "type": "source"
         },
         {
@@ -138,18 +138,18 @@
           "type": "preview"
         },
         {
-          "label": "Gerbers + drills \u00b7 PCBWay upload",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-i/rev-i-PCBWAY-GERBERS.zip",
+          "label": "Audited bare-PCB Gerbers and drills \u00b7 review only",
+          "url": "review/rev-i/rev-i-bare-pcb-review.zip",
           "type": "fabrication"
         },
         {
           "label": "Mouser component BOM",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-i/documents/BOM-MOUSER.csv",
+          "url": "review/rev-i/BOM-MOUSER.csv",
           "type": "reference"
         },
         {
           "label": "Pin map",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-i/documents/PIN-MAP.csv",
+          "url": "review/rev-i/PIN-MAP.csv",
           "type": "reference"
         },
         {
@@ -190,8 +190,8 @@
       "id": "rev-e",
       "title": "Rev E \u00b7 PS/2 Through-Hole \u00b7 ARCHIVE",
       "status": "Earlier revision \u00b7 archived prototype",
-      "fabrication": "prototype",
-      "note": "Earlier design, superseded by H/I. Routed hardware prototype. Working USB-to-PS/2 bridge firmware and physical validation remain outstanding. Check exact RP2040 module, connector fit and power requirements before fabrication.",
+      "fabrication": "archive",
+      "note": "Archived for reference. The DIN socket footprint has mirrored pin numbering. Do not order this revision or connect it to an X16 as drawn. Earlier design, superseded by H/I. Routed hardware prototype. Working USB-to-PS/2 bridge firmware and physical validation remain outstanding. Check exact RP2040 module, connector fit and power requirements before fabrication.",
       "model": "pcb/rev-e",
       "previews": [
         {
@@ -229,7 +229,7 @@
           "type": "preview"
         },
         {
-          "label": "Gerbers + drills \u00b7 PCBWay upload",
+          "label": "Archived Gerbers and drills \u00b7 reference only",
           "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-e/rev-e-PCBWAY-GERBERS.zip",
           "type": "fabrication"
         },
@@ -286,8 +286,8 @@
       "id": "rev-f",
       "title": "Rev F \u00b7 PS/2 SMT \u00b7 ARCHIVE",
       "status": "Earlier revision \u00b7 archived prototype",
-      "fabrication": "prototype",
-      "note": "Earlier design, superseded by H/I. Routed hardware prototype. Working USB-to-PS/2 bridge firmware and physical validation remain outstanding. Check exact RP2040 module, connector fit and power requirements before fabrication.",
+      "fabrication": "archive",
+      "note": "Archived for reference. The DIN socket footprint has mirrored pin numbering. Do not order this revision or connect it to an X16 as drawn. Earlier design, superseded by H/I. Routed hardware prototype. Working USB-to-PS/2 bridge firmware and physical validation remain outstanding. Check exact RP2040 module, connector fit and power requirements before fabrication.",
       "model": "pcb/rev-f",
       "previews": [
         {
@@ -325,7 +325,7 @@
           "type": "preview"
         },
         {
-          "label": "Gerbers + drills \u00b7 PCBWay upload",
+          "label": "Archived Gerbers and drills \u00b7 reference only",
           "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-f/rev-f-PCBWAY-GERBERS.zip",
           "type": "fabrication"
         },
@@ -387,8 +387,8 @@
       "id": "rev-g",
       "title": "Rev G \u00b7 PS/2 breakout \u00b7 ARCHIVE",
       "status": "Earlier revision \u00b7 archived prototype",
-      "fabrication": "prototype",
-      "note": "Earlier design, superseded by H/I. This 20 \u00d7 30 mm board is the passive PS/2 breakout only. The home breadboard wiring uses the Rev E circuit; no separate full-size G carrier is implied. Verify actual breadboard fit.",
+      "fabrication": "archive",
+      "note": "Archived for reference. The DIN socket footprint has mirrored pin numbering. Do not order this revision or connect it to an X16 as drawn. Earlier design, superseded by H/I. This 20 \u00d7 30 mm board is the passive PS/2 breakout only. The home breadboard wiring uses the Rev E circuit; no separate full-size G carrier is implied. Verify actual breadboard fit.",
       "model": "pcb/rev-g",
       "previews": [
         {
@@ -426,7 +426,7 @@
           "type": "preview"
         },
         {
-          "label": "Gerbers + drills \u00b7 PCBWay upload",
+          "label": "Archived Gerbers and drills \u00b7 reference only",
           "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-g/rev-g-PCBWAY-GERBERS.zip",
           "type": "fabrication"
         },
@@ -474,7 +474,7 @@
       "title": "Rev D \u00b7 DIN baseline \u00b7 ARCHIVE",
       "status": "Earlier revision \u00b7 archived prototype",
       "fabrication": "archive",
-      "note": "Earlier design, superseded by H/I. Preserved historical seven-pin DIN baseline. Its cable pinout and enclosure differ from E/F. Reference exports only; not a current product release.",
+      "note": "Archived for reference. The DIN socket footprint has mirrored pin numbering. Do not order this revision or connect it to an X16 as drawn. Earlier design, superseded by H/I. Preserved historical seven-pin DIN baseline. Its cable pinout and enclosure differ from E/F. Reference exports only; not a current product release.",
       "model": "pcb/rev-d",
       "previews": [
         {
@@ -512,7 +512,7 @@
           "type": "preview"
         },
         {
-          "label": "Gerbers + drills \u00b7 REFERENCE ONLY",
+          "label": "Archived Gerbers and drills \u00b7 reference only",
           "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-d/rev-d-REFERENCE-NOT-FOR-ORDER.zip",
           "type": "fabrication"
         },

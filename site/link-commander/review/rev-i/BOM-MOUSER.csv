@@ -1,0 +1,14 @@
+References,Quantity,Value,Manufacturer,Manufacturer part number,Mouser number,Mouser search,Assembly,Notes
+U1,1,PIC32MX270F256B-I/ML,Microchip,PIC32MX270F256B-I/ML,579-32MX270F256BI/ML,https://www.mouser.com/c/?q=PIC32MX270F256B-I%2FML,SMT,QFN-28 plus exposed pad29 GND; pad numbering differs from DIP. Native USB host.
+U2,1,MCP1700T-3302E/TT,Microchip,MCP1700T-3302E/TT,579-MCP1700T3302E/TT,https://www.mouser.com/c/?q=MCP1700T-3302E%2FTT,SMT,SOT23: pin1 GND pin2 VOUT pin3 VIN. Verify exact package ordering.
+U3,1,TPS2051BDBVR,Texas Instruments,TPS2051BDBVR,595-TPS2051BDBVR,https://www.mouser.com/c/?q=TPS2051BDBVR,SMT,TPS2051B DBV per TI Table5-1:1OUT2GND3OC4EN5IN. Active HIGH enable. Not DIP pinout.
+Q1 Q2,2,BSS138,onsemi,BSS138,512-BSS138,https://www.mouser.com/c/?q=BSS138,SMT,SOT23:1gate2source3drain. Source to low-voltage MCU; drain to PS/2. Not TN0702 pin numbering.
+J1,1,USB RECEIVER,Molex,67643-0910,538-67643-0910,https://www.mouser.com/c/?q=67643-0910,Through-hole connector,All contacts and retention tabs through-hole.
+F1,1,250mA FAST,Littelfuse,0451.250MRL,576-0451.250MRL,https://www.mouser.com/c/?q=0451.250MRL,SMT,250mA fast SMD fuse; does not replace source current qualification.
+R1 R2 R4 R5,4,10k,Yageo,RC0603FR-0710KL,603-RC0603FR-0710KL,https://www.mouser.com/c/?q=RC0603FR-0710KL,SMT,10k 1%0603; only required reset/enable/PS2 pullups.
+C1 C2,2,1uF 25V X7R,KEMET,C0603C105K3RACTU,80-C0603C105K3R,https://www.mouser.com/c/?q=C0603C105K3RACTU,SMT,1uF25V X7R0603; validate effective output capacitance versus LDO minimum.
+C3 C4 C5 C10,4,100nF 50V X7R,KEMET,C0603C104K5RACTU,80-C0603C104K5R,https://www.mouser.com/c/?q=C0603C104K5RACTU,SMT,Local VDD/AVDD/VUSB3V3 or switch bypass.
+C6,1,10uF25V X7R VCAP,KEMET,C1206C106K3RACTU,80-C1206C106K3R,https://www.mouser.com/c/?q=C1206C106K3RACTU,SMT,1206 low-ESR MLCC; VCAP~1.8V. Validate effective capacitance incl.bias/temp/tolerance meets8-15uF.
+C7,1,150uF10V,Panasonic,EEE-FK1A151P,667-EEE-FK1A151P,https://www.mouser.com/c/?q=EEE-FK1A151P,SMT,"150uF10V SMD6.3diameter5.8height, USB switch output. Minimum120uF at -20%."
+Y1,1,8MHz CL10pF,ECS,ECS-80-10-33-CHN-TR,520-ECS-80-1033CHNTR,https://www.mouser.com/c/?q=ECS-80-10-33-CHN-TR,SMT,8MHz CL10pF; ground case pads2/4. Load capacitors12pF assuming4pF stray. Verify drive/startup.
+C11 C12,2,12pF C0G,KEMET,C0603C120J5GACTU,80-C0603C120J5G,https://www.mouser.com/c/?q=C0603C120J5GACTU,SMT,12pF +12pF gives6pF plus estimated4pF stray. Tune on prototype.

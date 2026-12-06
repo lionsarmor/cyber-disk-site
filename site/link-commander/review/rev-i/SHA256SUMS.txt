@@ -1,0 +1,4 @@
+ee67d1e51def2ad05dcf19ebf4b4c58bfbce5b51fe6811722d3c4d1dda6da199  rev-i-KICAD.zip
+a0daca314bdfa646b6aa670cc25d82342407de214a57781fe5e0c25c5f544135  rev-i-bare-pcb-review.zip
+4e526297f8ccf15b8755369116afc6d73119b0ce34cac639231b3ea6f50d59da  BOM-MOUSER.csv
+723598f170e19b5ae825cbf9ac8575fa35097fb8bd27208d4f4a5e7f3cd5b189  PIN-MAP.csv
