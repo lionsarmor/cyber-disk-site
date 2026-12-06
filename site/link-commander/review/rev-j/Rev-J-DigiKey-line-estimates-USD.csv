@@ -1,0 +1,40 @@
+Boards,References,Manufacturer part number,DigiKey number,Order quantity,USD per part,USD line estimate,Price basis,DigiKey listing
+5,U1,PIC32MX270F256B-50I/SO,PIC32MX270F256B-50I/SO-ND,5,,,No small-lot tier displayed. Source U1 separately.,https://www.digikey.com/en/products/detail/microchip-technology/PIC32MX270F256B-50I-SO/4902625
+5,U2,MCP1700T-3302E/TT,MCP1700T3302ETTCT-ND,5,0.51000,2.55,Published USD price tier,https://www.digikey.com/en/products/detail/microchip-technology/MCP1700T-3302E-TT/652677
+5,U3,TPS2051BDBVR,296-21265-1-ND,5,0.73000,3.65,Published USD price tier,https://www.digikey.com/en/products/detail/texas-instruments/TPS2051BDBVR/296-21265-1-ND/1219985
+5,Q1 Q2,BSS138,BSS138CT-ND,10,0.20300,2.03,Published USD price tier,https://www.digikey.com/en/products/detail/BSS138/BSS138CT-ND/244294
+5,J1,67643-0910,WM4993-ND,5,1.76000,8.80,Published USD price tier,https://www.digikey.com/en/products/detail/molex/0676430910/917619
+5,F1,0466.250NR,F1452CT-ND,5,1.03200,5.16,Published USD price tier,https://www.digikey.com/en/products/detail/littelfuse-inc/0466-250NR/521333
+5,R1 R2 R4 R5,RC0805FR-0710KL,311-10.0KCRCT-ND,20,0.03400,0.68,Published USD price tier,https://www.digikey.com/en/products/detail/yageo/RC0805FR-0710KL/727535
+5,C1 C2,C0805C225K3RACTU,399-C0805C225K3RACTUCT-ND,10,0.19700,1.97,Published USD price tier,https://www.digikey.com/en/products/detail/kemet/C0805C225K3RACTU/5267659
+5,C3 C4 C5 C10 C13,C0805C104K5RACTU,399-C0805C104K5RACTUCT-ND,25,0.10000,2.50,Published USD price tier,https://www.digikey.com/en/products/detail/kemet/C0805C104K5RACTU/411169
+5,C6,GRM31CR71E106KA12K,490-14678-1-ND,5,0.33000,1.65,Published USD price tier,https://www.digikey.com/en/products/detail/murata-electronics/GRM31CR71E106KA12K/4905618
+5,C7,EEE-FK1A151P,PCE3773CT-ND,5,0.61000,3.05,Published USD price tier,https://www.digikey.com/en/products/detail/panasonic-industry/EEE-FK1A151P/765943
+5,Y1,ABLS-8.000MHZ-B4-T,535-10212-1-ND,5,0.24000,1.20,Published USD price tier,https://www.digikey.com/en/products/detail/abracon-llc/ABLS-8-000MHZ-B4-T/2184247
+5,C11 C12,C0805C270J5GACTU,399-C0805C270J5GACTUCT-ND,10,0.09200,0.92,Published USD price tier,https://www.digikey.com/en/products/detail/kemet/C0805C270J5GACTU/411113
+20,U1,PIC32MX270F256B-50I/SO,PIC32MX270F256B-50I/SO-ND,20,,,No small-lot tier displayed. Source U1 separately.,https://www.digikey.com/en/products/detail/microchip-technology/PIC32MX270F256B-50I-SO/4902625
+20,U2,MCP1700T-3302E/TT,MCP1700T3302ETTCT-ND,20,0.51000,10.20,Published USD price tier,https://www.digikey.com/en/products/detail/microchip-technology/MCP1700T-3302E-TT/652677
+20,U3,TPS2051BDBVR,296-21265-1-ND,20,0.51900,10.38,Published USD price tier,https://www.digikey.com/en/products/detail/texas-instruments/TPS2051BDBVR/296-21265-1-ND/1219985
+20,Q1 Q2,BSS138,BSS138CT-ND,40,0.20300,8.12,Published USD price tier,https://www.digikey.com/en/products/detail/BSS138/BSS138CT-ND/244294
+20,J1,67643-0910,WM4993-ND,20,1.49900,29.98,Published USD price tier,https://www.digikey.com/en/products/detail/molex/0676430910/917619
+20,F1,0466.250NR,F1452CT-ND,20,0.95200,19.04,Published USD price tier,https://www.digikey.com/en/products/detail/littelfuse-inc/0466-250NR/521333
+20,R1 R2 R4 R5,RC0805FR-0710KL,311-10.0KCRCT-ND,80,0.02080,1.66,Published USD price tier,https://www.digikey.com/en/products/detail/yageo/RC0805FR-0710KL/727535
+20,C1 C2,C0805C225K3RACTU,399-C0805C225K3RACTUCT-ND,40,0.19700,7.88,Published USD price tier,https://www.digikey.com/en/products/detail/kemet/C0805C225K3RACTU/5267659
+20,C3 C4 C5 C10 C13,C0805C104K5RACTU,399-C0805C104K5RACTUCT-ND,100,0.06080,6.08,Published USD price tier,https://www.digikey.com/en/products/detail/kemet/C0805C104K5RACTU/411169
+20,C6,GRM31CR71E106KA12K,490-14678-1-ND,20,0.19300,3.86,Published USD price tier,https://www.digikey.com/en/products/detail/murata-electronics/GRM31CR71E106KA12K/4905618
+20,C7,EEE-FK1A151P,PCE3773CT-ND,20,0.38000,7.60,Published USD price tier,https://www.digikey.com/en/products/detail/panasonic-industry/EEE-FK1A151P/765943
+20,Y1,ABLS-8.000MHZ-B4-T,535-10212-1-ND,20,0.20800,4.16,Published USD price tier,https://www.digikey.com/en/products/detail/abracon-llc/ABLS-8-000MHZ-B4-T/2184247
+20,C11 C12,C0805C270J5GACTU,399-C0805C270J5GACTUCT-ND,40,0.09200,3.68,Published USD price tier,https://www.digikey.com/en/products/detail/kemet/C0805C270J5GACTU/411113
+40,U1,PIC32MX270F256B-50I/SO,PIC32MX270F256B-50I/SO-ND,40,,,No small-lot tier displayed. Source U1 separately.,https://www.digikey.com/en/products/detail/microchip-technology/PIC32MX270F256B-50I-SO/4902625
+40,U2,MCP1700T-3302E/TT,MCP1700T3302ETTCT-ND,40,0.43000,17.20,Published USD price tier,https://www.digikey.com/en/products/detail/microchip-technology/MCP1700T-3302E-TT/652677
+40,U3,TPS2051BDBVR,296-21265-1-ND,40,0.46560,18.62,Published USD price tier,https://www.digikey.com/en/products/detail/texas-instruments/TPS2051BDBVR/296-21265-1-ND/1219985
+40,Q1 Q2,BSS138,BSS138CT-ND,80,0.14540,11.63,Published USD price tier,https://www.digikey.com/en/products/detail/BSS138/BSS138CT-ND/244294
+40,J1,67643-0910,WM4993-ND,40,1.40480,56.19,Published USD price tier,https://www.digikey.com/en/products/detail/molex/0676430910/917619
+40,F1,0466.250NR,F1452CT-ND,40,0.95200,38.08,Published USD price tier,https://www.digikey.com/en/products/detail/littelfuse-inc/0466-250NR/521333
+40,R1 R2 R4 R5,RC0805FR-0710KL,311-10.0KCRCT-ND,160,0.01710,2.74,Published USD price tier,https://www.digikey.com/en/products/detail/yageo/RC0805FR-0710KL/727535
+40,C1 C2,C0805C225K3RACTU,399-C0805C225K3RACTUCT-ND,80,0.14220,11.38,Published USD price tier,https://www.digikey.com/en/products/detail/kemet/C0805C225K3RACTU/5267659
+40,C3 C4 C5 C10 C13,C0805C104K5RACTU,399-C0805C104K5RACTUCT-ND,200,0.06080,12.16,Published USD price tier,https://www.digikey.com/en/products/detail/kemet/C0805C104K5RACTU/411169
+40,C6,GRM31CR71E106KA12K,490-14678-1-ND,40,0.19300,7.72,Published USD price tier,https://www.digikey.com/en/products/detail/murata-electronics/GRM31CR71E106KA12K/4905618
+40,C7,EEE-FK1A151P,PCE3773CT-ND,40,0.38000,15.20,Published USD price tier,https://www.digikey.com/en/products/detail/panasonic-industry/EEE-FK1A151P/765943
+40,Y1,ABLS-8.000MHZ-B4-T,535-10212-1-ND,40,0.19680,7.87,Published USD price tier,https://www.digikey.com/en/products/detail/abracon-llc/ABLS-8-000MHZ-B4-T/2184247
+40,C11 C12,C0805C270J5GACTU,399-C0805C270J5GACTUCT-ND,80,0.06420,5.14,Published USD price tier,https://www.digikey.com/en/products/detail/kemet/C0805C270J5GACTU/411113

@@ -97,6 +97,16 @@
           "type": "reference",
           "label": "USB route measurements",
           "url": "review/rev-j/usb-route-metrics.json"
+        },
+        {
+          "type": "reference",
+          "label": "Electrical audit and receiver compatibility",
+          "url": "final-checks.html#electrical-audit"
+        },
+        {
+          "type": "reference",
+          "label": "Mouser and DigiKey batch BOMs",
+          "url": "bom.html#batch-boms"
         }
       ]
     }
