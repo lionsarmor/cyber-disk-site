@@ -22,3 +22,5 @@ article li { margin: .5rem 0; }
   .intro { gap: .7rem; }
   .pcb { height: 195px; }
 }
+
+.decision{background:#e8f1e9;color:#214739;border-color:#487158}.pcb{height:clamp(225px,26vw,345px);background:#f1efe9}.revisions article>a:first-child{display:block}.revisions article>a:first-child:focus-visible{outline:3px solid #334c3d}

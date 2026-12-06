@@ -1,0 +1,18 @@
+{
+  "size_mm": [
+    72,
+    70
+  ],
+  "corner_radius_mm": 2,
+  "outline_lines": 4,
+  "outline_arcs": 4,
+  "plated_drills_match_CAD": 207,
+  "smallest_plated_drill_mm": 0.3,
+  "nonplated_drills": 0,
+  "fitted_BOM_refs": 50,
+  "schematic_PCB_parity_findings": 0,
+  "cut_bridges_and_mask_openings_verified": 7,
+  "dedicated_test_pads_verified": 14,
+  "named_nets_with_probe_access": 46,
+  "CAM_simulated_open_links_with_expected_isolation": 7
+}

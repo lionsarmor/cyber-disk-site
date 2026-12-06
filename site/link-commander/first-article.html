@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>First-article test plan · Link Commander</title><style>body{max-width:900px;margin:auto;padding:2rem;color:#172d35;background:#faf8f3;font:16px/1.65 system-ui}a{color:#175960}h1,h2{line-height:1.15}h1{font-size:clamp(2.2rem,6vw,4.2rem)}th,td{border-bottom:1px solid #c6c9bd;text-align:left;padding:.45rem}table{border-collapse:collapse}article{overflow-x:auto}img{width:100%;height:auto}</style><main><a href="final-checks.html">← Prototype order checks</a><article><h1>Link Commander prototype order review</h1>
+<h2>Order scope</h2>
+<p>The 6 December 2026 files are ready for a fabricator's bare-board DFM review and a small engineering build. Order H and I as separate 2-layer FR-4 boards, 1.6 mm finished thickness, 1 oz copper. Keep both mask and silkscreen layers. Include electrical net testing in the quote. Green mask is shown in the previews. The board house must confirm its drill, clearance, routing and mask capabilities against the uploaded files.</p>
+<table>
+<thead>
+<tr>
+  <th></th>
+  <th>Rev H dual</th>
+  <th>Rev I dongle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Routed outline</td>
+  <td>72 × 70 mm, four R2 mm corners</td>
+  <td>20 × 40 mm, four R1 mm corners</td>
+</tr>
+<tr>
+  <td>Fitted components</td>
+  <td>50 through-hole, plus two optional MCU sockets</td>
+  <td>23, including through-hole USB-A and underside C13</td>
+</tr>
+<tr>
+  <td>Plated drills</td>
+  <td>207, smallest 0.30 mm</td>
+  <td>37, smallest 0.25 mm</td>
+</tr>
+<tr>
+  <td>Independently matched connected pins</td>
+  <td>208</td>
+  <td>85</td>
+</tr>
+</tbody>
+</table>
+<h2>Changes and checks</h2>
+<p>Both revisions have a dedicated 100 nF ceramic on the fused input of each USB power switch. C10 and H C110 remain on the switched outputs. H C6/C106 now use the TDK FG16X7R1E106KRT06 radial 10 µF X7R ceramic on the existing 2.5 mm lead pitch. The previous tantalum part had a listed 2.5 Ω ESR against a 1 Ω electrical-table limit. The TDK impedance graph supports its selection as a prototype component. Effective capacitance under bias, frequency and temperature and actual rail stability still require measurement. The surface-mount dongle capacitor C13 sits directly behind U3, connected by a local supply via and a ground via.</p>
+<p>Fresh KiCad 10.0.8 ERC, refilled-zone DRC and schematic-to-board comparison returned zero findings under the saved project rules. The fitted purchasing BOM, native schematic BOM, pin maps and canonical circuit agree. An independent Gerber/Excellon parse found four tangent corner arcs and four straight edges per board and matched every plated drill to its CAD coordinate and diameter. On H it also found each of the seven cuttable copper necks, their mask openings and both solder lands, and all 14 dedicated probe pads. Removing each bridge in a separate CAM connectivity calculation isolated the documented terminal while preserving the opposite side. The bare-board ZIP includes seven Gerber layers, both drill files, job and drill report. PCB assembly and stencil ordering use different files.</p>
+<p>Rev H handles a keyboard and a mouse at once. Each PIC32 has its own port-powered input, regulated logic supply and protected USB receiver output. The grounds join. Rev I handles one keyboard or one mouse with its role set by firmware. Its USB-A socket solders through the board. Program J3 with the assembled PCB outside the tray. H's ICSP contacts can also be reached from above with the lid open.</p>
+<h2>Bench sequence before a final build</h2>
+<ol>
+<li>Fabricate a small lot and assemble one of each. Check the vendor's preview against the outline, USB shell holes and top and bottom masks. Ask the fabricator to confirm H's exposed 0.20 mm jumper necks. For I assembly, allow for the underside 0603 C13 and the six bottom ICSP contacts.</li>
+<li>With power removed, inspect polarity, USB connector numbering, soldering and cable mapping. Check continuity through every closed jumper, resistance from supply to ground, and H's separate +5 V inputs. Record the readings. Verify the cable end-to-end before plugging it into the computer.</li>
+<li>Start each channel with an independently current-limited regulated 5 V bench source, no receiver and no X16 connection. Check regulated 3.3 V, VCAP against the MCU requirement, reset and default-off USB VBUS. Stop if current limiting persists or a rail is out of specification. On H test each input alone, then both together, and check that an unpowered input is not driven.</li>
+<li>Connect ICSP with target power supplied by the fixture. Confirm the target ID, flash and verify a test image. Verify crystal/PLL startup, receiver power enable, USB enumeration, PS/2 bidirectional commands, disconnect/reconnect and fault recovery. Measure receiver inrush, steady current and VBUS droop on a scope. Compare them with the actual X16 revision's per-port budget before connecting it. Use existing connector pads for USB measurements and a low-capacitance probe for oscillator work.</li>
+<li>Print the plastic trays and lids. The front stops now extend past the corner tangent points. The revised CAD checks found zero modeled interference and nominal top clearance of 0.905 mm on H and 1.275 mm on I. Measure the installed parts, check solder-tail clearance, snap retention, cable pull and USB access. Test the direct plug in adjacent X16 sockets with a physical insert. The cabled I version is available for the first fit.</li>
+<li>Log the PCB and firmware revisions, receiver models, current and waveforms, and enclosure results. Working bridge firmware and successful physical first articles remain prerequisites for selling a functional adapter.</li>
+</ol>
+<h2>Component references</h2>
+<p><a href="https://www.ti.com/lit/ds/symlink/tps2041.pdf">TI TPS2041</a> · <a href="https://www.ti.com/lit/ds/symlink/tps2051b.pdf">TI TPS2051B</a> · <a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/PIC32MX1XX2XX283644-PIN_Datasheet_DS60001168L.pdf">Microchip PIC32MX, Table 30-15</a> · <a href="https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/lead-mlcc/chara_sheet/fg16x7r1e106krt06.pdf">TDK component characterization</a></p>
+</article></main></html>

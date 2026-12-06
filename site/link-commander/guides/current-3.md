@@ -1,3 +1,5 @@
+Current board updates and prototype order checks are in [the December engineering review](../AUDIT.md). The following notes document the original design.
+
 # Link Commander engineering review -2026-11-04
 
 Scope: Mouser-sourced electronics, receiver-based wireless USB keyboard/mouse to Commander X16 PS2. H is a literal through-hole dual-controller carrier; I is a compact one-device SMT dongle PCB. Original D/E/F/G project files were not changed.

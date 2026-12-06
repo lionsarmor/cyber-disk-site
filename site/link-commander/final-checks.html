@@ -1,58 +1,47 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pre-order findings, checked KiCad projects and matched fabrication files for the two current Link Commander boards.">
-  <title>Link Commander · Final order checks</title>
-  <link rel="stylesheet" href="../workshop/catalog.css">
-  <link rel="stylesheet" href="review.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Pre-order findings, checked KiCad projects and matched fabrication files for the two current Link Commander boards." name="description"/>
+<title>Link Commander · Final order checks</title>
+<link href="../workshop/catalog.css" rel="stylesheet"/>
+<link href="review.css?v=rounded-3" rel="stylesheet"/>
 </head>
 <body>
-  <header>
-    <a href="../"><img src="branding/roddy.svg" alt="RODDY hardware workshop"></a>
-    <nav aria-label="Link Commander"><a href="../">Hardware workshop</a> / <a href="index.html">Link Commander</a></nav>
-  </header>
-  <main>
-    <div class="intro">
-      <div><h1>Final order checks<span>.</span></h1><p>Link Commander is designed to convert USB keyboard or mouse input for the Commander X16. The 6 December 2026 review covers both current prototypes.</p></div>
-      <div class="decision"><strong>Ordering on hold</strong><p>Both USB power switches need local input bypass capacitors. Rev H also needs a decision on the core regulator capacitors.</p><a href="review/hardware-audit.pdf">Read the engineering audit (PDF)</a></div>
-    </div>
-    <div class="revisions">
-      <article id="rev-h">
-        <img class="pcb" src="review/rev-h/board.webp" alt="Rev H PCB with two DIP controllers and two USB-A sockets">
-        <section>
-          <h2>Rev H · Through-hole dual</h2>
-          <p>One 72 × 70 mm board hosts a keyboard and mouse together. Each controller draws power from its own PS/2 lead. The two channels share ground.</p>
-          <h3>Before a prototype order</h3>
-          <ul>
-            <li>Add a 0.01–0.1 µF ceramic from IN to ground at U3 and U103. The nearest input capacitor is 11.13 mm from the closest switch input pad.</li>
-            <li>Resolve C6/C106. The selected 2.5 Ω parts meet the datasheet’s 3 Ω guidance, while its electrical table cites 1 Ω. Confirm the requirement or qualify a lower-ESR through-hole part.</li>
-            <li>Use the 48 fitted parts in the purchasing BOM. The two DIP sockets are optional. Q3/Q103 invert USB enable; the other four MOSFETs translate PS/2 signals.</li>
-          </ul>
-          <div class="files"><a href="boards.html#rev-h">Inspect H drawings and board</a><a href="review/rev-h/rev-h-KICAD.zip">KiCad project</a><a href="review/rev-h/rev-h-bare-pcb-review.zip">Bare-board fabrication ZIP</a><a href="review/rev-h/BOM-MOUSER.csv">Purchasing BOM</a><a href="review/rev-h/PIN-MAP.csv">Pin map</a><a href="review/rev-h/SHA256SUMS.txt">File checksums</a></div>
-        </section>
-      </article>
-      <article id="rev-i">
-        <img class="pcb" src="review/rev-i/board.webp" alt="Rev I compact PCB with one surface-mount controller and one USB-A socket">
-        <section>
-          <h2>Rev I · Small SMT dongle</h2>
-          <p>One 20 × 40 mm board hosts a keyboard or a mouse. Firmware sets its role. Two devices require two dongles. The shell can use a short lead or a captured plug.</p>
-          <h3>Before a prototype order</h3>
-          <ul>
-            <li>Add a 0.01–0.1 µF ceramic from IN to ground at U3. The nearest input capacitor is 12.12 mm away. Keep C10 on the switched output.</li>
-            <li>Plan programming before assembly. J3’s six 1.27 mm-pitch pads face the solid tray floor. Program the bare PCB or provide underside fixture access.</li>
-            <li>Use the 22 fitted parts in the purchasing BOM. J2 is a wire termination, J3 is bare programming copper, and the QFN controller solders directly to the board.</li>
-          </ul>
-          <div class="files"><a href="boards.html#rev-i">Inspect I drawings and board</a><a href="review/rev-i/rev-i-KICAD.zip">KiCad project</a><a href="review/rev-i/rev-i-bare-pcb-review.zip">Bare-board fabrication ZIP</a><a href="review/rev-i/BOM-MOUSER.csv">Purchasing BOM</a><a href="review/rev-i/PIN-MAP.csv">Pin map</a><a href="review/rev-i/SHA256SUMS.txt">File checksums</a></div>
-        </section>
-      </article>
-    </div>
-    <section class="evidence">
-      <div><h2>Checks completed</h2><p>KiCad 10.0.8 reported zero configured copper-rule violations, unrouted items and schematic electrical-rule findings on both boards. The audit records separate parity warnings.</p>
-      <p>All 176 connected H pins and 83 connected I pins matched across circuit, schematic and PCB. Each fitted manufacturer part number and quantity matched its purchasing CSV. The fabrication ZIPs here match the audited project manifest file by file.</p></div>
-      <div><h2>After the layout changes</h2><p>Refill copper, rerun electrical and layout checks, and regenerate Gerbers, drills and the BOM together. Confirm the revised package with the fabricator before ordering a prototype.</p><p>On the first articles, measure receiver startup current, voltage droop and fault recovery on a current-limited fixture. Establish the available X16 port current before host connection. Verify firmware enumeration, PS/2 traffic and physical fit before a batch order.</p></div>
-    </section>
-  </main>
+<header>
+<a href="../"><img alt="RODDY hardware workshop" src="branding/roddy.svg"/></a>
+<nav aria-label="Link Commander"><a href="../">Hardware workshop</a> / <a href="index.html">Link Commander</a></nav>
+</header>
+<main>
+<div class="intro">
+<div><h1>Prototype order checks<span>.</span></h1><p>Link Commander connects USB keyboards and mice to the Commander X16’s PS/2 ports. Both December boards have rounded corners and matched fabrication files.</p></div>
+<div class="decision"><strong>Ready for a bare-board prototype quote</strong><p>Use a separate 2-layer, 1.6 mm FR-4, 1 oz order for each design. Assemble one of each before committing to a batch.</p><a href="first-article.html">First-article test plan →</a></div>
+</div>
+<div class="revisions">
+<article id="rev-h">
+<a href="index.html?model=pcb%2Frev-h"><img alt="Full-color CAD rendering of the dual through-hole board with two USB ports" class="pcb" src="review/rev-h/board.webp"/></a>
+<section>
+<h2>Rev H · Through-hole dual</h2>
+<p>One 72 × 70 mm board hosts a keyboard and mouse together. Each controller draws power from its own PS/2 lead. The two channels share ground.</p>
+<h3>Layout and bench access</h3>
+<ul><li>Four 2 mm corner radii. Each channel has local switch-input bypassing and a 10 µF radial ceramic on VCAP.</li><li>Seven normally closed cut links and 14 dedicated test pads. The probe map covers all 46 named nets. Both PS/2 cables have separate DATA and CLOCK links.</li><li>50 fitted through-hole parts. Program through J3 and J103. Two optional DIP sockets ease controller replacement.</li></ul>
+<div class="files"><a href="boards.html#rev-h">Inspect H drawings and board</a><a href="review/rev-h/rev-h-KICAD.zip">KiCad project</a><a href="review/rev-h/rev-h-bare-pcb-review.zip">Bare-board fabrication ZIP</a><a href="review/rev-h/BOM-MOUSER.csv">Purchasing BOM</a><a href="review/rev-h/PIN-MAP.csv">Pin map</a><a href="review/rev-h/SHA256SUMS.txt">File checksums</a><a href="index.html?model=pcb%2Frev-h">Rotate the full-color PCB</a><a href="review/rev-h/underside.webp">Underside detail</a><a href="index.html?model=enclosure%2Fh">Inspect the shell</a><a href="review/rev-h/rework.html">Cut-link guide and probe map</a></div>
+</section>
+</article>
+<article id="rev-i">
+<a href="index.html?model=pcb%2Frev-i"><img alt="Full-color CAD rendering of the small SMT dongle with one USB port" class="pcb" src="review/rev-i/board.webp"/></a>
+<section>
+<h2>Rev I · Small SMT dongle</h2>
+<p>One 20 × 40 mm board hosts a keyboard or a mouse. Firmware sets its role. Two devices require two dongles. The shell can use a short lead or a captured plug.</p>
+<h3>Layout and bench access</h3>
+<ul><li>Four 1 mm corner radii. C13 is a 100 nF underside ceramic directly behind the USB power switch.</li><li>23 fitted components. Check underside C13 and the six J3 programming contacts before seating the board in its tray.</li><li>Choose the short-cable shell or inspect the captured-plug concept. Confirm plug and adjacent-port fit with physical samples.</li></ul>
+<div class="files"><a href="boards.html#rev-i">Inspect I drawings and board</a><a href="review/rev-i/rev-i-KICAD.zip">KiCad project</a><a href="review/rev-i/rev-i-bare-pcb-review.zip">Bare-board fabrication ZIP</a><a href="review/rev-i/BOM-MOUSER.csv">Purchasing BOM</a><a href="review/rev-i/PIN-MAP.csv">Pin map</a><a href="review/rev-i/SHA256SUMS.txt">File checksums</a><a href="index.html?model=pcb%2Frev-i">Rotate the full-color PCB</a><a href="review/rev-i/underside.webp">Underside detail</a><a href="index.html?model=enclosure%2Fi">Inspect the shell</a></div>
+</section>
+</article>
+</div>
+<section class="evidence"><div><h2>Verified in the order files</h2><p>KiCad returned zero electrical, layout, unrouted and schematic-parity findings on both designs. The purchasing BOM and native schematic BOM agree. Gerber and drill checks matched all 207 plated holes on H and 37 on I.</p><p>For each H cut link, the exported copper was checked closed and with its neck removed. Removing it isolated the terminal listed in the guide.</p></div><div><h2>Before a store release</h2><p>Power one assembled board of each version from a current-limited fixture. Verify rails, USB power switching and programming, then test receiver enumeration and PS/2 traffic with working firmware. Check the X16 port current budget and fit the printed shells on real hardware.</p><a href="first-article.html">Read the bring-up sequence →</a></div></section>
+</main>
 </body>
 </html>

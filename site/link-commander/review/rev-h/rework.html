@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rework and probe guide · Link Commander</title><style>body{max-width:900px;margin:auto;padding:2rem;color:#172d35;background:#faf8f3;font:16px/1.65 system-ui}a{color:#175960}h1,h2{line-height:1.15}h1{font-size:clamp(2.2rem,6vw,4.2rem)}th,td{border-bottom:1px solid #c6c9bd;text-align:left;padding:.45rem}table{border-collapse:collapse}article{overflow-x:auto}img{width:100%;height:auto}</style><main><a href="../../final-checks.html">← Prototype order checks</a><article><h1>Rev H rework and probe guide</h1>
+<p>Work on the bare assembly with both PS/2 leads, both receivers and the programmer disconnected. The seven SJ positions arrive closed. Each has two 1.2 mm solder lands spaced 1.8 mm center to center, joined by a 0.20 mm copper neck exposed through the underside mask. The SJ identifier is printed beside the link.</p>
+<p>Cut only the neck between the two round lands. Inspect under magnification and check across the two lands with a meter. A remaining low-resistance path can also run through populated components. Verify the wire destination against the pin map before applying power. Tin the isolated land, solder the insulated bodge wire and secure it to relieve strain. To restore the original circuit, remove the bodge wire and bridge the gap with solder or a short tinned wire, then check continuity. Keep all seven links closed for normal operation.</p>
+<p>Pad 1 and pad 2 coordinates below are in millimeters from the left and USB edges viewed from the component side. With the USB edge still at the top, mirror X as 72 − X when looking at the underside.</p>
+<table>
+<thead>
+<tr>
+  <th>Mark</th>
+  <th>Signal</th>
+  <th>Pad 1 (X, Y)</th>
+  <th>Pad 2 (X, Y)</th>
+  <th>Isolated terminal after cutting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>SJ1</td>
+  <td>K_PS2_DATA</td>
+  <td>21.60, 63.50</td>
+  <td>23.40, 63.50</td>
+  <td>Pad 1 to J2.1</td>
+</tr>
+<tr>
+  <td>SJ2</td>
+  <td>K_PS2_CLK</td>
+  <td>31.35, 65.75</td>
+  <td>33.15, 65.75</td>
+  <td>Pad 1 to J2.4</td>
+</tr>
+<tr>
+  <td>SJ4</td>
+  <td>K_CLK_3V3</td>
+  <td>22.99, 57.31</td>
+  <td>24.26, 58.58</td>
+  <td>Pad 1 to U1.17</td>
+</tr>
+<tr>
+  <td>SJ6</td>
+  <td>K_USB_FAULT_N</td>
+  <td>29.53, 27.41</td>
+  <td>28.26, 28.68</td>
+  <td>Pad 2 to U1.11</td>
+</tr>
+<tr>
+  <td>SJ101</td>
+  <td>M_PS2_DATA</td>
+  <td>57.60, 63.50</td>
+  <td>59.40, 63.50</td>
+  <td>Pad 1 to J102.1</td>
+</tr>
+<tr>
+  <td>SJ102</td>
+  <td>M_PS2_CLK</td>
+  <td>67.35, 65.75</td>
+  <td>69.15, 65.75</td>
+  <td>Pad 1 to J102.4</td>
+</tr>
+<tr>
+  <td>SJ104</td>
+  <td>M_CLK_3V3</td>
+  <td>58.99, 57.31</td>
+  <td>60.26, 58.58</td>
+  <td>Pad 1 to U101.17</td>
+</tr>
+</tbody>
+</table>
+<p>Four links isolate the keyboard and mouse cable DATA and CLOCK conductors individually. SJ4 and SJ104 isolate the two MCU-side clock pins. SJ6 isolates the keyboard controller's USB-fault input. The mouse fault input can be probed at U103 pin 5. Leave default-off enable biasing intact. Keep power, ground, VCAP, crystal and USB differential traces intact during signal rerouting.</p>
+<p>The 14 round 1.5 mm TP lands have individual silk identifiers. TP8 and TP108 are on the component side. The other 12 are underneath. TP15 and TP115 are ground references in their respective channels. TEST-ACCESS.csv lists a contact for all 46 named nets, including the separated sides of each link. USB D+/D− and oscillator nodes use existing component contacts to avoid branches. Probe the oscillator only when the measurement justifies the probe loading.</p>
+<p><a href="TEST-ACCESS.csv">Download the 46-net probe map</a></p><a href="underside.webp"><img src="underside.webp" alt="Rev H underside with silk-marked service points"></a></article></main></html>

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "schematic_PCB_canonical_pins_agree": 208,
+  "physical_parts_including_USB_socket": 50,
+  "THT_only_PCB_parts": true,
+  "BOM_MPN_agreement": true,
+  "firmware_implemented": false,
+  "physical_validation": false
+}

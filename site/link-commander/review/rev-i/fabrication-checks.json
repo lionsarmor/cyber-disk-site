@@ -1,0 +1,14 @@
+{
+  "size_mm": [
+    20,
+    40
+  ],
+  "corner_radius_mm": 1,
+  "outline_lines": 4,
+  "outline_arcs": 4,
+  "plated_drills_match_CAD": 37,
+  "smallest_plated_drill_mm": 0.25,
+  "nonplated_drills": 0,
+  "fitted_BOM_refs": 23,
+  "schematic_PCB_parity_findings": 0
+}

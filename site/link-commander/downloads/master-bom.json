@@ -1,6 +1,6 @@
 {
   "project": "Link Commander",
-  "revision": "link-hi-r2",
+  "revision": "December H/I prototype PCBs",
   "checked": "H/I: November 2026; archived D\u2013G: October 2026 (project evidence)",
   "rows": [
     {
@@ -79,9 +79,9 @@
       "assembly": "Rev H \u00b7 Through-hole",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=PIC32MX270F256B-I%2FSP",
-      "notes": "U1 U101. Socketed SPDIP-28; native USB host. No SMD module. Mouser SKU: 579-32MX270F256BI/SP",
+      "notes": "U1 U101. Socketed SPDIP-28; native USB host. No SMD module. Mouser 579-32MX270F256BI/SP",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-H-02",
@@ -95,9 +95,9 @@
       "assembly": "Rev H \u00b7 Through-hole",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=MCP1700-3302E%2FTO",
-      "notes": "U2 U102. MCP1700 TO-92 per datasheet Table3-1:1GND2VIN3VOUT. SOT23 version is1GND2VOUT3VIN; do not reuse package mapping. Mouser SKU: 579-MCP1700-3302E/TO",
+      "notes": "U2 U102. MCP1700 TO-92 per datasheet Table3-1:1GND2VIN3VOUT. SOT23 version is1GND2VOUT3VIN; do not reuse package mapping. Mouser 579-MCP1700-3302E/TO",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-H-03",
@@ -111,9 +111,9 @@
       "assembly": "Rev H \u00b7 Through-hole",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=TPS2041P",
-      "notes": "U3 U103. Active LOW DIP switch; separate TN0702 inverter and10k pullup provide power-up-safe active-HIGH MCU control. Mouser SKU: 595-TPS2041P",
+      "notes": "U3 U103. Active LOW DIP switch; separate TN0702 inverter and10k pullup provide power-up-safe active-HIGH MCU control. Mouser 595-TPS2041P",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-H-04",
@@ -121,15 +121,15 @@
       "part": "TN0702N3-G",
       "mpn": "TN0702N3-G",
       "quantity": {
-        "h": 6
+        "h": 4
       },
       "unit": "each",
       "assembly": "Rev H \u00b7 Through-hole",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=TN0702N3-G",
-      "notes": "Q1 Q2 Q101 Q102 Q3 Q103. Bidirectional level shifter: 1 source LOW side; 2 gate 3V3; 3 drain PS/2. Rds guaranteed at 3V. Mouser SKU: 689-TN0702N3-G",
+      "notes": "Q1 Q2 Q101 Q102. Bidirectional level shifter: 1 source LOW side; 2 gate 3V3; 3 drain PS/2. Rds guaranteed at 3V. Mouser 689-TN0702N3-G",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-H-05",
@@ -143,9 +143,9 @@
       "assembly": "Rev H \u00b7 Through-hole",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=67643-0910",
-      "notes": "J1 J101. All contacts and retention tabs through-hole. Mouser SKU: 538-67643-0910",
+      "notes": "J1 J101. All contacts and retention tabs through-hole. Mouser 538-67643-0910",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-H-06",
@@ -159,9 +159,9 @@
       "assembly": "Rev H \u00b7 Through-hole",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=0251.250MXL",
-      "notes": "F1 F101. Axial leaded fuse. Not instantaneous current limiting; host protection/current budget still required. Mouser SKU: 576-0251.250MXL",
+      "notes": "F1 F101. Axial leaded fuse. Not instantaneous current limiting; host protection/current budget still required. Mouser 576-0251.250MXL",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-H-07",
@@ -175,9 +175,9 @@
       "assembly": "Rev H \u00b7 Through-hole",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=MFR-12FRF52-10K",
-      "notes": "R1 R2 R4 R5 R101 R102 R104 R105 R8 R108. Axial 1/6W metal film, body 3.4mm; formed 7.62mm pitch. Mouser SKU: 603-MFR-12FRF5210K",
+      "notes": "R1 R2 R4 R5 R101 R102 R104 R105 R8 R108. Axial 1/6W metal film, body 3.4mm; formed 7.62mm pitch. Mouser 603-MFR-12FRF5210K",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-H-08",
@@ -191,9 +191,9 @@
       "assembly": "Rev H \u00b7 Through-hole",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=C315C105K3R5TA",
-      "notes": "C1 C2 C101 C102. Leaded X7R; required LDO input/output bypass. Mouser SKU: 80-C315C105K3R",
+      "notes": "C1 C2 C101 C102. Leaded X7R; required LDO input/output bypass. Mouser 80-C315C105K3R",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-H-09",
@@ -201,31 +201,31 @@
       "part": "100nF 50V X7R",
       "mpn": "C315C104K5R5TA",
       "quantity": {
-        "h": 8
+        "h": 10
       },
       "unit": "each",
       "assembly": "Rev H \u00b7 Through-hole",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=C315C104K5R5TA",
-      "notes": "C3 C4 C5 C10 C103 C104 C105 C110. Local VDD/AVDD/VUSB3V3 or switch bypass. Mouser SKU: 80-C315C104K5R5TA",
+      "notes": "C3 C4 C5 C10 C103 C104 C105 C110 C13 C113. Local VDD/AVDD/VUSB3V3 or switch bypass. Mouser 80-C315C104K5R5TA",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-H-10",
       "supplier": "Mouser",
-      "part": "10uF 25V LOW ESR",
-      "mpn": "T350E106K025AT",
+      "part": "10uF 25V X7R",
+      "mpn": "FG16X7R1E106KRT06",
       "quantity": {
         "h": 2
       },
       "unit": "each",
       "assembly": "Rev H \u00b7 Through-hole",
       "status": "Prototype only",
-      "url": "https://www.mouser.com/c/?q=T350E106K025AT",
-      "notes": "C6 C106. Tantalum ESR2.5ohm, within MCU<=3ohm requirement. VCAP is NOT a supply rail. Mouser SKU: 80-T350E106K025AT",
+      "url": "https://www.mouser.com/c/?q=FG16X7R1E106KRT06",
+      "notes": "C6 C106. Nonpolar radial MLCC, 2.5 mm pitch. Check effective VCAP capacitance and core-rail startup on first article. Mouser 810-FG16X7R1E106KRT6",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-H-11",
@@ -239,9 +239,9 @@
       "assembly": "Rev H \u00b7 Through-hole",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=EEU-FR1E151",
-      "notes": "C7 C107. Minimum120uF at -20% tolerance. Behind soft-start switch. Startup still requires measurement. Mouser SKU: 667-EEU-FR1E151",
+      "notes": "C7 C107. Minimum120uF at -20% tolerance. Behind soft-start switch. Startup still requires measurement. Mouser 667-EEU-FR1E151",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-H-12",
@@ -255,9 +255,9 @@
       "assembly": "Rev H \u00b7 Through-hole",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=ECS-80-18-4X",
-      "notes": "Y1 Y101. Crystal required for accurate USB host clock; USB PLL input8MHz /2, enable PLL48MHz. Mouser SKU: 520-HCU800-18X",
+      "notes": "Y1 Y101. Crystal required for accurate USB host clock; USB PLL input8MHz /2, enable PLL48MHz. Mouser 520-HCU800-18X",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-H-13",
@@ -271,9 +271,9 @@
       "assembly": "Rev H \u00b7 Through-hole",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=C315C270J5G5TA",
-      "notes": "C11 C12 C111 C112. CL approx27/2+4.5=18pF; tune from measured stray capacitance and crystal startup. Mouser SKU: 80-C315C270J5G",
+      "notes": "C11 C12 C111 C112. CL approx27/2+4.5=18pF; tune from measured stray capacitance and crystal startup. Mouser 80-C315C270J5G",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-H-14",
@@ -287,9 +287,9 @@
       "assembly": "Rev H \u00b7 Through-hole",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=1-2199298-9",
-      "notes": "U1/U101 socket. Optional serviceability; IC may be soldered directly for absolute minimum part count. Omit socket3D body if omitted. Mouser SKU: 571-1-2199298-9",
+      "notes": "U1/U101 socket. Optional serviceability; IC may be soldered directly for absolute minimum part count. Omit socket3D body if omitted. Mouser 571-1-2199298-9",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-I-01",
@@ -303,9 +303,9 @@
       "assembly": "Rev I \u00b7 SMT",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=PIC32MX270F256B-I%2FML",
-      "notes": "U1. QFN-28 plus exposed pad29 GND; pad numbering differs from DIP. Native USB host. Mouser SKU: 579-32MX270F256BI/ML",
+      "notes": "U1. QFN-28 plus exposed pad29 GND; pad numbering differs from DIP. Native USB host. Mouser 579-32MX270F256BI/ML",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-I-02",
@@ -319,9 +319,9 @@
       "assembly": "Rev I \u00b7 SMT",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=MCP1700T-3302E%2FTT",
-      "notes": "U2. SOT23: pin1 GND pin2 VOUT pin3 VIN. Verify exact package ordering. Mouser SKU: 579-MCP1700T3302E/TT",
+      "notes": "U2. SOT23: pin1 GND pin2 VOUT pin3 VIN. Verify exact package ordering. Mouser 579-MCP1700T3302E/TT",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-I-03",
@@ -335,9 +335,9 @@
       "assembly": "Rev I \u00b7 SMT",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=TPS2051BDBVR",
-      "notes": "U3. TPS2051B DBV per TI Table5-1:1OUT2GND3OC4EN5IN. Active HIGH enable. Not DIP pinout. Mouser SKU: 595-TPS2051BDBVR",
+      "notes": "U3. TPS2051B DBV per TI Table5-1:1OUT2GND3OC4EN5IN. Active HIGH enable. Not DIP pinout. Mouser 595-TPS2051BDBVR",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-I-04",
@@ -351,9 +351,9 @@
       "assembly": "Rev I \u00b7 SMT",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=BSS138",
-      "notes": "Q1 Q2. SOT23:1gate2source3drain. Source to low-voltage MCU; drain to PS/2. Not TN0702 pin numbering. Mouser SKU: 512-BSS138",
+      "notes": "Q1 Q2. SOT23:1gate2source3drain. Source to low-voltage MCU; drain to PS/2. Not TN0702 pin numbering. Mouser 512-BSS138",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-I-05",
@@ -367,9 +367,9 @@
       "assembly": "Rev I \u00b7 Through-hole connector",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=67643-0910",
-      "notes": "J1. All contacts and retention tabs through-hole. Mouser SKU: 538-67643-0910",
+      "notes": "J1. All contacts and retention tabs through-hole. Mouser 538-67643-0910",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-I-06",
@@ -383,9 +383,9 @@
       "assembly": "Rev I \u00b7 SMT",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=0451.250MRL",
-      "notes": "F1. 250mA fast SMD fuse; does not replace source current qualification. Mouser SKU: 576-0451.250MRL",
+      "notes": "F1. 250mA fast SMD fuse; does not replace source current qualification. Mouser 576-0451.250MRL",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-I-07",
@@ -399,9 +399,9 @@
       "assembly": "Rev I \u00b7 SMT",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=RC0603FR-0710KL",
-      "notes": "R1 R2 R4 R5. 10k 1%0603; only required reset/enable/PS2 pullups. Mouser SKU: 603-RC0603FR-0710KL",
+      "notes": "R1 R2 R4 R5. 10k 1%0603; only required reset/enable/PS2 pullups. Mouser 603-RC0603FR-0710KL",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-I-08",
@@ -415,9 +415,9 @@
       "assembly": "Rev I \u00b7 SMT",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=C0603C105K3RACTU",
-      "notes": "C1 C2. 1uF25V X7R0603; validate effective output capacitance versus LDO minimum. Mouser SKU: 80-C0603C105K3R",
+      "notes": "C1 C2. 1uF25V X7R0603; validate effective output capacitance versus LDO minimum. Mouser 80-C0603C105K3R",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-I-09",
@@ -425,15 +425,15 @@
       "part": "100nF 50V X7R",
       "mpn": "C0603C104K5RACTU",
       "quantity": {
-        "i": 4
+        "i": 5
       },
       "unit": "each",
       "assembly": "Rev I \u00b7 SMT",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=C0603C104K5RACTU",
-      "notes": "C3 C4 C5 C10. Local VDD/AVDD/VUSB3V3 or switch bypass. Mouser SKU: 80-C0603C104K5R",
+      "notes": "C3 C4 C5 C10 C13. Local VDD/AVDD/VUSB3V3 or switch bypass. Mouser 80-C0603C104K5R",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-I-10",
@@ -447,9 +447,9 @@
       "assembly": "Rev I \u00b7 SMT",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=C1206C106K3RACTU",
-      "notes": "C6. 1206 low-ESR MLCC; VCAP~1.8V. Validate effective capacitance incl.bias/temp/tolerance meets8-15uF. Mouser SKU: 80-C1206C106K3R",
+      "notes": "C6. 1206 low-ESR MLCC; VCAP~1.8V. Validate effective capacitance incl.bias/temp/tolerance meets8-15uF. Mouser 80-C1206C106K3R",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-I-11",
@@ -463,9 +463,9 @@
       "assembly": "Rev I \u00b7 SMT",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=EEE-FK1A151P",
-      "notes": "C7. 150uF10V SMD6.3diameter5.8height, USB switch output. Minimum120uF at -20%. Mouser SKU: 667-EEE-FK1A151P",
+      "notes": "C7. 150uF10V SMD6.3diameter5.8height, USB switch output. Minimum120uF at -20%. Mouser 667-EEE-FK1A151P",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-I-12",
@@ -479,9 +479,9 @@
       "assembly": "Rev I \u00b7 SMT",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=ECS-80-10-33-CHN-TR",
-      "notes": "Y1. 8MHz CL10pF; ground case pads2/4. Load capacitors12pF assuming4pF stray. Verify drive/startup. Mouser SKU: 520-ECS-80-1033CHNTR",
+      "notes": "Y1. 8MHz CL10pF; ground case pads2/4. Load capacitors12pF assuming4pF stray. Verify drive/startup. Mouser 520-ECS-80-1033CHNTR",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-I-13",
@@ -495,9 +495,9 @@
       "assembly": "Rev I \u00b7 SMT",
       "status": "Prototype only",
       "url": "https://www.mouser.com/c/?q=C0603C120J5GACTU",
-      "notes": "C11 C12. 12pF +12pF gives6pF plus estimated4pF stray. Tune on prototype. Mouser SKU: 80-C0603C120J5G",
+      "notes": "C11 C12. 12pF +12pF gives6pF plus estimated4pF stray. Tune on prototype. Mouser 80-C0603C120J5G",
       "alternative": "",
-      "evidence": "New H/I engineering BOM, November 2026. Current inventory and supplier fit require confirmation."
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     },
     {
       "id": "LC-H-CASE",
@@ -1504,6 +1504,22 @@
       "alternative": "",
       "evidence": "Rev G staged home-build documents",
       "id": "LC060"
+    },
+    {
+      "id": "LC-H-INV",
+      "supplier": "Mouser",
+      "part": "TN0702N3-G",
+      "mpn": "TN0702N3-G",
+      "quantity": {
+        "h": 2
+      },
+      "unit": "each",
+      "assembly": "Rev H \u00b7 Through-hole",
+      "status": "Prototype only",
+      "url": "https://www.mouser.com/c/?q=TN0702N3-G",
+      "notes": "Q3 Q103. Enable inverter: source GND, gate MCU_USB_EN with10k pulldown, drain /EN with10k5V_FUSED pullup. No5V MCU backfeed. Mouser 689-TN0702N3-G",
+      "alternative": "",
+      "evidence": "6 December 2026 checked purchasing BOM. Verify availability when ordering."
     }
   ]
 }

@@ -1,17 +1,21 @@
 {
   "project": "Link Commander",
   "domain": "link.roddy.world",
-  "intro": "Rev H is the through-hole dual board. Rev I is the small SMT dongle. Both are on hold for pre-order review.",
+  "intro": "Two current designs for first-article boards. Rev H handles both channels. Rev I handles one device per dongle.",
   "sourceCommit": "acaffa59ced709a2c3e67e30161821e2651de80b",
   "boards": [
     {
       "id": "rev-h",
       "title": "Rev H \u00b7 Dual through-hole \u00b7 CURRENT",
-      "status": "Current prototype \u00b7 order on hold",
+      "status": "Bare-PCB first article \u00b7 CAD checked",
       "fabrication": "prototype",
-      "note": "Review the open electrical items before ordering this board. 72 \u00d7 70 mm PCB. Two independent PIC32MX270 channels, keyboard AND mouse, 48 fitted through-hole PCB parts. No working firmware or physical qualification. Verify port current budget, PS/2 cable or captured insert fit and first-article measurements before a product release.",
+      "note": "Four R2 mm corners, 14 dedicated test pads and seven cut links. Use the fabrication ZIP for a prototype quote. Functional and physical qualification is pending.",
       "model": "pcb/rev-h",
       "previews": [
+        {
+          "label": "Assembled board",
+          "url": "review/rev-h/board.webp"
+        },
         {
           "label": "Schematic",
           "url": "boards/rev-h/schematic/link-commander.svg"
@@ -23,6 +27,10 @@
         {
           "label": "PCB back",
           "url": "boards/rev-h/back.svg"
+        },
+        {
+          "label": "Plastic shell",
+          "url": "review/rev-h/shell.webp"
         }
       ],
       "files": [
@@ -33,21 +41,21 @@
         },
         {
           "label": "KiCad PCB",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-h/kicad/link-commander.kicad_pcb",
+          "url": "review/rev-h/link-commander.kicad_pcb",
           "type": "source"
         },
         {
           "label": "KiCad schematic",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-h/kicad/link-commander.kicad_sch",
+          "url": "review/rev-h/link-commander.kicad_sch",
           "type": "source"
         },
         {
           "label": "Schematic PDF",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-h/schematic.pdf",
+          "url": "review/rev-h/schematic.pdf",
           "type": "preview"
         },
         {
-          "label": "Audited bare-PCB Gerbers and drills \u00b7 review only",
+          "label": "Bare-PCB first-article Gerbers and drills",
           "url": "review/rev-h/rev-h-bare-pcb-review.zip",
           "type": "fabrication"
         },
@@ -63,46 +71,60 @@
         },
         {
           "label": "Board instructions",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-h/documents/README.md",
+          "url": "review/rev-h/README.md",
           "type": "reference"
         },
         {
           "label": "DRC report",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-h/documents/drc.txt",
+          "url": "review/rev-h/drc.txt",
           "type": "reference"
         },
         {
           "label": "ERC report",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-h/documents/erc.txt",
+          "url": "review/rev-h/erc.txt",
           "type": "reference"
         },
         {
           "label": "Canonical/netlist audit",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-h/documents/netlist-audit.json",
+          "url": "review/rev-h/netlist-audit.json",
           "type": "reference"
         },
         {
           "label": "Read before ordering",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-h/READ_BEFORE_ORDER.txt",
+          "url": "review/rev-h/READ_BEFORE_ORDERING.txt",
           "type": "reference"
         },
         {
           "label": "File checksums",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-h/SHA256SUMS.txt",
+          "url": "review/rev-h/SHA256SUMS.txt",
           "type": "reference"
+        },
+        {
+          "label": "Rework and probe guide",
+          "type": "reference",
+          "url": "review/rev-h/rework.html"
+        },
+        {
+          "label": "Test access by net",
+          "type": "reference",
+          "url": "review/rev-h/TEST-ACCESS.csv"
         }
       ],
-      "sourceCommit": "acaffa59ced709a2c3e67e30161821e2651de80b",
-      "sourceSha256": "4aaa4bc32f4557118071c4d8a8194fdc82d9b751e2afa22d0772c47ce03428fa"
+      "sourceCommit": "1a7b10b8ed283a454dd5e53a549ecd4b06dbe838",
+      "sourceSha256": "caa2011ac6b09fe5255a4633b2859b2a6363acdc05a4d408fb6d84a951881612"
     },
     {
       "id": "rev-i",
       "title": "Rev I \u00b7 Compact dongle \u00b7 CURRENT",
-      "status": "Current prototype \u00b7 order on hold",
+      "status": "Bare-PCB first article \u00b7 CAD checked",
       "fabrication": "prototype",
-      "note": "Review the open electrical items before ordering this board. 20 \u00d7 40 mm PCB. One keyboard OR mouse per dongle, 22 fitted PCB parts. SMT electronics; through-hole USB socket. No working firmware or physical qualification. Verify port current budget, PS/2 cable or captured insert fit and first-article measurements before a product release.",
+      "note": "Four R1 mm corners. C13 and J3 are underneath. Use the fabrication ZIP for a prototype quote. Functional and physical qualification is pending.",
       "model": "pcb/rev-i",
       "previews": [
+        {
+          "label": "Assembled board",
+          "url": "review/rev-i/board.webp"
+        },
         {
           "label": "Schematic",
           "url": "boards/rev-i/schematic/link-commander.svg"
@@ -114,6 +136,10 @@
         {
           "label": "PCB back",
           "url": "boards/rev-i/back.svg"
+        },
+        {
+          "label": "Plastic shell",
+          "url": "review/rev-i/shell.webp"
         }
       ],
       "files": [
@@ -124,21 +150,21 @@
         },
         {
           "label": "KiCad PCB",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-i/kicad/link-commander.kicad_pcb",
+          "url": "review/rev-i/link-commander.kicad_pcb",
           "type": "source"
         },
         {
           "label": "KiCad schematic",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-i/kicad/link-commander.kicad_sch",
+          "url": "review/rev-i/link-commander.kicad_sch",
           "type": "source"
         },
         {
           "label": "Schematic PDF",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-i/schematic.pdf",
+          "url": "review/rev-i/schematic.pdf",
           "type": "preview"
         },
         {
-          "label": "Audited bare-PCB Gerbers and drills \u00b7 review only",
+          "label": "Bare-PCB first-article Gerbers and drills",
           "url": "review/rev-i/rev-i-bare-pcb-review.zip",
           "type": "fabrication"
         },
@@ -154,37 +180,37 @@
         },
         {
           "label": "Board instructions",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-i/documents/README.md",
+          "url": "review/rev-i/README.md",
           "type": "reference"
         },
         {
           "label": "DRC report",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-i/documents/drc.txt",
+          "url": "review/rev-i/drc.txt",
           "type": "reference"
         },
         {
           "label": "ERC report",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-i/documents/erc.txt",
+          "url": "review/rev-i/erc.txt",
           "type": "reference"
         },
         {
           "label": "Canonical/netlist audit",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-i/documents/netlist-audit.json",
+          "url": "review/rev-i/netlist-audit.json",
           "type": "reference"
         },
         {
           "label": "Read before ordering",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-i/READ_BEFORE_ORDER.txt",
+          "url": "review/rev-i/READ_BEFORE_ORDERING.txt",
           "type": "reference"
         },
         {
           "label": "File checksums",
-          "url": "https://raw.githubusercontent.com/lionsarmor/link-commander-site/3b33eab1ce4859c763fc736a5ca4ee1ed6912f9d/site/boards/rev-i/SHA256SUMS.txt",
+          "url": "review/rev-i/SHA256SUMS.txt",
           "type": "reference"
         }
       ],
-      "sourceCommit": "acaffa59ced709a2c3e67e30161821e2651de80b",
-      "sourceSha256": "8fdf9f5e2174ea25bb9386a3ffa561db09cb2366d75b4b0c3e910384be3a7569"
+      "sourceCommit": "1a7b10b8ed283a454dd5e53a549ecd4b06dbe838",
+      "sourceSha256": "e5bca0ae5c697e866383b5739597b6d6ce5c5702955eee704cf7cb0ebb7c3258"
     },
     {
       "id": "rev-e",
