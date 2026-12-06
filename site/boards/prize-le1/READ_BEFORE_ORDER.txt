@@ -1,0 +1,7 @@
+Cyber Disk Prize Edition · LE1
+Limited-edition prototype · first article pending
+Reversible 4 MiB per face. Real ENIG wings on Face A and a halo on Face B. Select white solder mask and black silkscreen. Send the LE1 fabrication note with the dedicated order ZIP and qualify one assembled disk before prize distribution.
+
+KiCad 10 required. Stock KiCad libraries are needed in addition to bundled local libraries. ZIP contains this board only. No order is placed by downloading.
+Source commit 7c4cfc7932392e4a10b556d2b6f884dca3622536
+PCB SHA256 b9b5d43e95dc0cbbcaaf5e97b3765fd9e3f6a32dabb73d7c6f0900fe0c9454f4

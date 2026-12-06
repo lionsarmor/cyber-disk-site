@@ -1,0 +1,49 @@
+{
+  "status": "Limited-edition reversible prototype, first article pending",
+  "source_board_sha256": "b9b5d43e95dc0cbbcaaf5e97b3765fd9e3f6a32dabb73d7c6f0900fe0c9454f4",
+  "fabrication_zip_sha256": "575e0da09c3ceb0d63ff183bd358bf74046b52743b6625c13cda8d5230dec170",
+  "baseline_fabrication_sha256": "0171687ad8cf37e64f4196c3a476e6ac9c005eab578cc6387a07393e6c5c4d9d",
+  "erc": 0,
+  "drc": 0,
+  "opens": 0,
+  "schematic_parity": 0,
+  "board_comparison": {
+    "compared_to": "Standard reversible R5",
+    "connected_schematic_pins": 44,
+    "reserved_lands": 2,
+    "verified_spring_positions": 14,
+    "matching_tracks_and_vias": 271,
+    "exact_pad_and_component_matches": true,
+    "identical_design_rules": true,
+    "exclusions": 0
+  },
+  "faces": {
+    "A": {
+      "isolated_copper_islands": 71,
+      "art_mask_openings": 71,
+      "exposed_art_mm2": 1030.62,
+      "functional_copper_gap_mm": 0.8291,
+      "spring_window_gap_mm": 0.925,
+      "support_seat_gap_mm": 1.425,
+      "drilled_hole_gap_mm": 1.3801,
+      "separate_art_copper_gap_mm": 0.3627,
+      "separate_art_mask_gap_mm": 0.5126,
+      "mask_overlap_on_art_copper_mm": 0.0647
+    },
+    "B": {
+      "isolated_copper_islands": 66,
+      "art_mask_openings": 66,
+      "exposed_art_mm2": 985.31,
+      "functional_copper_gap_mm": 0.8284,
+      "spring_window_gap_mm": 0.925,
+      "support_seat_gap_mm": 4.97,
+      "drilled_hole_gap_mm": 1.3638,
+      "separate_art_copper_gap_mm": 0.3625,
+      "separate_art_mask_gap_mm": 0.5124,
+      "mask_overlap_on_art_copper_mm": 0.0647
+    }
+  },
+  "unchanged_outline_drills_paste": true,
+  "unchanged_BOM_placement": true,
+  "qualify": "Test power isolation, identification, scratch-sector write/read, retention on both banks and repeated insertion before prize distribution."
+}

@@ -1,0 +1,10 @@
+{
+  "compared_to": "Standard reversible R5",
+  "connected_schematic_pins": 44,
+  "reserved_lands": 2,
+  "verified_spring_positions": 14,
+  "matching_tracks_and_vias": 271,
+  "exact_pad_and_component_matches": true,
+  "identical_design_rules": true,
+  "exclusions": 0
+}

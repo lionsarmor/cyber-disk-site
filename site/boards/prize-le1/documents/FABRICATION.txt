@@ -1,0 +1,5 @@
+RODDY CYBER DISK — LIMITED PRIZE EDITION LE1
+Quote this as a separate two-layer prototype job using Cyber-Disk-Prize-LE1-Gerbers.zip.
+87 × 91 mm, 1.6 mm FR-4, 1 oz outer copper. White solder mask on both sides, black legend on both sides, ENIG finish on all exposed copper.
+The gold wing and halo artworks are intentional electrically isolated copper islands. Preserve the supplied copper and matching solder-mask apertures. Keep the seven reader contacts per face gold, free of solder and paste. Do not create paste openings for artwork. Retain tented vias and the separate plated/nonplated drill data. Request confirmation before changing the artwork or the contact finish.
+Face A carries all ten electronic parts. Face B has its own reader contacts, art and legend. Use the included BOM and placement for this edition. First-article test required before prize distribution.

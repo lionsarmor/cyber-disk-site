@@ -2,7 +2,7 @@
   "project": "Cyber Disk",
   "domain": "disk.roddy.world",
   "intro": "Current prototype files for the single-sided and reversible disks, spring reader and internal controller. Select a board for fabrication files, component lists and first-article checks.",
-  "sourceCommit": "ab45d21201f3227254802f5a95e9d379fa73596b",
+  "sourceCommit": "7c4cfc7932392e4a10b556d2b6f884dca3622536",
   "boards": [
     {
       "id": "ab-r5",
@@ -367,6 +367,118 @@
       ],
       "sourceCommit": "f6c144fdd94d4893ea3c7970d77b4069aa3f0b44",
       "sourceSha256": "3427c162379a6b4df188fc342e605978f5cd32077102e656c0d4b2bbdb15c594"
+    },
+    {
+      "id": "prize-le1",
+      "title": "Cyber Disk Prize Edition \u00b7 LE1",
+      "model": "pcb/prize-le1",
+      "status": "Limited-edition prototype \u00b7 first article pending",
+      "note": "Reversible 4 MiB per face. Real ENIG wings on Face A and a halo on Face B. Select white solder mask and black silkscreen. Send the LE1 fabrication note with the dedicated order ZIP and qualify one assembled disk before prize distribution.",
+      "fabrication": "prototype",
+      "separateDrills": true,
+      "edition": "Limited editions",
+      "previews": [
+        {
+          "label": "Face A \u00b7 gold wings",
+          "url": "boards/prize-le1/face-a.png"
+        },
+        {
+          "label": "Face B \u00b7 gold halo",
+          "url": "boards/prize-le1/face-b.png"
+        },
+        {
+          "label": "Schematic",
+          "url": "boards/prize-le1/schematic/cyber-disk-prize-le1.svg"
+        },
+        {
+          "label": "PCB front",
+          "url": "boards/prize-le1/front.svg"
+        },
+        {
+          "label": "PCB back",
+          "url": "boards/prize-le1/back.svg"
+        }
+      ],
+      "thumbnail": "boards/prize-le1/face-a.png",
+      "files": [
+        {
+          "label": "Complete KiCad project + local libraries",
+          "url": "boards/prize-le1/prize-le1-KICAD.zip",
+          "type": "source"
+        },
+        {
+          "label": "KiCad PCB",
+          "url": "boards/prize-le1/kicad/cyber-disk-prize-le1.kicad_pcb",
+          "type": "source"
+        },
+        {
+          "label": "KiCad schematic",
+          "url": "boards/prize-le1/kicad/cyber-disk-prize-le1.kicad_sch",
+          "type": "source"
+        },
+        {
+          "label": "Schematic PDF",
+          "url": "boards/prize-le1/schematic.pdf",
+          "type": "preview"
+        },
+        {
+          "label": "Gerbers + drills \u00b7 PCBWay upload",
+          "url": "boards/prize-le1/prize-le1-PCBWAY-GERBERS.zip",
+          "type": "fabrication"
+        },
+        {
+          "label": "BOM for one disk",
+          "url": "boards/prize-le1/documents/BOM.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Top-side placement",
+          "url": "boards/prize-le1/documents/placement.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Build and first-disk procedure",
+          "url": "boards/prize-le1/documents/README.md",
+          "type": "reference"
+        },
+        {
+          "label": "Fabrication release and audit",
+          "url": "boards/prize-le1/documents/release.json",
+          "type": "reference"
+        },
+        {
+          "label": "Electrical rules",
+          "url": "boards/prize-le1/documents/erc.json",
+          "type": "reference"
+        },
+        {
+          "label": "PCB rules and schematic parity",
+          "url": "boards/prize-le1/documents/drc.json",
+          "type": "reference"
+        },
+        {
+          "label": "LE1 fabricator instructions",
+          "url": "boards/prize-le1/documents/FABRICATION.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Standard R5 circuit equivalence",
+          "url": "boards/prize-le1/documents/electrical-equivalence.json",
+          "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "boards/prize-le1/READ_BEFORE_ORDER.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "boards/prize-le1/SHA256SUMS.txt",
+          "type": "reference"
+        }
+      ],
+      "sourceCommit": "7c4cfc7932392e4a10b556d2b6f884dca3622536",
+      "sourceSha256": "b9b5d43e95dc0cbbcaaf5e97b3765fd9e3f6a32dabb73d7c6f0900fe0c9454f4"
     },
     {
       "id": "external-r3",
