@@ -505,7 +505,7 @@
       "title": "Twin Koi \u00b7 reversible A/B \u00b7 K3 Wave",
       "model": "pcb/koi-ab",
       "status": "Limited-edition prototype \u00b7 first article pending",
-      "note": "The reversible disk has a plain, single-color Basic shell. Its flush windows show the gold PCB wordmark on Face A and the koi on Face B. Both halves print face-down. Two independent 4 MiB banks and ten top-side parts.",
+      "note": "Choose the flat Basic shell or the recessed wrap-label shell. Both use one filament and flush windows that frame RODDY on Face A and the PCB koi on Face B. The recessed version includes a full-size label template. Two independent 4 MiB banks and ten top-side parts.",
       "fabrication": "prototype",
       "separateDrills": true,
       "edition": "Limited editions",
@@ -606,7 +606,7 @@
           "type": "reference"
         },
         {
-          "label": "Face-down single-color print project",
+          "label": "Flat Basic shell \u00b7 face-down print project",
           "url": "boards/koi-ab/documents/Twin-Koi-Plain.3mf",
           "type": "reference"
         },
@@ -623,6 +623,21 @@
         {
           "label": "File checksums",
           "url": "boards/koi-ab/SHA256SUMS.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Recessed shell and populated cartridge \u00b7 STEP ZIP",
+          "url": "boards/koi-ab/documents/Twin-Koi-Label-Recess-CAD.zip",
+          "type": "reference"
+        },
+        {
+          "label": "Recessed shell \u00b7 one-color print project",
+          "url": "boards/koi-ab/documents/Twin-Koi-Label-Recess.3mf",
+          "type": "reference"
+        },
+        {
+          "label": "Recessed wrap label \u00b7 1:1 cut and fold template",
+          "url": "boards/koi-ab/documents/Twin-Koi-AB-wrap-label.svg",
           "type": "reference"
         }
       ],
