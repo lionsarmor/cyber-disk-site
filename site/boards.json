@@ -2,7 +2,7 @@
   "project": "Cyber Disk",
   "domain": "disk.roddy.world",
   "intro": "Current prototype files for the single-sided and reversible disks, spring reader and internal controller. Select a board for fabrication files, component lists and first-article checks.",
-  "sourceCommit": "6c47d430cfe388724df37289c8a9e9e834ce1fbe",
+  "sourceCommit": "65e0600637ccbbc3fb1c2acc0c40cd83191a747f",
   "boards": [
     {
       "id": "ab-r5",
@@ -692,6 +692,150 @@
       ],
       "sourceCommit": "436e80fb69478cd532a310b37172ba37169d6a8e",
       "sourceSha256": "96f52f8881a4d50e54ea5ca4ac01c62706babe55feed062e4f60977d28b73b9a"
+    },
+    {
+      "id": "prince-ab",
+      "title": "Prince \u00b7 reversible A/B \u00b7 P1",
+      "model": "pcb/prince-ab",
+      "status": "Limited-edition prototype \u00b7 first article pending",
+      "note": "Purple mask, white legend and gold Love Symbol artwork. Reversible 4 MiB banks with ten parts on Face A. Purple flat and recessed shells frame RODDY on the front and the symbol on the reverse.",
+      "fabrication": "prototype",
+      "separateDrills": true,
+      "edition": "Limited editions",
+      "cartridgeModel": "god-cart/prince-ab",
+      "cartridgeSha256": "140422b613d402b9e81071a978b78ca93033b0896708983955040af1779ab27d",
+      "previews": [
+        {
+          "label": "Face A \u00b7 gold artwork and populated board",
+          "url": "boards/prince-ab/face-a.png"
+        },
+        {
+          "label": "Face B \u00b7 gold window emblem",
+          "url": "boards/prince-ab/face-b.png"
+        },
+        {
+          "label": "Schematic",
+          "url": "boards/prince-ab/schematic/cyber-disk-prince-ab.svg"
+        },
+        {
+          "label": "PCB front",
+          "url": "boards/prince-ab/front.svg"
+        },
+        {
+          "label": "PCB back",
+          "url": "boards/prince-ab/back.svg"
+        }
+      ],
+      "thumbnail": "boards/prince-ab/face-a.png",
+      "files": [
+        {
+          "label": "Complete KiCad project + local libraries",
+          "url": "boards/prince-ab/prince-ab-KICAD.zip",
+          "type": "source"
+        },
+        {
+          "label": "KiCad PCB",
+          "url": "boards/prince-ab/kicad/cyber-disk-prince-ab.kicad_pcb",
+          "type": "source"
+        },
+        {
+          "label": "KiCad schematic",
+          "url": "boards/prince-ab/kicad/cyber-disk-prince-ab.kicad_sch",
+          "type": "source"
+        },
+        {
+          "label": "Schematic PDF",
+          "url": "boards/prince-ab/schematic.pdf",
+          "type": "preview"
+        },
+        {
+          "label": "Gerbers + drills \u00b7 PCBWay upload",
+          "url": "boards/prince-ab/prince-ab-PCBWAY-GERBERS.zip",
+          "type": "fabrication"
+        },
+        {
+          "label": "Component BOM",
+          "url": "boards/prince-ab/documents/BOM.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Component placement",
+          "url": "boards/prince-ab/documents/placement.csv",
+          "type": "reference"
+        },
+        {
+          "label": "PCB finish and order instructions",
+          "url": "boards/prince-ab/documents/FABRICATION.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Edition and assembly notes",
+          "url": "boards/prince-ab/documents/README.md",
+          "type": "reference"
+        },
+        {
+          "label": "Electrical rules",
+          "url": "boards/prince-ab/documents/erc.json",
+          "type": "reference"
+        },
+        {
+          "label": "PCB rules and schematic parity",
+          "url": "boards/prince-ab/documents/drc.json",
+          "type": "reference"
+        },
+        {
+          "label": "R5 circuit comparison",
+          "url": "boards/prince-ab/documents/electrical-equivalence.json",
+          "type": "reference"
+        },
+        {
+          "label": "Gerber and reader audit",
+          "url": "boards/prince-ab/documents/release.json",
+          "type": "reference"
+        },
+        {
+          "label": "Flat purple shell \u00b7 print project",
+          "url": "boards/prince-ab/documents/Prince-P1-Flat.3mf",
+          "type": "reference"
+        },
+        {
+          "label": "Recessed purple shell \u00b7 print project",
+          "url": "boards/prince-ab/documents/Prince-P1-Recessed.3mf",
+          "type": "reference"
+        },
+        {
+          "label": "Flat shell and populated cartridge \u00b7 STEP",
+          "url": "boards/prince-ab/documents/Prince-P1-Flat-CAD.zip",
+          "type": "reference"
+        },
+        {
+          "label": "Recessed shell and populated cartridge \u00b7 STEP",
+          "url": "boards/prince-ab/documents/Prince-P1-Recessed-CAD.zip",
+          "type": "reference"
+        },
+        {
+          "label": "Two clear 1 mm lenses \u00b7 DXF",
+          "url": "boards/prince-ab/documents/Prince-P1-lenses-cut-two.dxf",
+          "type": "reference"
+        },
+        {
+          "label": "Wrap label \u00b7 full-size cut and fold template",
+          "url": "boards/prince-ab/documents/Prince-P1-wrap-label.svg",
+          "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "boards/prince-ab/READ_BEFORE_ORDER.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "boards/prince-ab/SHA256SUMS.txt",
+          "type": "reference"
+        }
+      ],
+      "sourceCommit": "65e0600637ccbbc3fb1c2acc0c40cd83191a747f",
+      "sourceSha256": "939bd3184e3e33383d7436401858c5fea582e4b0f0987d7b620d0657335aa54b"
     },
     {
       "id": "prize-le1",
