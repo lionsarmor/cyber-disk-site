@@ -1,7 +1,7 @@
 {
   "status": "Limited-edition prototype, first article pending",
-  "source_board_sha256": "72f9d259ff29396088a119e104529925cd6f74fee0384efbfa0281cf7e34dc91",
-  "fabrication_zip_sha256": "57fb2aa640de74f64ab4a2613729c34afae3439dd52809619a63f424b8978763",
+  "source_board_sha256": "44f7e1549552b70a2bb14ade2b5d1480b7a40ea973bb996ff02b471a93c3b676",
+  "fabrication_zip_sha256": "feae4ac0077d7a0fee2c44daa5dc350a4209b48c98bd17096990ba70121e1e4c",
   "baseline_fabrication_sha256": "ca3837c8bae34bc07ce8199e2cb6e21942dbd05f3c61ddb8ed6ad2ea309d57af",
   "erc": 0,
   "drc": 0,
@@ -21,14 +21,14 @@
     "A": {
       "isolated_copper_islands": 12,
       "art_mask_openings": 12,
-      "exposed_art_mm2": 595.66,
-      "functional_copper_gap_mm": 1.1848,
-      "spring_window_gap_mm": 7.8088,
-      "support_seat_gap_mm": 1.8842,
-      "drilled_hole_gap_mm": 1.8139,
-      "separate_art_copper_gap_mm": 0.3916,
-      "separate_art_mask_gap_mm": 0.5438,
-      "mask_overlap_on_art_copper_mm": 0.066
+      "exposed_art_mm2": 191.58,
+      "functional_copper_gap_mm": 6.7692,
+      "spring_window_gap_mm": 13.8373,
+      "support_seat_gap_mm": 7.8373,
+      "drilled_hole_gap_mm": 7.0838,
+      "separate_art_copper_gap_mm": 0.3897,
+      "separate_art_mask_gap_mm": 0.5352,
+      "mask_overlap_on_art_copper_mm": 0.0722
     },
     "B": {
       "decoration": "Black silkscreen only",

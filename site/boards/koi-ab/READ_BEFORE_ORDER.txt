@@ -1,7 +1,7 @@
 Twin Koi · reversible A/B · K3 Wave
 Limited-edition prototype · first article pending
-Choose the flat Basic shell or the recessed wrap-label shell. Both use one filament and flush windows that frame RODDY on Face A and the PCB koi on Face B. The recessed version includes a full-size label template. Two independent 4 MiB banks and ten top-side parts.
+Choose the flat Basic shell or the recessed wrap-label shell. Both use one filament and flush windows that frame RODDY on Face A and the PCB koi on Face B. The recessed version includes a full-size label template. Two independent 4 MiB banks and ten top-side parts. Lower-window revision. Use the matching PCB, shell and 1 mm lens files together.
 
 KiCad 10 required. Stock KiCad libraries are needed in addition to bundled local libraries. ZIP contains this board only. No order is placed by downloading.
-Source commit 436e80fb69478cd532a310b37172ba37169d6a8e
-PCB SHA256 96f52f8881a4d50e54ea5ca4ac01c62706babe55feed062e4f60977d28b73b9a
+Source commit 684d9401f81c1527017ef6df84b3ec29f613e921
+PCB SHA256 69591a39084a0538999aaeacadfc1dd2f1cacf5662b4843f92e19aa733453441

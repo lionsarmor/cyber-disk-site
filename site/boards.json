@@ -2,7 +2,7 @@
   "project": "Cyber Disk",
   "domain": "disk.roddy.world",
   "intro": "Current prototype files for the single-sided and reversible disks, spring reader and internal controller. Select a board for fabrication files, component lists and first-article checks.",
-  "sourceCommit": "65e0600637ccbbc3fb1c2acc0c40cd83191a747f",
+  "sourceCommit": "684d9401f81c1527017ef6df84b3ec29f613e921",
   "boards": [
     {
       "id": "ab-r5",
@@ -410,12 +410,12 @@
       "title": "Twin Koi \u00b7 single-sided \u00b7 K3",
       "model": "pcb/koi-single",
       "status": "Limited-edition prototype \u00b7 first article pending",
-      "note": "Single-sided 4 MiB Koi disk with five top-side parts. The off-white flat and recessed shells each have one flush front window over RODDY and a closed label back. White PCB, black legend and ENIG contacts.",
+      "note": "Single-sided 4 MiB Koi disk with five top-side parts. The off-white flat and recessed shells each have one flush front window over RODDY and a closed label back. White PCB, black legend and ENIG contacts. Lower-window revision. Use the matching PCB, shell and 1 mm lens files together.",
       "fabrication": "prototype",
       "separateDrills": true,
       "edition": "Limited editions",
       "cartridgeModel": "god-cart/single",
-      "cartridgeSha256": "c1b8063857497b62412786e17798d4f187af84b95ad7c8b2b3d7b5f1789b285f",
+      "cartridgeSha256": "4c8c59b293ea4eec8c6b25aaab9e8f2c0d510343ebb64380008bc0a1f9716368",
       "previews": [
         {
           "label": "Face A \u00b7 ascending gold koi",
@@ -546,20 +546,20 @@
           "type": "reference"
         }
       ],
-      "sourceCommit": "6c47d430cfe388724df37289c8a9e9e834ce1fbe",
-      "sourceSha256": "72f9d259ff29396088a119e104529925cd6f74fee0384efbfa0281cf7e34dc91"
+      "sourceCommit": "684d9401f81c1527017ef6df84b3ec29f613e921",
+      "sourceSha256": "44f7e1549552b70a2bb14ade2b5d1480b7a40ea973bb996ff02b471a93c3b676"
     },
     {
       "id": "koi-ab",
       "title": "Twin Koi \u00b7 reversible A/B \u00b7 K3 Wave",
       "model": "pcb/koi-ab",
       "status": "Limited-edition prototype \u00b7 first article pending",
-      "note": "Choose the flat Basic shell or the recessed wrap-label shell. Both use one filament and flush windows that frame RODDY on Face A and the PCB koi on Face B. The recessed version includes a full-size label template. Two independent 4 MiB banks and ten top-side parts.",
+      "note": "Choose the flat Basic shell or the recessed wrap-label shell. Both use one filament and flush windows that frame RODDY on Face A and the PCB koi on Face B. The recessed version includes a full-size label template. Two independent 4 MiB banks and ten top-side parts. Lower-window revision. Use the matching PCB, shell and 1 mm lens files together.",
       "fabrication": "prototype",
       "separateDrills": true,
       "edition": "Limited editions",
       "cartridgeModel": "god-cart/ab",
-      "cartridgeSha256": "cdee377a11e8f8ca5c5997551939ab0b61a33d8edc02e700af4a457981379fc2",
+      "cartridgeSha256": "2ef53fed2db544f53a7a6faa50d551a6ad13e6e6baaa904c9987d2865ae35686",
       "previews": [
         {
           "label": "Face A \u00b7 ascending gold koi",
@@ -665,16 +665,6 @@
           "type": "reference"
         },
         {
-          "label": "Read before ordering",
-          "url": "boards/koi-ab/READ_BEFORE_ORDER.txt",
-          "type": "reference"
-        },
-        {
-          "label": "File checksums",
-          "url": "boards/koi-ab/SHA256SUMS.txt",
-          "type": "reference"
-        },
-        {
           "label": "Recessed shell and populated cartridge \u00b7 STEP ZIP",
           "url": "boards/koi-ab/documents/Twin-Koi-Label-Recess-CAD.zip",
           "type": "reference"
@@ -688,22 +678,32 @@
           "label": "Recessed wrap label \u00b7 1:1 cut and fold template",
           "url": "boards/koi-ab/documents/Twin-Koi-AB-wrap-label.svg",
           "type": "reference"
+        },
+        {
+          "label": "Read before ordering",
+          "url": "boards/koi-ab/READ_BEFORE_ORDER.txt",
+          "type": "reference"
+        },
+        {
+          "label": "File checksums",
+          "url": "boards/koi-ab/SHA256SUMS.txt",
+          "type": "reference"
         }
       ],
-      "sourceCommit": "436e80fb69478cd532a310b37172ba37169d6a8e",
-      "sourceSha256": "96f52f8881a4d50e54ea5ca4ac01c62706babe55feed062e4f60977d28b73b9a"
+      "sourceCommit": "684d9401f81c1527017ef6df84b3ec29f613e921",
+      "sourceSha256": "69591a39084a0538999aaeacadfc1dd2f1cacf5662b4843f92e19aa733453441"
     },
     {
       "id": "prince-ab",
       "title": "Prince \u00b7 reversible A/B \u00b7 P1",
       "model": "pcb/prince-ab",
       "status": "Limited-edition prototype \u00b7 first article pending",
-      "note": "Purple mask, white legend and gold Love Symbol artwork. Reversible 4 MiB banks with ten parts on Face A. Purple flat and recessed shells frame RODDY on the front and the symbol on the reverse.",
+      "note": "Purple mask, white legend and gold Love Symbol artwork. Reversible 4 MiB banks with ten parts on Face A. Purple flat and recessed shells frame RODDY on the front and the symbol on the reverse. Lower-window revision. Use the matching PCB, shell and 1 mm lens files together.",
       "fabrication": "prototype",
       "separateDrills": true,
       "edition": "Limited editions",
       "cartridgeModel": "god-cart/prince-ab",
-      "cartridgeSha256": "140422b613d402b9e81071a978b78ca93033b0896708983955040af1779ab27d",
+      "cartridgeSha256": "8692174f29968141a04f31ad20369ba66b30329a9c83f8226f0344299eac3349",
       "previews": [
         {
           "label": "Face A \u00b7 gold artwork and populated board",
@@ -834,8 +834,8 @@
           "type": "reference"
         }
       ],
-      "sourceCommit": "65e0600637ccbbc3fb1c2acc0c40cd83191a747f",
-      "sourceSha256": "939bd3184e3e33383d7436401858c5fea582e4b0f0987d7b620d0657335aa54b"
+      "sourceCommit": "684d9401f81c1527017ef6df84b3ec29f613e921",
+      "sourceSha256": "003fa890a1efa5c06539931bd6b652c99edaf3b90a87626d24c65f29e851d6a9"
     },
     {
       "id": "prize-le1",

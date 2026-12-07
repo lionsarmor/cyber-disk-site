@@ -1,7 +1,7 @@
 {
   "status": "Limited-edition prototype, first article pending",
-  "source_board_sha256": "96f52f8881a4d50e54ea5ca4ac01c62706babe55feed062e4f60977d28b73b9a",
-  "fabrication_zip_sha256": "24a1ba3087cdad6b563649b0f3fd411269595dfcc4d905e465c960a754737319",
+  "source_board_sha256": "69591a39084a0538999aaeacadfc1dd2f1cacf5662b4843f92e19aa733453441",
+  "fabrication_zip_sha256": "c31e602c9d4b7f44e6ba4821312d300b26cc83a26b1ea89ed5f28e29d345b5fd",
   "baseline_fabrication_sha256": "0171687ad8cf37e64f4196c3a476e6ac9c005eab578cc6387a07393e6c5c4d9d",
   "erc": 0,
   "drc": 0,
@@ -21,26 +21,26 @@
     "A": {
       "isolated_copper_islands": 11,
       "art_mask_openings": 11,
-      "exposed_art_mm2": 445.11,
-      "functional_copper_gap_mm": 1.1848,
-      "spring_window_gap_mm": 11.6457,
-      "support_seat_gap_mm": 5.6598,
-      "drilled_hole_gap_mm": 3.0551,
-      "separate_art_copper_gap_mm": 0.3935,
-      "separate_art_mask_gap_mm": 0.542,
-      "mask_overlap_on_art_copper_mm": 0.0667
+      "exposed_art_mm2": 194.72,
+      "functional_copper_gap_mm": 3.7105,
+      "spring_window_gap_mm": 13.8355,
+      "support_seat_gap_mm": 7.8355,
+      "drilled_hole_gap_mm": 7.0838,
+      "separate_art_copper_gap_mm": 0.3895,
+      "separate_art_mask_gap_mm": 0.5348,
+      "mask_overlap_on_art_copper_mm": 0.0722
     },
     "B": {
       "isolated_copper_islands": 13,
       "art_mask_openings": 13,
-      "exposed_art_mm2": 334.32,
-      "functional_copper_gap_mm": 1.1746,
-      "spring_window_gap_mm": 15.0033,
-      "support_seat_gap_mm": 9.0033,
-      "drilled_hole_gap_mm": 2.4517,
-      "separate_art_copper_gap_mm": 0.4034,
-      "separate_art_mask_gap_mm": 0.5642,
-      "mask_overlap_on_art_copper_mm": 0.0769
+      "exposed_art_mm2": 154.24,
+      "functional_copper_gap_mm": 6.7692,
+      "spring_window_gap_mm": 16.8942,
+      "support_seat_gap_mm": 10.8942,
+      "drilled_hole_gap_mm": 7.0838,
+      "separate_art_copper_gap_mm": 0.3893,
+      "separate_art_mask_gap_mm": 0.5346,
+      "mask_overlap_on_art_copper_mm": 0.0722
     }
   },
   "unchanged_outline_drills_paste": true,

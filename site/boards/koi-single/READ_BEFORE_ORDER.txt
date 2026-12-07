@@ -1,7 +1,7 @@
 Twin Koi · single-sided · K3
 Limited-edition prototype · first article pending
-Single-sided 4 MiB Koi disk with five top-side parts. The off-white flat and recessed shells each have one flush front window over RODDY and a closed label back. White PCB, black legend and ENIG contacts.
+Single-sided 4 MiB Koi disk with five top-side parts. The off-white flat and recessed shells each have one flush front window over RODDY and a closed label back. White PCB, black legend and ENIG contacts. Lower-window revision. Use the matching PCB, shell and 1 mm lens files together.
 
 KiCad 10 required. Stock KiCad libraries are needed in addition to bundled local libraries. ZIP contains this board only. No order is placed by downloading.
-Source commit 6c47d430cfe388724df37289c8a9e9e834ce1fbe
-PCB SHA256 72f9d259ff29396088a119e104529925cd6f74fee0384efbfa0281cf7e34dc91
+Source commit 684d9401f81c1527017ef6df84b3ec29f613e921
+PCB SHA256 44f7e1549552b70a2bb14ade2b5d1480b7a40ea973bb996ff02b471a93c3b676

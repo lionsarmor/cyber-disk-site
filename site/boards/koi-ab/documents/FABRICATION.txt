@@ -2,3 +2,4 @@ RODDY Twin Koi prize PCB K3 — Twin Koi · reversible A/B
 Separate fabrication job using Cyber-Disk-Koi-ab-Gerbers.zip. Board dimensions 87 × 91 mm. Specify 2 copper layers, 1.6 mm FR-4, 1 oz copper, white solder mask, black legend and ENIG.
 One koi on each face. Two independent 4 MiB banks. Gold koi on both reader faces and all ten parts on Face A.
 On each face the RODDY wordmark runs up the left margin in exposed ENIG. Preserve the isolated wordmark and koi copper islands and their matching solder-mask openings. Keep the seven reader lands per active face clear of solder, paste and ink. Keep mounting drills, tented vias and paste layers as supplied.
+Lower-window artwork revision. Pair this PCB with the matching current shell and 13.04 × 34.20 mm lens cut file.

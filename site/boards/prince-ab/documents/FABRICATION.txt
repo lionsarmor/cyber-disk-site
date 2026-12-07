@@ -1,2 +1,3 @@
 RODDY Cyber Disk · Prince P1 reversible special edition
 Use Cyber-Disk-Prince-ab-Gerbers.zip for this edition. Two copper layers, 87 × 91 mm, 1.6 mm FR-4, 1 oz copper, purple solder mask on both faces, white legend and ENIG. Retain supplied mask openings on the isolated gold artwork and the seven reader lands on each face. Keep paste off the reader lands. Use the supplied plated and nonplated drills. Populate Face A using BOM.csv and placement.csv.
+Lower-window artwork revision. Pair this PCB with the matching current shell and 13.04 × 34.20 mm lens cut file.
