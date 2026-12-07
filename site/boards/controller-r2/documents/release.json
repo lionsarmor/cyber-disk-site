@@ -1,6 +1,6 @@
 {
   "revision": "R2 hand-solder SMD internal controller",
-  "sha256": "3427c162379a6b4df188fc342e605978f5cd32077102e656c0d4b2bbdb15c594",
+  "sha256": "e56c5492099de94f5e902df04e6f9f266a8ea8ae5d1fe4e8b83450769b96eee5",
   "connected_physical_pins": 271,
   "unchanged_R1_pin_connections": true,
   "all_connector_pins_and_mounts_match_R1": true,

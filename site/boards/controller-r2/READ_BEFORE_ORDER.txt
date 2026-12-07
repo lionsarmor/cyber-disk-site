@@ -1,7 +1,7 @@
 Internal drive controller · R2
 Hand-solder SMD prototype
-Three wide SOIC-20 transceivers, nine 1206 resistors and seven 1206 capacitors. Fit the socketed Pico and through-hole connectors by hand. Build one unit and verify switched power, signal isolation and eject timing before a larger run.
+White solder mask on both sides, black silkscreen and lead-free HASL. Three wide SOIC transceivers and sixteen 1206 passives. Fit the socketed Pico and through-hole connectors by hand. Check switched power, isolation and eject timing on the first article.
 
 KiCad 10 required. Stock KiCad libraries are needed in addition to bundled local libraries. ZIP contains this board only. No order is placed by downloading.
-Source commit f6c144fdd94d4893ea3c7970d77b4069aa3f0b44
-PCB SHA256 3427c162379a6b4df188fc342e605978f5cd32077102e656c0d4b2bbdb15c594
+Source commit 6c47d430cfe388724df37289c8a9e9e834ce1fbe
+PCB SHA256 e56c5492099de94f5e902df04e6f9f266a8ea8ae5d1fe4e8b83450769b96eee5

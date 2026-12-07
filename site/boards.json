@@ -2,7 +2,7 @@
   "project": "Cyber Disk",
   "domain": "disk.roddy.world",
   "intro": "Current prototype files for the single-sided and reversible disks, spring reader and internal controller. Select a board for fabrication files, component lists and first-article checks.",
-  "sourceCommit": "436e80fb69478cd532a310b37172ba37169d6a8e",
+  "sourceCommit": "6c47d430cfe388724df37289c8a9e9e834ce1fbe",
   "boards": [
     {
       "id": "ab-r5",
@@ -279,10 +279,18 @@
       "title": "Internal drive controller \u00b7 R2",
       "model": "pcb/controller-r2",
       "status": "Hand-solder SMD prototype",
-      "note": "Three wide SOIC-20 transceivers, nine 1206 resistors and seven 1206 capacitors. Fit the socketed Pico and through-hole connectors by hand. Build one unit and verify switched power, signal isolation and eject timing before a larger run.",
+      "note": "White solder mask on both sides, black silkscreen and lead-free HASL. Three wide SOIC transceivers and sixteen 1206 passives. Fit the socketed Pico and through-hole connectors by hand. Check switched power, isolation and eject timing on the first article.",
       "fabrication": "prototype",
       "separateDrills": true,
       "previews": [
+        {
+          "label": "Populated component side \u00b7 white prototype",
+          "url": "boards/controller-r2/populated.png"
+        },
+        {
+          "label": "Solder side \u00b7 white prototype",
+          "url": "boards/controller-r2/underside.png"
+        },
         {
           "label": "Schematic",
           "url": "boards/controller-r2/schematic/cyber-drive-controller-r2.svg"
@@ -296,6 +304,7 @@
           "url": "boards/controller-r2/back.svg"
         }
       ],
+      "thumbnail": "boards/controller-r2/populated.png",
       "files": [
         {
           "label": "Complete KiCad project + local libraries",
@@ -353,6 +362,36 @@
           "type": "reference"
         },
         {
+          "label": "Mouser import \u00b7 drive + reader + one single disk",
+          "url": "boards/controller-r2/documents/Mouser-drive-reader-1-single.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Mouser import \u00b7 drive + reader + five reversible disks",
+          "url": "boards/controller-r2/documents/Mouser-drive-reader-5-reversible.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Mouser import \u00b7 optional dock R3 board and sockets",
+          "url": "boards/controller-r2/documents/Mouser-dock-r3-PCB-only.csv",
+          "type": "reference"
+        },
+        {
+          "label": "Bench wiring, programming and formatting",
+          "url": "boards/controller-r2/documents/Bench-setup.txt",
+          "type": "reference"
+        },
+        {
+          "label": "Drive Pico \u00b7 experimental UF2",
+          "url": "boards/controller-r2/documents/cyber_core.uf2",
+          "type": "reference"
+        },
+        {
+          "label": "Dock Pico \u00b7 experimental UF2",
+          "url": "boards/controller-r2/documents/cyber_dock.uf2",
+          "type": "reference"
+        },
+        {
           "label": "Read before ordering",
           "url": "boards/controller-r2/READ_BEFORE_ORDER.txt",
           "type": "reference"
@@ -363,20 +402,20 @@
           "type": "reference"
         }
       ],
-      "sourceCommit": "f6c144fdd94d4893ea3c7970d77b4069aa3f0b44",
-      "sourceSha256": "3427c162379a6b4df188fc342e605978f5cd32077102e656c0d4b2bbdb15c594"
+      "sourceCommit": "6c47d430cfe388724df37289c8a9e9e834ce1fbe",
+      "sourceSha256": "e56c5492099de94f5e902df04e6f9f266a8ea8ae5d1fe4e8b83450769b96eee5"
     },
     {
       "id": "koi-single",
       "title": "Twin Koi \u00b7 single-sided \u00b7 K3",
       "model": "pcb/koi-single",
       "status": "Limited-edition prototype \u00b7 first article pending",
-      "note": "One sweeping koi per face. One 4 MiB bank and five parts on Face A. Black silkscreen koi on the closed reverse face. White solder mask, black legend and ENIG. Qualify a populated sample in the reader before prize distribution.",
+      "note": "Single-sided 4 MiB Koi disk with five top-side parts. The off-white flat and recessed shells each have one flush front window over RODDY and a closed label back. White PCB, black legend and ENIG contacts.",
       "fabrication": "prototype",
       "separateDrills": true,
       "edition": "Limited editions",
       "cartridgeModel": "god-cart/single",
-      "cartridgeSha256": "fed5a438c42b3573b7e8cd511f44bcc767c8fb4a749ad21fad083ba1c08be0bd",
+      "cartridgeSha256": "c1b8063857497b62412786e17798d4f187af84b95ad7c8b2b3d7b5f1789b285f",
       "previews": [
         {
           "label": "Face A \u00b7 ascending gold koi",
@@ -467,23 +506,33 @@
           "type": "reference"
         },
         {
-          "label": "God Cart \u00b7 populated STEP and print STLs",
-          "url": "boards/koi-single/documents/God-Cart-K3-single.zip",
+          "label": "Flat single-sided shell and populated cartridge \u00b7 STEP ZIP",
+          "url": "boards/koi-single/documents/Single-Koi-Flat-CAD.zip",
           "type": "reference"
         },
         {
-          "label": "God Cart \u00b7 upper shell STL",
-          "url": "boards/koi-single/documents/upper-print.stl",
+          "label": "Flat off-white shell \u00b7 one-color print project",
+          "url": "boards/koi-single/documents/Single-Koi-Flat.3mf",
           "type": "reference"
         },
         {
-          "label": "God Cart \u00b7 lower shell STL",
-          "url": "boards/koi-single/documents/lower-print.stl",
+          "label": "Recessed single-sided shell and populated cartridge \u00b7 STEP ZIP",
+          "url": "boards/koi-single/documents/Single-Koi-Recessed-CAD.zip",
           "type": "reference"
         },
         {
-          "label": "God Cart \u00b7 component and shell clearances",
-          "url": "boards/koi-single/documents/fit.json",
+          "label": "Recessed off-white shell \u00b7 one-color print project",
+          "url": "boards/koi-single/documents/Single-Koi-Recessed.3mf",
+          "type": "reference"
+        },
+        {
+          "label": "Clear insert \u00b7 1 mm stock \u00b7 cut one",
+          "url": "boards/koi-single/documents/Single-Koi-lens-1mm-cut-1.dxf",
+          "type": "reference"
+        },
+        {
+          "label": "Recessed shell \u00b7 full-size wrap-label template",
+          "url": "boards/koi-single/documents/Single-Koi-wrap-label.svg",
           "type": "reference"
         },
         {
@@ -497,7 +546,7 @@
           "type": "reference"
         }
       ],
-      "sourceCommit": "c442a7b0f5a9c75af1e818990c4922866bd4a625",
+      "sourceCommit": "6c47d430cfe388724df37289c8a9e9e834ce1fbe",
       "sourceSha256": "72f9d259ff29396088a119e104529925cd6f74fee0384efbfa0281cf7e34dc91"
     },
     {

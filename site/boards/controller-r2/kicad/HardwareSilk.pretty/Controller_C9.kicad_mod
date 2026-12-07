@@ -146,4 +146,5 @@
 		(uuid "199692c5-565b-41f4-8213-852bdd565769")
 	)
 	(embedded_fonts no)
+		(model "${KIPRJMOD}/models/KEMET-C330-envelope.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

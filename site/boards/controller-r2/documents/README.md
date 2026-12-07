@@ -1,6 +1,6 @@
 # Internal drive controller R2
 
-The board mates to the R1 spring reader through J3. It contains the socketed Pico 2 H, switched media supply, SPI isolation, PC floppy interface, hardware seat/eject interlock and speaker amplifier. Use two-layer 1.6 mm FR-4, 1 oz copper and lead-free HASL for the hand-assembled prototype. The outline is 136 × 65 mm.
+The board mates to the R1 spring reader through J3. It contains the socketed Pico 2 H, switched media supply, SPI isolation, PC floppy interface, hardware seat/eject interlock and speaker amplifier. Use two-layer 1.6 mm FR-4, 1 oz copper, white solder mask on both faces, black silkscreen and lead-free HASL for the hand-assembled prototype. The outline is 136 × 65 mm.
 
 ## Hand assembly
 
